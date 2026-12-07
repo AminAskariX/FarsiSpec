@@ -25,3 +25,5 @@ The synthetic benchmark checks expected error counts, then measures JSON parsing
 ## Release verification
 
 See [release checklist](RELEASE.en.md). No registry credentials are required to build or test the package.
+
+A manual Publish documentation workflow is included. A repository administrator must first select GitHub Actions under Settings → Pages → Build and deployment, then run that workflow. It is not automatically deployed by a push. No Pages URL is claimed before deployment succeeds.
