@@ -4,10 +4,10 @@ import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec studio [--port 4173]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
+    port: { type: 'string' }, language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
     json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
   }});
   if (values.help || !positionals.length) console.log(usage);
@@ -17,7 +17,11 @@ try {
     const catalog=async (path,role='target')=>parseCatalog(await readFile(path,'utf8'),detectFormat(path),{role});
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
-    else if (positionals[0] === 'html') {
+    else if (positionals[0] === 'studio') {
+      const {startStudio}=await import('../src/studio-server.js');
+      const studio=await startStudio({port:values.port===undefined?4173:Number(values.port)});
+      console.log('FarsiSpec Studio: '+studio.url+' (Ctrl+C to stop)');
+    } else if (positionals[0] === 'html') {
       if(!values.current)throw Error('html requires --current');
       console.log(toHtml(await load(values.current),{language:values.language??'en'}));
     } else if (positionals[0] === 'pseudo') {

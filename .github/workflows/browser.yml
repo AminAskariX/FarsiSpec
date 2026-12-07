@@ -18,3 +18,4 @@ jobs:
       - run: node test-integration/browser.mjs
       - run: node test-integration/scenarios.mjs
       - run: node test-integration/accessibility.mjs
+      - run: node test-integration/studio.mjs

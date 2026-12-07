@@ -1,6 +1,6 @@
 {
   "name": "farsispec",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Persian localization regression testing toolkit",
   "type": "module",
   "license": "MIT",
@@ -23,11 +23,13 @@
     "LICENSE",
     "docs",
     "examples",
-    "fixtures"
+    "fixtures",
+    "studio"
   ],
   "scripts": {
     "test": "node --test",
-    "check:example": "node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json"
+    "check:example": "node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json",
+    "studio": "node bin/farsispec.js studio"
   },
   "repository": {
     "type": "git",
