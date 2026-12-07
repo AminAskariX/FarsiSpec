@@ -9,6 +9,8 @@
 
 # FarsiSpec
 
+**Release candidate: 1.0.0-rc.1 (source; not published to npm).**
+
 **Test Persian localization without having to read Persian.**
 
 FarsiSpec is an open-source toolkit for detecting technical localization regressions in translation catalogs, application functions and rendered pages. It explains each supported problem in English and Persian, with a precise location and a practical remediation. It is not a machine translator or proof of linguistic accuracy.

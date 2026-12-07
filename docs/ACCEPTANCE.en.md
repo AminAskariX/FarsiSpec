@@ -32,3 +32,7 @@ The acceptance runner fetches four catalog pairs at immutable revisions, parses 
 MyIP findings include 816 empty target strings, 66 placeholder mismatches and 38 unchanged Latin strings. Some diagnostics refer to the same entry. Beszel includes four ICU syntax diagnostics and one empty string; its Lingui message dialect and parser compatibility require human review. Speedtest general warnings are unchanged Latin text, which may be legitimate. These counts describe the pinned files under the selected engine configuration, not current project health or semantic accuracy. Acceptance means parsing, auditing and mutation detection worked, not that every catalog passed.
 
 The workflow is an engineering regression test. It does not claim that the applications themselves, their rendered pages, all framework exports, or all translations have been validated.
+
+## Candidate stabilization follow-up
+
+On the same pinned Beszel catalog pair, the numeric-rich-text ICU compatibility fix reduced five reported errors to one empty translation. Four syntax findings were caused by common Lingui numeric component tags; no upstream translation was modified. See CI run 47807234049. This is a targeted dialect fix, not a proof of semantic correctness.

@@ -3,3 +3,5 @@ coverage/
 *.tgz
 dist/
 acceptance-results/
+
+release-artifacts/

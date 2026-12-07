@@ -23,3 +23,7 @@ The release readiness check retains the npm audit JSON and blocks on high/critic
 The initial 0.11.0 audit reported two high and two moderate affected packages. MCP SDK, Zod, YAML and the transitive Hono adapter were upgraded and tested on a separate branch. The resulting lockfile passed the full core tests and npm audit --omit=dev reported zero findings on December 7, 2026. This is a point-in-time registry audit, not a penetration test or a guarantee of security. Keep the release gate enabled and recheck before publishing.
 
 The package smoke check now starts the installed Studio, calls its audit API, and uses an SDK client to discover and call the installed MCP server over stdio. This checks package functionality rather than only the presence of entry files.
+
+## 1.0.0-rc.1 candidate artifact
+
+The source version is 1.0.0-rc.1. Release readiness builds a checked npm tarball after dependency and installed-package checks, validates required package files, and retains a manifest containing exact git commit, version, byte count and SHA-256 plus SHA256SUMS. Download checked-release-package from the successful workflow for the exact commit. Verify SHA-256 and all other required workflows on that same commit before using the candidate. A CI artifact is not a registry publication, signed release or stable approval. No tag or external publication is performed automatically.

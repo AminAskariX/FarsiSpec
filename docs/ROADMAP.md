@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v0.12.0
+## Implemented through v1.0.0-rc.1 (candidate source)
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -18,6 +18,8 @@
 - v0.11: Static bilingual docs portal, search and real sample reports; restricted Gettext plural-policy check, Persian sorting contracts, benchmark and release checks.
 
 - v0.12: Portable Studio project bundles, operator-configured local browser execution, real-project acceptance, YAML/PHP/PO/XLIFF diagnostic positions, additional Gettext/XLIFF support and originalData reference checks, selected UI accessibility gates.
+
+- v1.0.0-rc.1: Lingui numeric rich text, bounded policy/catalog/XLIFF input, optional retained Studio artifacts, test-only authenticated route setup, checked release package manifest.
 
 ## Remaining work before 1.0
 

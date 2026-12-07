@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.1
+- Release candidate source version; checked npm artifact with commit identity, package inventory and SHA-256 manifest.
+- Common Lingui numeric rich text, defensive data bounds, local artifact retention and test-only authenticated route setup completed during stabilization.
+- Public publication and stable approval are separate.
+
 ## 0.12.0
 - Bounded public catalog data validation, PNG header checks and test-only authenticated route setup with redacted setup failures.
 - Common Lingui numeric rich-text ICU contracts, indexed suppressions and bounded JSON policy hashing.
