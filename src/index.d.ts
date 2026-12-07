@@ -59,3 +59,5 @@ export function validateSuite(config:unknown):unknown;
 export function runBrowserSuite(playwright:any,config:unknown,options:{output:string;baseline?:string;record?:boolean}):Promise<Report & {suite:unknown}>;
 
 export function githubAnnotations(report:Report,artifact:string,options?:{limit?:number}):string[];
+
+export function importReport(input:unknown):Report;

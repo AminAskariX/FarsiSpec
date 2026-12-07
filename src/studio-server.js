@@ -9,7 +9,7 @@ const assets={
  '/mark.svg':['../studio/mark.svg','image/svg+xml']
 };
 const maxBody=22*1024*1024;
-const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 function send(res,status,value,type='application/json; charset=utf-8'){
  res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','Content-Security-Policy':csp,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin'});
  res.end(type.startsWith('application/json')?JSON.stringify(value):value);
@@ -46,7 +46,7 @@ export async function startStudio({port=4173}={}){
    const provided=String(req.headers['x-farsispec-token']??'');
    if(req.headers.origin!==origin||provided.length!==token.length||!timingSafeEqual(Buffer.from(provided),Buffer.from(token))||req.headers['content-type']!=='application/json')return send(res,403,{error:'Invalid local session'});
    const action=path.slice(5);
-   if(!['audit','html','sarif','compare','pseudo'].includes(action))return send(res,404,{error:'Unknown action'});
+   if(!['audit','html','sarif','compare','pseudo','import','visual'].includes(action))return send(res,404,{error:'Unknown action'});
    if(active)return send(res,429,{error:'Another audit is running'});
    active=true;
    try{const payload=await body(req);send(res,200,{result:await run(action,payload)});}

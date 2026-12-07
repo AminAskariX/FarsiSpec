@@ -160,3 +160,5 @@ export {comparePng} from './visual.js';
 export {validateSuite,runBrowserSuite} from './browser-suite.js';
 
 export {githubAnnotations} from './annotations.js';
+
+export {importReport} from './import-report.js';
