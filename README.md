@@ -40,7 +40,10 @@ The catalog fixture deliberately fails. The adapter is a reference implementatio
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
 | Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow and selected field contracts via a Playwright-compatible Page |
-| Reporting | Bilingual guidance, JSON, SARIF 2.1.0, regression baselines and CI exit codes |
+| Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and regression baselines |
+| CI | Composite GitHub Action with artifacts and configurable gate |
+
+For HTML reports, coverage and the composite Action, see [reports & CI](docs/REPORTS.en.md) · [راهنمای گزارش‌ها](docs/REPORTS.fa.md).
 
 For terminology and pseudo-localization, see [policy guide](docs/POLICY.en.md) · [راهنمای سیاست واژگان](docs/POLICY.fa.md).
 

@@ -15,12 +15,16 @@
 ## v0.4.0 — terminology and pre-translation stress testing
 - Project glossary, consistency checks, pseudo-localization, YAML catalogs.
 
+## v0.5.0 — reports and CI
+- Explicit catalog and runtime scope coverage, bilingual offline interactive HTML reports.
+- Composite GitHub Action, report artifacts and passing/failing integration fixtures.
+
 ## Next milestones
 1. PO/XLIFF adapters, safe PHP catalog ingestion, HTML attribute verification.
-2. GitHub annotations and downstream upload verification, coverage tracking and explicit suppressions.
+2. GitHub annotations and downstream upload verification, policy-aware baseline identities and explicit suppressions.
 3. Browser interaction scenarios, keyboard order, screenshot baselines and accessibility integration.
 4. App-specific monetary rounding, calendar parsing round trips and property-based tests.
-5. Local graphical report viewer, release packaging and npm publication.
+5. Browser scenario runner, live graphical workspace, release packaging and npm publication.
 
 ## Boundaries
 No linguistic accuracy claims. Browser checks only assess selected measurable properties. No implicit network upload. Scope and exceptions must be explicit. The current module-loading CLI executes trusted local code. A release must have passing CI and reproducible documentation.

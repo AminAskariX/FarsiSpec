@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- Explicit catalog and runtime coverage, with excluded and unexecuted counts.
+- Offline bilingual HTML reports with filters and escaped diagnostic data.
+- Composite GitHub Action with JSON/HTML/SARIF reports and audit gate.
+- Bilingual reporting and CI guide.
+
 ## 0.4.0
 - Project glossary policies and optional consistency diagnostics.
 - Arabic-script pseudo-localization with supported template preservation.
