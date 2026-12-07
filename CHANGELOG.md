@@ -2,7 +2,7 @@
 
 ## 0.10.0
 - Six read-only stdio MCP tools with SDK client integration test.
-- GitHub file-level annotations with workflow-command escaping.
+- GitHub annotations with workflow-command escaping; exact target JSON locations in JSON and SARIF reports.
 - Studio JSON report import, suite summaries, PNG comparison and configurable SARIF path.
 - Tested Laravel, WordPress, Vue and React-shaped catalog examples and bilingual MCP guide.
 

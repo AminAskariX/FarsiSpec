@@ -1,6 +1,6 @@
 import {readFile,mkdir,writeFile,appendFile,realpath} from 'node:fs/promises';
 import {resolve,relative,isAbsolute,sep} from 'node:path';
-import {auditCatalog,parseCatalog,detectFormat,toHtml,toSarif,explainIssues,attachScope,githubAnnotations} from '../src/index.js';
+import {auditCatalog,parseCatalog,detectFormat,toHtml,toSarif,explainIssues,attachScope,githubAnnotations,locateJsonIssues} from '../src/index.js';
 const workspace=await realpath(process.env.GITHUB_WORKSPACE??process.cwd());
 function inside(path){
  if(!path||isAbsolute(path)||/[\r\n]/.test(path))throw Error('Expected workspace-relative path');
@@ -16,7 +16,8 @@ async function input(path){
 try{
  const load=async (path,role='target')=>parseCatalog(await readFile(await input(path),'utf8'),detectFormat(path),{role});
  const options=process.env.FS_CONFIG?JSON.parse(await readFile(await input(process.env.FS_CONFIG),'utf8')):{};
- const r=attachScope(auditCatalog(await load(process.env.FS_SOURCE,'source'),await load(process.env.FS_TARGET),options),{source:process.env.FS_SOURCE,target:process.env.FS_TARGET,config:options});
+ let r=attachScope(auditCatalog(await load(process.env.FS_SOURCE,'source'),await load(process.env.FS_TARGET),options),{source:process.env.FS_SOURCE,target:process.env.FS_TARGET,config:options});
+ if(detectFormat(process.env.FS_TARGET)==='json')r=locateJsonIssues(r,await readFile(await input(process.env.FS_TARGET),'utf8'));
  r.issues=explainIssues(r.issues);
  const dir=inside(process.env.FS_REPORT_DIR??'farsispec-report');
  // Require a new directory and verify the parent is not an escaping symlink.

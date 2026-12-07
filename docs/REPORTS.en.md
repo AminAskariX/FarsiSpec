@@ -65,3 +65,5 @@ Omit config if you do not have a policy file. The report directory must be new, 
 The SARIF output includes logical keys and file references; uploading it to GitHub Code Scanning requires separate permissions and repository settings. Marketplace publication and downstream SARIF ingestion have not been verified.
 
 Use a native reviewer for meaning and context. Technical checks cannot replace translation review.
+
+JSON target diagnostics now include exact one-based line and UTF-16 column when the key or array element exists. Missing keys and unsupported source formats remain file-level; no line is invented. SARIF and optional GitHub annotations use those verified positions. Downstream Code Scanning ingestion still requires verification.

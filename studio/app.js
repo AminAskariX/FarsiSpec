@@ -31,7 +31,7 @@ function render(){
  for(const i of found.slice(0,limit)){
   const a=el('article',undefined,'issue');const title=el('h3',i.guidance?.title??i.rule);title.lang='en';title.dir='ltr';
   a.append(el('strong',t(i.severity==='error'?'errors':'warnings'),i.severity),title);
-  const code=el('code',i.rule+' · '+(i.path||'/')+(i.branch?' · '+i.branch:''));code.dir='ltr';a.append(code,el('p',i.message));
+  const code=el('code',i.rule+' · '+(i.path||'/')+(i.branch?' · '+i.branch:'')+(i.location?' · L'+i.location.line+':'+i.location.column:''));code.dir='ltr';a.append(code,el('p',i.message));
   const d=el('details');d.append(el('summary',t('fix')));
   const en=el('p',i.guidance?.fix??'Review this diagnostic.');en.lang='en';en.dir='ltr';const fa=el('p',i.guidance?.fixFa??'این گزارش را بررسی کنید.');fa.lang='fa';fa.dir='rtl';d.append(lang==='fa'?fa:en,lang==='fa'?en:fa);
   for(const k of ['expected','actual'])if(i[k]!==undefined){const pre=el('pre',typeof i[k]==='string'?i[k]:JSON.stringify(i[k],null,2));pre.dir='auto';d.append(el('strong',t(k)),pre);}

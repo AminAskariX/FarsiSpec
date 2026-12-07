@@ -1,5 +1,5 @@
 import {parentPort,workerData} from 'node:worker_threads';
-import {auditCatalog,parseCatalog,detectFormat,explainIssues,toHtml,toSarif,compareReports,pseudoCatalog,attachScope,importReport,comparePng} from './index.js';
+import {auditCatalog,parseCatalog,detectFormat,explainIssues,toHtml,toSarif,compareReports,pseudoCatalog,attachScope,importReport,comparePng,locateJsonIssues} from './index.js';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 function catalog(file,role){
  if(!file||typeof file.name!=='string'||typeof file.text!=='string'||file.name.length>240)throw Error('Invalid catalog file');
@@ -10,7 +10,8 @@ try{
  let result;
  if(action==='audit'){
   const {source,target,config={}}=payload;
-  const r=attachScope(auditCatalog(catalog(source,'source'),catalog(target,'target'),config),{source:source.name,target:target.name,config});
+  let r=attachScope(auditCatalog(catalog(source,'source'),catalog(target,'target'),config),{source:source.name,target:target.name,config});
+  if(detectFormat(target.name)==='json')r=locateJsonIssues(r,target.text);
   r.issues=explainIssues(r.issues);
   result=r;
  }else if(action==='import')result=importReport(payload.report);

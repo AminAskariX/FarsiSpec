@@ -1,4 +1,4 @@
-export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string }
+export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string; location?:{line:number;column:number} }
 export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage; scope?:ReportScope; suppressed?:SuppressedIssue[];asOf?:string }
 export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[]; suppressions?:Suppression[];asOf?:string }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
@@ -61,3 +61,5 @@ export function runBrowserSuite(playwright:any,config:unknown,options:{output:st
 export function githubAnnotations(report:Report,artifact:string,options?:{limit?:number}):string[];
 
 export function importReport(input:unknown):Report;
+
+export function locateJsonIssues(report:Report,text:string):Report;

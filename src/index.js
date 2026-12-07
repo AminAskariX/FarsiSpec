@@ -162,3 +162,5 @@ export {validateSuite,runBrowserSuite} from './browser-suite.js';
 export {githubAnnotations} from './annotations.js';
 
 export {importReport} from './import-report.js';
+
+export {locateJsonIssues} from './locations.js';

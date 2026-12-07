@@ -13,7 +13,7 @@
 
 - v0.9: Reviewed warning exceptions, scoped baselines, multi-browser multi-route visual suite, selected XLIFF codes and sampled locale property tests.
 
-- v0.10: Read-only stdio MCP, GitHub file-level annotations, Studio report import and PNG comparison, four framework-shaped catalog examples.
+- v0.10: Read-only stdio MCP, GitHub annotations with exact JSON target locations, Studio report import and PNG comparison, four framework-shaped catalog examples.
 
 ## Remaining work before 1.0
 
@@ -23,7 +23,7 @@
 | Browser orchestration | Studio integration, authentication test fixtures, richer scenario orchestration and platform/font baseline metadata. |
 | Format fidelity | Remaining XLIFF inline codes and full workflow states; locale-aware Gettext plural contracts; verify realistic framework exports. |
 | Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and Persian sorting policies. |
-| Policy and diagnostics | Exact source locations, verified SARIF ingestion; improve legacy ignore-path review. |
+| Policy and diagnostics | Exact locations for non-JSON formats, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Bilingual, responsive, searchable examples and accessible graphics; build/deploy verification. |
