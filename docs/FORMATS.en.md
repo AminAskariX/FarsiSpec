@@ -6,7 +6,7 @@ FarsiSpec reads UTF-8 data and converts supported files to a common catalog mode
 
 | Format | Supported scope |
 | --- | --- |
-| JSON | Nested objects and arrays |
+| JSON | Nested objects and arrays, duplicate decoded keys rejected |
 | YAML | Data-only core schema, no aliases or custom tags |
 | PO / POT | Gettext context and msgid identity; singular and two-slot plural messages |
 | XLIFF 1.2 / 2.0 / 2.1 | Plain-text source/target segments with stable file and unit IDs |

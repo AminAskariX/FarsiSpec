@@ -30,18 +30,30 @@ node bin/farsispec.js contracts --adapter examples/app-adapter.mjs
 
 The catalog fixture deliberately fails. The adapter is a reference implementation, **not an audit of your app**. Connect your own functions for meaningful runtime results. Use `npm link` to install locally; npm registry publication is not yet available.
 
+## FarsiSpec Studio
+
+Run a local, bilingual graphical workspace for catalog audits, project report history, baseline comparison and exports:
+
+```bash
+npm run studio
+```
+
+Open http://127.0.0.1:4173. [Studio guide](docs/STUDIO.en.md) · [راهنمای استودیو](docs/STUDIO.fa.md).
+
 ## What you can verify
 
 | Layer | Coverage |
 | --- | --- |
 | Terminology | Project glossary, approved/forbidden terms, consistency warnings |
 | Pseudo-locale | Synthetic Arabic-script expanded strings for pre-translation layout testing |
-| Catalog | JSON/YAML/PO/POT/XLIFF/restricted PHP, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
+| Catalog | JSON/YAML/PO/POT/XLIFF/restricted PHP, duplicate JSON keys, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
-| Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
+| Runtime | 16 default + 11 opt-in reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow, keyboard, input, mixed-direction and automated accessibility contracts via a Playwright-compatible Page |
 | Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and regression baselines |
 | CI | Composite GitHub Action with artifacts and configurable gate |
+
+For search, monetary rounding and civil date parsing contracts, see [extended locale policies](docs/LOCALE.en.md) · [قراردادهای اجرایی تکمیلی](docs/LOCALE.fa.md).
 
 For HTML and accessibility checks, see [accessibility guide](docs/ACCESSIBILITY.en.md) · [راهنمای دسترس‌پذیری](docs/ACCESSIBILITY.fa.md).
 

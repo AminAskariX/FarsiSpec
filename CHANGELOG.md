@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+- Functional loopback Studio with bilingual responsive UI, themes, optional report history, scoped comparison and exports.
+- Worker isolation, request/session controls and bounded audit execution.
+- Reject duplicate decoded JSON keys.
+- Eleven opt-in search, exact monetary rounding and civil Jalali parsing contracts.
+- Studio and extended locale documentation in both languages.
+
 ## 0.7.0
 - Opt-in HTML structural contracts via parse5.
 - axe-core accessibility violations and manual-review diagnostics.

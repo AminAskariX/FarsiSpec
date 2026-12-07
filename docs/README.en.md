@@ -18,6 +18,8 @@ npm test
 node bin/farsispec.js --help
 ```
 
+For a graphical alternative, run npm run studio and follow the [Studio guide](STUDIO.en.md).
+
 ## 2. Compare your catalogs
 
 Export source and Persian translations as JSON using the same structure (nested objects and arrays are supported). See [catalog formats](FORMATS.en.md) for YAML, Gettext, XLIFF and restricted PHP support.
