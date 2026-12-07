@@ -1,14 +1,17 @@
 import {parseStrictJson} from './strict-json.js';
 import {parseDocument,isMap,isSeq,isScalar} from 'yaml';
-import {readPhp} from './structured-formats.js';
+import {poOffsets} from './po-locations.js';
+import {readPhp,readXliff} from './structured-formats.js';
 // Exact target positions only; absent keys do not acquire a fake parent line.
 export function locateCatalogIssues(report,text,format='json'){
- if(!['json','yaml','yml','php'].includes(format))return report;
- if(typeof text!=='string'||text.length>10000000)throw Error('Invalid target JSON');
+ if(!['json','yaml','yml','php','po','pot','xlf','xliff'].includes(format))return report;
+ if(typeof text!=='string'||text.length>10000000)throw Error('Invalid target catalog');
  const original=text,offsets=new Map(),bom=text.startsWith('\ufeff')?1:0;
  const body=text.slice(bom),pointer=k=>k.replace(/~/g,'~0').replace(/\//g,'~1');
  if(format==='json')parseStrictJson(body,offsets);
  else if(format==='php')readPhp(body,offsets);
+ else if(['po','pot'].includes(format))poOffsets(body,offsets);
+ else if(['xlf','xliff'].includes(format))readXliff(body,'target',offsets);
  else{
   const doc=parseDocument(body,{schema:'core',uniqueKeys:true,strict:true});
   if(doc.errors.length||doc.warnings.length)throw Error('Invalid YAML');

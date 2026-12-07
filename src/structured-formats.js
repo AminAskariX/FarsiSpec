@@ -27,37 +27,46 @@ export function readPo(text,role){
  }
  return out;
 }
-export function readXliff(text,role){
- const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='';
+export function readXliff(text,role,offsets){
+ const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='',nativeData=null;
  const parser=new SaxesParser({xmlns:true});
  const attr=(n,k)=>n.attributes[k]?.value;
+ const pointer=k=>k.replace(/~/g,'~0').replace(/\//g,'~1');
  const fail=m=>{throw Error('XLIFF: '+m);};
  parser.on('doctype',()=>fail('DTD forbidden'));
  parser.on('error',e=>{throw e;});
  parser.on('opentag',n=>{
   const tag=n.local;stack.push(tag);
   if(stack.length>100)fail('nesting limit');
+  if(nativeData)fail('nested originalData unsupported');
   if(field){
    const paired=version==='1.2'?tag==='g':tag==='pc';
    const single=version==='1.2'?['x','ph','bpt','ept','it'].includes(tag):['ph','sc','ec'].includes(tag);
    const native=version==='1.2'&&['ph','bpt','ept','it'].includes(tag);
    if((!paired&&!single)||!attr(n,'id')||codes.some(c=>c.single))fail('unsupported inline XML code or missing id');
    const attrs=Object.values(n.attributes).filter(a=>a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local??a.name,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
-   const code={tag,attrs,single,native,body:''};codes.push(code);
-   if(!single)segment[field]+=encodeInlineCode(['open',tag,attrs]);return;
+   const refs=[];
+   for(const a of ['dataRef','dataRefStart','dataRefEnd'])if(attr(n,a)!==undefined){const ref=attr(n,a);if(!unit.data.has(ref))fail('unresolved originalData reference '+ref);refs.push([a,unit.data.get(ref)]);}
+   const code={tag,attrs,single,native,body:'',refs};codes.push(code);
+   if(!single)segment[field]+=encodeInlineCode(['open',tag,attrs,refs]);return;
   }
   if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
   if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
   if(tag==='trans-unit'||tag==='unit'){
    if(unit)fail('nested units unsupported');
-   unit={id:attr(n,'id'),segments:0};if(!unit.id)fail('unit id required');
+   unit={id:attr(n,'id'),segments:0,data:new Map()};if(!unit.id)fail('unit id required');
    if(tag==='trans-unit')segment={id:'',source:null,target:null};
   }
+  if(tag==='data'&&stack.at(-2)==='originalData'){
+   if(!unit||version==='1.2'||!attr(n,'id')||unit.data.has(attr(n,'id')))fail('invalid originalData');
+   nativeData={id:attr(n,'id'),text:'',attrs:Object.values(n.attributes).filter(a=>a.local!=='id'&&a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))};return;
+  }
   if(tag==='segment'){if(!unit||segment)fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null,state:attr(n,'state')};}
-  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';if(tag==='target'&&version==='1.2')segment.state=attr(n,'state');}
+  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';if(tag==='target'){segment.targetOffset=text.lastIndexOf('<',parser.position-1);if(version==='1.2')segment.state=attr(n,'state');}}
   if(tag==='ignorable'||tag==='alt-trans')fail('alternative/ignorable segments unsupported');
  });
  const append=s=>{
+  if(nativeData){nativeData.text+=s;return;}
   if(!field)return;
   if(s.includes('⟦FSX:'))fail('reserved inline marker in literal text');
   if(codes.at(-1)?.single){const c=codes.at(-1);if(c.native)c.body+=s;else if(s.trim())fail('inline native code body unsupported');return;}
@@ -68,14 +77,15 @@ export function readXliff(text,role){
   if(!unit||!segment||segment.source===null)fail('missing source');
   const k=JSON.stringify([fileId,unit.id,segment.id]);
   const pending=['initial','new','needs-translation'].includes(segment.state);
-  put(out,k,role==='source'?segment.source:pending?'':segment.target??'');unit.segments++;segment=null;
+  put(out,k,role==='source'?segment.source:pending?'':segment.target??'');if(offsets&&segment.targetOffset>=0)offsets.set('/'+pointer(k),segment.targetOffset);unit.segments++;segment=null;
  }
  parser.on('closetag',n=>{
   const tag=n.local;
+  if(nativeData){if(tag!=='data')fail('invalid originalData');unit.data.set(nativeData.id,[nativeData.attrs,nativeData.text]);nativeData=null;stack.pop();return;}
   if(field&&codes.length){
    const c=codes.pop();if(c.tag!==tag)fail('invalid inline nesting');
-   if(c.single)segment[field]+=encodeInlineCode(c.native?['native',c.tag,c.attrs,c.body]:['single',c.tag,c.attrs]);
-   else segment[field]+=encodeInlineCode(['close',c.tag,c.attrs]);
+   if(c.single)segment[field]+=encodeInlineCode(c.native?['native',c.tag,c.attrs,c.body,c.refs]:['single',c.tag,c.attrs,c.refs]);
+   else segment[field]+=encodeInlineCode(['close',c.tag,c.attrs,c.refs]);
    stack.pop();return;
   }
   if(field===tag)field=null;
