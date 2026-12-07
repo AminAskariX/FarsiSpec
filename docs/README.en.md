@@ -8,11 +8,12 @@ You do not need to understand Persian grammar to find a missing variable, the wr
 
 ## 1. Install and run
 
-Requires Node.js 20+ and Git. Clone the project, run `npm test`, and optionally run `npm link` to make the `farsispec` executable available. No npm registry release yet.
+Requires Node.js 20+ and Git. Clone the project, run `npm test`, and optionally run `npm link` to make the `farsispec` executable available. Run npm install before testing. No npm registry release yet.
 
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
 cd FarsiSpec
+npm install
 npm test
 node bin/farsispec.js --help
 ```
@@ -36,7 +37,7 @@ Each report contains a stable rule ID, severity, JSON Pointer, English message a
 | unicode.arabic-letters | Replace Arabic yeh/kaf with Persian equivalents unless intentional |
 | unicode.bidi-isolate | Balance direction isolates |
 | catalog.unchanged | Ask whether the English word is an intentional brand or untranslated text |
-| template.icu-review | Use your ICU parser and review plural/select branches |
+| icu.syntax / icu.arguments / icu.selectors | Repair malformed ICU, preserve variables and required branches |
 
 Run `node bin/farsispec.js rules` for the machine-readable bilingual rule catalog. Not every warning is a defect. Do not blanket-replace Unicode characters or translate identifiers.
 
@@ -136,6 +137,6 @@ Use LTR for email, serial numbers or other machine identifiers when your design 
 - Arrange human review of meaning, tone, accessibility and cultural appropriateness.
 - Keep the report and the tested app commit in CI artifacts.
 
-FarsiSpec runs locally by default and does not send catalogs to a translation service. A supplied adapter or browser page may perform its own network requests. JSON reports can contain translation tokens and technical values; treat them as project data. No claim of semantic correctness, ICU completeness, or full accessibility is made.
+FarsiSpec runs locally by default and does not send catalogs to a translation service. A supplied adapter or browser page may perform its own network requests. JSON reports can contain translation tokens and technical values; treat them as project data. No claim of semantic correctness, support for all message dialects, or full accessibility is made. See [advanced workflows](ADVANCED.en.md) for ICU, baseline and SARIF usage.
 
 <p align="center"><img src="assets/workflow.svg" alt="Engineering workflow" width="100%"></p>

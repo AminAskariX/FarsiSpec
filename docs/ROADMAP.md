@@ -7,9 +7,14 @@
 - English-first landing documentation and complete bilingual onboarding.
 - Original SVG artwork using turquoise, warm brass and Persian geometric motifs.
 
+## v0.3.0 — structural regression foundation
+- FormatJS ICU AST comparison, branch-specific diagnostics, simple rich-text tag and formatter checks.
+- Multiset baseline comparison and SARIF 2.1.0 export (downstream upload not verified).
+- Pinned Ubuntu 24.04 for Chromium CI.
+
 ## Next milestones
-1. ICU AST parsing and branch compatibility, rich-text tag/attribute verification, format-specific catalog adapters.
-2. Regression baselines and SARIF/GitHub annotations, coverage tracking and explicit suppressions.
+1. Format-specific catalog adapters, HTML attribute verification and glossary policy.
+2. GitHub annotations and downstream upload verification, coverage tracking and explicit suppressions.
 3. Browser interaction scenarios, keyboard order, screenshot baselines and accessibility integration.
 4. App-specific monetary rounding, calendar parsing round trips and property-based tests.
 5. Local graphical report viewer, release packaging and npm publication.

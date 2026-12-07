@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+- ICU AST contracts via FormatJS, including nested branches and tags.
+- Baseline comparison and SARIF export.
+- Pin browser CI to Ubuntu 24.04 to avoid incompatible runner OS.
+- Advanced bilingual documentation.
+
 ## 0.2.0
 - Bilingual actionable diagnostics and English-first onboarding.
 - Runtime adapter with 16 fixed locale contracts.

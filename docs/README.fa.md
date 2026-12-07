@@ -8,11 +8,12 @@
 
 ## ۱. نصب
 
-به Node.js نسخه ۲۰ یا بالاتر و Git نیاز دارید. هسته وابستگی اجرایی خارجی ندارد.
+به Node.js نسخه ۲۰ یا بالاتر و Git نیاز دارید. برای تحلیل ICU یک وابستگی نسخه‌ثابت به FormatJS اضافه شده است.
 
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
 cd FarsiSpec
+npm install
 npm test
 node bin/farsispec.js --help
 ```
@@ -38,7 +39,7 @@ node bin/farsispec.js check --source locales/en.json --target locales/fa.json --
 | unicode.arabic-letters | بررسی ی و ک عربی |
 | unicode.bidi-isolate | متوازن کردن کنترل‌های جهت |
 | catalog.unchanged | بررسی متن ترجمه‌نشده یا برند |
-| template.icu-review | بررسی پیام پیچیده با تجزیه‌گر ICU پروژه |
+| icu.syntax / icu.arguments / icu.selectors | اصلاح ساختار، پارامترها و شاخه‌های ICU |
 
 دستور `node bin/farsispec.js rules` فهرست قوانین و راهنمای اصلاح را نمایش می‌دهد.
 
@@ -103,6 +104,8 @@ console.log(explainIssues(issues));
 ```
 
 جهت RTL برای همه فیلدها مناسب نیست؛ ایمیل و شناسه‌ها در بسیاری از طراحی‌ها LTR هستند. سرریز عمدی در کامپوننت اسکرول‌پذیر را نیز متناسب با طراحی بررسی کنید.
+
+برای تحلیل ICU، گزارش تغییرات و خروجی SARIF، [راهنمای پیشرفته](ADVANCED.fa.md) را بخوانید.
 
 ## ۶. انتشار مطمئن
 

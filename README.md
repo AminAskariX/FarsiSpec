@@ -17,11 +17,12 @@ FarsiSpec is an open-source toolkit for detecting technical localization regress
 
 ## Quick start
 
-Requires Node.js 20+. No runtime dependencies for the core.
+Requires Node.js 20+. Install the pinned ICU parser dependency with npm.
 
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
 cd FarsiSpec
+npm install
 npm test
 node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json --json
 node bin/farsispec.js contracts --adapter examples/app-adapter.mjs
@@ -33,11 +34,13 @@ The catalog fixture deliberately fails. The adapter is a reference implementatio
 
 | Layer | Coverage |
 | --- | --- |
-| Catalog | Missing keys, data types, empty translations, simple interpolation, positional printf order |
+| Catalog | Missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
 | Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow and selected field contracts via a Playwright-compatible Page |
-| Reporting | English/Persian repair guidance, JSON output, CI exit codes and explicit exceptions |
+| Reporting | Bilingual guidance, JSON, SARIF 2.1.0, regression baselines and CI exit codes |
+
+For baseline comparisons, ICU settings and SARIF, see [advanced workflows](docs/ADVANCED.en.md) · [راهنمای پیشرفته](docs/ADVANCED.fa.md).
 
 Start with the [English step-by-step guide](docs/README.en.md) or [راهنمای جامع فارسی](docs/README.fa.md). For contributors: [architecture and roadmap](docs/ROADMAP.md).
 
