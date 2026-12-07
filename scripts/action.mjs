@@ -1,6 +1,6 @@
 import {readFile,mkdir,writeFile,appendFile,realpath} from 'node:fs/promises';
 import {resolve,relative,isAbsolute,sep} from 'node:path';
-import {auditCatalog,parseCatalog,detectFormat,toHtml,toSarif,explainIssues,attachScope} from '../src/index.js';
+import {auditCatalog,parseCatalog,detectFormat,toHtml,toSarif,explainIssues,attachScope,githubAnnotations} from '../src/index.js';
 const workspace=await realpath(process.env.GITHUB_WORKSPACE??process.cwd());
 function inside(path){
  if(!path||isAbsolute(path)||/[\r\n]/.test(path))throw Error('Expected workspace-relative path');
@@ -27,6 +27,7 @@ try{
  await writeFile(resolve(dir,'report.html'),toHtml(r),{flag:'wx'});
  await writeFile(resolve(dir,'report.fa.html'),toHtml(r,{language:'fa'}),{flag:'wx'});
  await writeFile(resolve(dir,'report.sarif'),JSON.stringify(toSarif(r,{artifact:relative(workspace,inside(process.env.FS_TARGET)).split(sep).join('/')}),null,2),{flag:'wx'});
+ if(process.env.FS_ANNOTATIONS==='true')for(const line of githubAnnotations(r,relative(workspace,inside(process.env.FS_TARGET)).split(sep).join('/')))console.log(line);
  const rel=relative(workspace,dir).split(sep).join('/');
  if(process.env.GITHUB_OUTPUT)await appendFile(process.env.GITHUB_OUTPUT,'report='+rel+'/report.json\nhtml='+rel+'/report.html\nerrors='+r.errors+'\nwarnings='+r.warnings+'\n');
  if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,'## FarsiSpec\n\nErrors: '+r.errors+' · Warnings: '+r.warnings+'\n\nCatalog scope coverage: '+(r.coverage.coveragePercent??'N/A')+'%\n\nReports are local to the job.\n');

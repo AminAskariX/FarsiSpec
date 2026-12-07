@@ -18,6 +18,10 @@ inputs:
     description: Fail on warnings as well as errors
     required: false
     default: 'false'
+  annotations:
+    description: Emit up to 20 file-level GitHub annotations (no fabricated lines)
+    required: false
+    default: 'true'
   report-dir:
     description: New report directory relative to workspace
     required: false
@@ -52,5 +56,6 @@ runs:
         FS_TARGET: ${{ inputs.target }}
         FS_CONFIG: ${{ inputs.config }}
         FS_STRICT: ${{ inputs.strict }}
+        FS_ANNOTATIONS: ${{ inputs.annotations }}
         FS_REPORT_DIR: ${{ inputs.report-dir }}
       run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"

@@ -158,3 +158,5 @@ export {applySuppressions,attachScope,policyHash} from './policy.js';
 
 export {comparePng} from './visual.js';
 export {validateSuite,runBrowserSuite} from './browser-suite.js';
+
+export {githubAnnotations} from './annotations.js';
