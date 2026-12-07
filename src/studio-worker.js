@@ -22,12 +22,12 @@ try{
   if(typeof before!=='string'||typeof after!=='string'||before.length>14000000||after.length>14000000)throw Error('Invalid image payload');
   const r=comparePng(Buffer.from(before,'base64'),Buffer.from(after,'base64'),options);
   result={...r,diff:r.diff?r.diff.toString('base64'):null};
- }else if(action==='html')result=toHtml(payload.report,{language:payload.language});
- else if(action==='sarif')result=toSarif(payload.report,{artifact:payload.artifact});
+ }else if(action==='html')result=toHtml(importReport(payload.report),{language:payload.language});
+ else if(action==='sarif')result=toSarif(importReport(payload.report),{artifact:payload.artifact});
  else if(action==='compare'){
   const {previous,current}=payload;
   if(!previous?.scope||!current?.scope||JSON.stringify(canonical(previous.scope))!==JSON.stringify(canonical(current.scope)))throw Error('Baseline scope or policy differs; select matching file names and configuration');
-  result=compareReports(previous,current);
+  result=compareReports(importReport(previous),importReport(current));
  }else if(action==='pseudo')result=pseudoCatalog(catalog(payload.source,'source'),payload.config??{});
  else throw Error('Unsupported action');
  const serialized=JSON.stringify(result);

@@ -23,3 +23,11 @@ test('HTML is standalone, bilingual and escapes untrusted payloads',()=>{
 test('runtime coverage does not count unexecuted fixtures as passed',()=>{
  assert.deepEqual(runtimeCoverage(3,['a','b'],[{severity:'error',path:'b'}]),{kind:'runtime',planned:3,executed:2,unexecuted:1,failedExecuted:1,passedExecuted:1,coveragePercent:66.67});
 });
+
+test('HTML includes physical locations and scope without mixing active and suppressed diagnostics',()=>{
+ const r=auditCatalog({a:'Hi {n}'},{a:'سلام'});
+ r.issues[0].location={line:2,column:3};r.scope={source:'en.json',target:'fa.json',policyHash:'abc',engine:'test'};
+ r.suppressed=[{issue:{rule:'catalog.unchanged',path:'/b'},suppression:{reason:'Approved name',expires:'2030-01-01'}}];
+ const h=toHtml(r);assert.match(h,/L2:3/);assert.match(h,/en\.json → fa\.json/);
+ assert.ok(h.includes('querySelectorAll("#issues .issue")'));assert.ok(h.includes('Approved name'));
+});

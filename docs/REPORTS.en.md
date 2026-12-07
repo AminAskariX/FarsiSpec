@@ -73,3 +73,5 @@ Version 0.12 adds exact key/sequence positions for YAML and restricted PHP. PO m
 ## SARIF interoperability
 
 The SARIF compatibility workflow validates both non-empty and empty SARIF reports against the pinned OASIS 2.1.0 schema using a Draft 4 validator. Optional manual upload_fixture sends intentional fixture diagnostics to GitHub Code Scanning with a separate category. Do not enable it unless you want those sample alerts in this repository. Schema validation alone is not proof of successful ingestion. GitHub upload requires the repository's Code Scanning availability and permissions.
+
+Imported coverage now must reconcile totals and percentages. HTML includes actual physical locations, audit scope and browser suite summaries. The active diagnostics filter does not include reviewed suppressed warnings; they remain separately visible.

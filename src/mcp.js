@@ -28,6 +28,7 @@ export async function startMcp(){
   catch(e){return {isError:true,content:[{type:'text',text:String(e.message??e)}]};}
  });
  tool('audit_catalog','Compare supplied translation file contents and return bilingual technical diagnostics. No filesystem access. Not a linguistic quality certificate.',{source:file,target:file,config});
+ tool('audit_catalog_page','Audit the full catalog, return full totals and one page of active diagnostics. Not an importable complete report. Repeat with identical inputs and nextOffset.',{source:file,target:file,config,offset:z.number().int().min(0).optional(),pageSize:z.number().int().min(1).max(100).optional()});
  tool('explain_rule','Explain a FarsiSpec diagnostic in English and Persian.',{rule:z.string().min(1).max(128)});
  tool('list_rules','List available diagnostic rules and remediation.',{});
  tool('compare_reports','Compare two FarsiSpec reports with compatible scope.',{previous:z.record(z.string(),z.unknown()),current:z.record(z.string(),z.unknown())});
