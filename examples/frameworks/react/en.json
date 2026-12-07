@@ -1,0 +1,4 @@
+{
+  "count": "{n, plural, one {# item} other {# items}}",
+  "title": "Hello, {name}"
+}

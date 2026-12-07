@@ -40,3 +40,7 @@ No external fonts, telemetry or network service is required after installation. 
 The interface supports English/LTR, Persian/RTL and system/light/dark themes. Browser automation, application adapters and accessibility scans remain separate APIs/CLI workflows; Studio currently handles catalog data and report comparisons.
 
 Reviewed warning exceptions are displayed separately. See [policy identity](POLICY-V2.en.md).
+
+## Imported evidence and image comparison
+
+Import a previously exported JSON report, including CLI browser suite reports, without rerunning the audit. Planned/completed combinations are displayed separately. Select two local PNG files (up to 7 MiB each) to run the same pixel comparison engine and inspect baseline, current and diff images. Set the SARIF repository path explicitly. Imported reports are not authenticated or fresh audits. Browser launching from Studio is not supported.

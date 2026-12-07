@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+- Six read-only stdio MCP tools with SDK client integration test.
+- GitHub file-level annotations with workflow-command escaping.
+- Studio JSON report import, suite summaries, PNG comparison and configurable SARIF path.
+- Tested Laravel, WordPress, Vue and React-shaped catalog examples and bilingual MCP guide.
+
 ## 0.9.0
 - Reviewed warning suppressions with rationale and expiry, raw coverage and scoped report comparisons.
 - Sampled Jalali round-trip, exact rounding and search normalization property tests.

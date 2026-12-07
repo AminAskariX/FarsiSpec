@@ -46,6 +46,10 @@ Record and review screenshots, then compare multi-route and multi-viewport tests
 
 [Reviewed exceptions and baseline identity](docs/POLICY-V2.en.md) · [استثناهای بازبینی‌شده](docs/POLICY-V2.fa.md).
 
+## AI agent integration
+
+Run `node bin/farsispec.js mcp` with a compatible local stdio MCP client. [MCP guide](docs/MCP.en.md) · [راهنمای MCP](docs/MCP.fa.md). [Framework examples](examples/frameworks/README.md).
+
 ## What you can verify
 
 | Layer | Coverage |
