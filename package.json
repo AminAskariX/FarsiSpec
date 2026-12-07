@@ -46,7 +46,7 @@
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "2.11.4",
     "yaml": "2.8.2",
-    "gettext-parser": "8.0.2",
+    "gettext-parser": "9.0.1",
     "saxes": "6.0.0"
   }
 }
