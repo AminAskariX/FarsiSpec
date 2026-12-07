@@ -1,6 +1,6 @@
 export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string }
 export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[] }
-export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu' }
+export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
 export function auditJalali(formatter?: Pick<Intl.DateTimeFormat, 'formatToParts'>): Report;
@@ -21,3 +21,10 @@ export function inspectPage(page:{evaluate:(fn:any,arg:any)=>Promise<any>}, opti
 export function auditIcu(source:string,target:string,path?:string):Issue[];
 export function compareReports(previous:Report,current:Report):{introduced:Issue[];persisting:Issue[];resolved:Issue[];passed:boolean};
 export function toSarif(report:Report,options?:{artifact?:string}):unknown;
+
+export interface GlossaryEntry { id:string;source:string;preferred:string[];forbidden?:string[];paths?:string[];severity?:'warning'|'error' }
+export function validateGlossary(rules?:GlossaryEntry[]):GlossaryEntry[];
+export function pseudoText<T>(text:T,options?:Pick<Options,'messageFormat'>):T;
+export function pseudoCatalog<T>(value:T,options?:Pick<Options,'messageFormat'>):T;
+export function parseCatalog(text:string,format?:'json'|'yaml'|'yml'):unknown;
+export function detectFormat(path:string):'json'|'yaml'|'yml';

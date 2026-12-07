@@ -1,5 +1,8 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'glossary.preferred':['Preferred term absent','Consult the project glossary; use an approved equivalent if the context matches.','معادل تأییدشده واژه را با توجه به بافت به کار ببرید.'],
+ 'glossary.forbidden':['Disallowed terminology','Replace the disallowed term with an approved equivalent after contextual review.','پس از بررسی بافت از معادل مجاز استفاده کنید.'],
+ 'glossary.inconsistent':['Inconsistent translation','Review the listed occurrences; unify wording only if they have the same meaning and context.','موارد را بررسی کنید؛ فقط در بافت و معنای یکسان ترجمه را یکدست کنید.'],
  'icu.syntax':['Invalid ICU syntax','Fix the reported syntax in source or target using a valid ICU message with other branches.','ساختار پیام ICU و شاخه other را اصلاح کنید.'],
  'icu.arguments':['Changed ICU arguments','Preserve named arguments, types, tags and # tokens in the indicated branch.','نام و نوع پارامترها و نشانه‌ها را در شاخه مشخص حفظ کنید.'],
  'icu.selectors':['Changed ICU branch selectors','Restore select keys, exact-number selectors and applicable Persian plural branches.','شاخه‌های انتخاب و جمع مرتبط را بازیابی کنید.'],

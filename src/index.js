@@ -1,5 +1,6 @@
 // FarsiSpec: deterministic localization checks.
 import { auditIcu, isIcu } from './icu.js';
+import { validateGlossary, inspectGlossary, inspectConsistency } from './glossary.js';
 const own = (obj, key) => Object.hasOwn(obj, key);
 const issue = (rule, severity, path, message, detail = {}) =>
   ({ rule, severity, path, message, ...detail });
@@ -65,6 +66,8 @@ export function inspectText(value, path = '', options = {}) {
 
 export function auditCatalog(source, target, options = {}) {
   const out = [];
+  const glossary=validateGlossary(options.glossary??[]), pairs=[];
+  if(options.consistency!==undefined&&typeof options.consistency!=='boolean')throw Error('consistency must be boolean');
   compareShape(source, target, '', out);
   const a = flatten(source), b = flatten(target);
   const ignored = new Set(options.ignorePaths || []);
@@ -72,6 +75,8 @@ export function auditCatalog(source, target, options = {}) {
     if (ignored.has(path) || !b.has(path) || typeof original !== 'string') continue;
     const translated = b.get(path);
     if (typeof translated !== 'string') continue;
+    pairs.push({path,source:original,target:translated});
+    out.push(...inspectGlossary(original,translated,path,glossary));
     if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));
     if (options.messageFormat === 'icu' || (options.messageFormat !== 'simple' && (isIcu(original) || isIcu(translated)))) {
       out.push(...auditIcu(original, translated, path));
@@ -87,6 +92,7 @@ export function auditCatalog(source, target, options = {}) {
     }
     latinWord.lastIndex = 0;
   }
+  if(options.consistency)out.push(...inspectConsistency(pairs));
   for (const [path, value] of b) if (!ignored.has(path)) out.push(...inspectText(value, path, options));
   return report(out);
 }
@@ -121,3 +127,7 @@ export { explainRule, explainIssues, listRules } from './guidance.js';
 
 export { auditIcu } from './icu.js';
 export { compareReports, toSarif } from './regression.js';
+
+export { pseudoText,pseudoCatalog } from './pseudo.js';
+export { parseCatalog,detectFormat } from './formats.js';
+export { validateGlossary } from './glossary.js';

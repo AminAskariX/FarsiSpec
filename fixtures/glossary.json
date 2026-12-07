@@ -1,0 +1,26 @@
+{
+  "glossary": [
+    {
+      "id": "cart",
+      "source": "cart",
+      "preferred": [
+        "سبد خرید"
+      ],
+      "forbidden": [
+        "کارت"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "checkout",
+      "source": "checkout",
+      "preferred": [
+        "تسویه حساب",
+        "تسویه‌حساب",
+        "پرداخت"
+      ],
+      "severity": "warning"
+    }
+  ],
+  "consistency": true
+}

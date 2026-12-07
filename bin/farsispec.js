@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json';
+import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog } from '../src/index.js';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
@@ -14,9 +14,15 @@ try {
   else {
     if (positionals.length !== 1) throw new Error(usage);
     const load = async path => JSON.parse(await readFile(path, 'utf8'));
+    const catalog=async path=>parseCatalog(await readFile(path,'utf8'),detectFormat(path));
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
-    else if (positionals[0] === 'diff') {
+    else if (positionals[0] === 'pseudo') {
+      if(!values.source)throw Error('pseudo requires --source');
+      const opts=values.config?await load(values.config):{};
+      if(!opts||!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
+      console.log(JSON.stringify(pseudoCatalog(await catalog(values.source),opts),null,2));
+    } else if (positionals[0] === 'diff') {
       if (!values.baseline || !values.current) throw new Error('diff requires --baseline and --current');
       const delta = compareReports(await load(values.baseline),await load(values.current));
       console.log(JSON.stringify(delta,null,2));
@@ -33,7 +39,8 @@ try {
       if (!values.source || !values.target) throw new Error(usage);
       const opts = values.config ? await load(values.config) : {};
       if (!opts || typeof opts !== 'object' || (opts.ignorePaths !== undefined && (!Array.isArray(opts.ignorePaths) || opts.ignorePaths.some(x => typeof x !== 'string')))) throw new Error('Invalid config');
-      result = auditCatalog(await load(values.source), await load(values.target), opts);
+      if(!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
+      result = auditCatalog(await catalog(values.source), await catalog(values.target), opts);
     } else if (positionals[0] === 'calendar') result = auditJalali();
     else throw new Error(usage);
     if (result) {
