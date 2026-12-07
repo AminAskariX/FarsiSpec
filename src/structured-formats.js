@@ -1,0 +1,92 @@
+import gettext from 'gettext-parser';
+import {SaxesParser} from 'saxes';
+const map=()=>Object.create(null);
+function put(obj,k,v){if(Object.hasOwn(obj,k))throw Error('Duplicate catalog key: '+k);obj[k]=v;}
+export function readPo(text,role){
+ const doc=gettext.po.parse(text,{validation:true});
+ const out=map();
+ for(const [context,entries] of Object.entries(doc.translations??{})){
+  const group=map();
+  for(const entry of Object.values(entries)){
+   if(!entry.msgid)continue;
+   const fuzzy=(entry.comments?.flag??'').split(',').some(s=>s.trim()==='fuzzy');
+   const plural=typeof entry.msgid_plural==='string';
+   const slots=plural?2:1;
+   if(role==='target'&&entry.msgstr.length>slots)throw Error('Unsupported PO plural count for '+entry.msgid);
+   if(role==='source')put(group,entry.msgid,plural?[entry.msgid,entry.msgid_plural]:entry.msgid);
+   else {
+    const values=Array.from({length:slots},(_,i)=>fuzzy?'':entry.msgstr[i]??'');
+    put(group,entry.msgid,plural?values:values[0]);
+   }
+  }
+  if(Object.keys(group).length)put(out,context,group);
+ }
+ return out;
+}
+export function readXliff(text,role){
+ const out=map(), stack=[];let version,unit=null,segment=null,field=null,fileId='';
+ const parser=new SaxesParser({xmlns:true});
+ const attr=(n,k)=>n.attributes[k]?.value;
+ const fail=m=>{throw Error('XLIFF: '+m);};
+ parser.on('doctype',()=>fail('DTD forbidden'));
+ parser.on('error',e=>{throw e;});
+ parser.on('opentag',n=>{
+  const tag=n.local;stack.push(tag);
+  if(stack.length>100)fail('nesting limit');
+  if(field)fail('inline XML markup requires an explicit converter');
+  if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
+  if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
+  if(tag==='trans-unit'||tag==='unit'){
+   if(unit)fail('nested units unsupported');
+   unit={id:attr(n,'id'),segments:0};if(!unit.id)fail('unit id required');
+   if(tag==='trans-unit')segment={id:'',source:null,target:null};
+  }
+  if(tag==='segment'){if(!unit||segment)fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null};}
+  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';}
+  if(tag==='ignorable'||tag==='alt-trans')fail('alternative/ignorable segments unsupported');
+ });
+ const append=s=>{if(field)segment[field]+=s;};
+ parser.on('text',append);parser.on('cdata',append);
+ function finish(){
+  if(!unit||!segment||segment.source===null)fail('missing source');
+  const k=JSON.stringify([fileId,unit.id,segment.id]);
+  put(out,k,role==='source'?segment.source:segment.target??'');unit.segments++;segment=null;
+ }
+ parser.on('closetag',n=>{
+  const tag=n.local;
+  if(field===tag)field=null;
+  if(tag==='segment'||tag==='trans-unit')finish();
+  if(tag==='unit'||tag==='trans-unit'){if(!unit?.segments)fail('unit without segments');unit=null;}
+  stack.pop();
+ });
+ parser.write(text).close();if(!version)fail('empty input');return out;
+}
+// Restricted PHP grammar: return [string => string|array] or array(...).
+// No eval, include, interpolation, calls or expressions.
+export function readPhp(text){
+ let i=0;
+ const fail=()=>{throw Error('Unsupported PHP catalog syntax at offset '+i);};
+ function ws(){while(i<text.length){const m=/^(?:\s+|\/\/[^\r\n]*|#[^\r\n]*|\/\*[\s\S]*?\*\/)/.exec(text.slice(i));if(!m)break;i+=m[0].length;}}
+ function eat(s){ws();if(text.startsWith(s,i)){i+=s.length;return true;}return false;}
+ function need(s){if(!eat(s))fail();}
+ function str(){
+  ws();const q=text[i++];if(q!=="'"&&q!=='"')fail();let out='';
+  while(i<text.length){
+   const c=text[i++];if(c===q)return out;
+   if(q==='"'&&c==='$')fail();
+   if(c!=='\\'){out+=c;continue;}
+   const n=text[i++];if(n===undefined)fail();
+   if(q==="'"){out+=n==="'"||n==='\\'?n:'\\'+n;}
+   else {const escapes={n:'\n',r:'\r',t:'\t','\\':'\\','"':'"','$':'$'};if(!Object.hasOwn(escapes,n))fail();out+=escapes[n];}
+  }
+  fail();
+ }
+ function value(depth){
+  if(depth>100)fail();ws();
+  let end;
+  if(eat('['))end=']';else if(eat('array')){need('(');end=')';}else return str();
+  const out=map();if(eat(end))return out;
+  while(true){const k=str();need('=>');put(out,k,value(depth+1));if(eat(end))return out;need(',');if(eat(end))return out;}
+ }
+ need('<?php');need('return');const result=value(0);need(';');eat('?>');ws();if(i!==text.length||typeof result==='string')fail();return result;
+}

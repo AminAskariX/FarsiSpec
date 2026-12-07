@@ -26,10 +26,14 @@ export interface GlossaryEntry { id:string;source:string;preferred:string[];forb
 export function validateGlossary(rules?:GlossaryEntry[]):GlossaryEntry[];
 export function pseudoText<T>(text:T,options?:Pick<Options,'messageFormat'>):T;
 export function pseudoCatalog<T>(value:T,options?:Pick<Options,'messageFormat'>):T;
-export function parseCatalog(text:string,format?:'json'|'yaml'|'yml'):unknown;
-export function detectFormat(path:string):'json'|'yaml'|'yml';
+export function parseCatalog(text:string,format?:CatalogFormat,options?:{role?:'source'|'target'}):unknown;
+export function detectFormat(path:string):CatalogFormat;
 
 export interface CatalogCoverage {kind:'catalog';total:number;excluded:number;missing:number;wrongType:number;empty:number;checked:number;withErrors:number;withWarnings:number;clean:number;eligible:number;coveragePercent:number|null;cleanPercent:number|null}
 export interface RuntimeCoverage {kind:'runtime';planned:number;executed:number;unexecuted:number;failedExecuted:number;passedExecuted:number;coveragePercent:number|null}
 export function runtimeCoverage(planned:number,executed:string[],issues:Issue[]):RuntimeCoverage;
 export function toHtml(report:Report,options?:{language?:'en'|'fa'}):string;
+
+export type CatalogFormat='json'|'yaml'|'yml'|'po'|'pot'|'xlf'|'xliff'|'php';
+export type ScenarioStep={action:'focus'|'tab'|'fill'|'press'|'expectValue'|'expectFocus'|'expectText'|'expectDirection';selector:string;value?:string;reverse?:boolean};
+export function inspectScenario(page:any,scenario:{id:string;steps:ScenarioStep[]}):Promise<{issues:Issue[];executed:string[];planned:number}>;

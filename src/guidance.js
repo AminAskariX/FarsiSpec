@@ -1,5 +1,8 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'scenario.focus':['Keyboard focus mismatch','Check DOM order and tabindex; do not reverse keyboard order solely because the page is RTL.','ترتیب DOM و tabindex را بررسی کنید.'],
+ 'scenario.assertion':['Interaction contract mismatch','Reproduce the specified interaction and compare actual versus expected values.','تعامل مشخص‌شده را بازتولید و مقادیر را مقایسه کنید.'],
+ 'scenario.execution':['Interaction not executed','Check the selector, page readiness and element state. Remaining steps were not executed.','سلکتور، آمادگی صفحه و وضعیت عنصر را بررسی کنید.'],
  'glossary.preferred':['Preferred term absent','Consult the project glossary; use an approved equivalent if the context matches.','معادل تأییدشده واژه را با توجه به بافت به کار ببرید.'],
  'glossary.forbidden':['Disallowed terminology','Replace the disallowed term with an approved equivalent after contextual review.','پس از بررسی بافت از معادل مجاز استفاده کنید.'],
  'glossary.inconsistent':['Inconsistent translation','Review the listed occurrences; unify wording only if they have the same meaning and context.','موارد را بررسی کنید؛ فقط در بافت و معنای یکسان ترجمه را یکدست کنید.'],

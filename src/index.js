@@ -138,3 +138,5 @@ export { validateGlossary } from './glossary.js';
 
 export { toHtml } from './html.js';
 export { runtimeCoverage } from './coverage.js';
+
+export {inspectScenario} from './scenarios.js';

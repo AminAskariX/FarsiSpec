@@ -14,9 +14,9 @@ async function input(path){
  return p;
 }
 try{
- const load=async path=>parseCatalog(await readFile(await input(path),'utf8'),detectFormat(path));
+ const load=async (path,role='target')=>parseCatalog(await readFile(await input(path),'utf8'),detectFormat(path),{role});
  const options=process.env.FS_CONFIG?JSON.parse(await readFile(await input(process.env.FS_CONFIG),'utf8')):{};
- const r=auditCatalog(await load(process.env.FS_SOURCE),await load(process.env.FS_TARGET),options);
+ const r=auditCatalog(await load(process.env.FS_SOURCE,'source'),await load(process.env.FS_TARGET),options);
  r.issues=explainIssues(r.issues);
  const dir=inside(process.env.FS_REPORT_DIR??'farsispec-report');
  // Require a new directory and verify the parent is not an escaping symlink.

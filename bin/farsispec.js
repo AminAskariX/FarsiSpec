@@ -14,7 +14,7 @@ try {
   else {
     if (positionals.length !== 1) throw new Error(usage);
     const load = async path => JSON.parse(await readFile(path, 'utf8'));
-    const catalog=async path=>parseCatalog(await readFile(path,'utf8'),detectFormat(path));
+    const catalog=async (path,role='target')=>parseCatalog(await readFile(path,'utf8'),detectFormat(path),{role});
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
     else if (positionals[0] === 'html') {
@@ -24,7 +24,7 @@ try {
       if(!values.source)throw Error('pseudo requires --source');
       const opts=values.config?await load(values.config):{};
       if(!opts||!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
-      console.log(JSON.stringify(pseudoCatalog(await catalog(values.source),opts),null,2));
+      console.log(JSON.stringify(pseudoCatalog(await catalog(values.source,'source'),opts),null,2));
     } else if (positionals[0] === 'diff') {
       if (!values.baseline || !values.current) throw new Error('diff requires --baseline and --current');
       const delta = compareReports(await load(values.baseline),await load(values.current));
@@ -43,7 +43,7 @@ try {
       const opts = values.config ? await load(values.config) : {};
       if (!opts || typeof opts !== 'object' || (opts.ignorePaths !== undefined && (!Array.isArray(opts.ignorePaths) || opts.ignorePaths.some(x => typeof x !== 'string')))) throw new Error('Invalid config');
       if(!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
-      result = auditCatalog(await catalog(values.source), await catalog(values.target), opts);
+      result = auditCatalog(await catalog(values.source,'source'), await catalog(values.target), opts);
     } else if (positionals[0] === 'calendar') result = auditJalali();
     else throw new Error(usage);
     if (result) {

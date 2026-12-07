@@ -1,15 +1,21 @@
 import { parseDocument } from 'yaml';
+import {readPo,readXliff,readPhp} from './structured-formats.js';
 // Data-only readers; never evaluate catalog code.
-export function parseCatalog(text,format='json'){
+export function parseCatalog(text,format='json',{role='target'}={}){
  if(typeof text!=='string')throw Error('Catalog must be text');
  if(text.length>10000000)throw Error('Catalog exceeds 10 million characters');
+ if(!['source','target'].includes(role))throw Error('Invalid catalog role');
+ text=text.replace(/^\ufeff/,'');
  let data;
  if(format==='json')data=JSON.parse(text.replace(/^\ufeff/,''));
  else if(format==='yaml'||format==='yml'){
   const doc=parseDocument(text,{schema:'core',uniqueKeys:true,strict:true});
   if(doc.errors.length||doc.warnings.length)throw Error('Invalid YAML: '+[...doc.errors,...doc.warnings].map(e=>e.message).join('; '));
   data=doc.toJS({maxAliasCount:0});
- }else throw Error('Unsupported catalog format: '+format);
+ }else if(['po','pot'].includes(format))data=readPo(text,role);
+ else if(['xlf','xliff'].includes(format))data=readXliff(text,role);
+ else if(format==='php')data=readPhp(text);
+ else throw Error('Unsupported catalog format: '+format);
  if(!data||typeof data!=='object')throw Error('Catalog root must be an object or array');
  function check(v,depth=0){
   if(depth>100)throw Error('Catalog nesting exceeds 100');
@@ -23,6 +29,6 @@ export function parseCatalog(text,format='json'){
 }
 export function detectFormat(path){
  const ext=String(path).split('.').pop().toLowerCase();
- if(['json','yaml','yml'].includes(ext))return ext;
+ if(['json','yaml','yml','po','pot','xlf','xliff','php'].includes(ext))return ext;
  throw Error('Unsupported catalog file extension: '+ext);
 }
