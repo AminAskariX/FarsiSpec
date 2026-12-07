@@ -17,3 +17,24 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts @lingui/core@5.4.1 @lingui/react@5.4.1 @lingui/message-utils@5.4.1 react@19.1.2 react-dom@19.1.2 playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node test-integration/lingui-runtime.mjs
+  laravel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          tools: composer:v2
+          coverage: none
+      - run: npm ci --ignore-scripts
+      - name: Install test-only Laravel translation component
+        run: |
+          mkdir -p "$RUNNER_TEMP/fs-laravel"
+          cd "$RUNNER_TEMP/fs-laravel"
+          composer require illuminate/translation:13.44.1 --no-interaction --no-scripts --no-plugins --prefer-dist
+      - run: node test-integration/laravel-runtime.mjs "$RUNNER_TEMP/fs-laravel/vendor/autoload.php"
