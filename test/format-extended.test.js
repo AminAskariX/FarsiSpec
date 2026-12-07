@@ -19,5 +19,5 @@ test('XLIFF 1.2 native code body is preserved as data and checked',()=>{
 test('XLIFF 2 separated sc and ec are checked by exact technical markers',()=>{
  const x='<xliff version="2.0"><file id="app"><unit id="u"><segment><source><sc id="1"/>Hello<ec id="2" startRef="1"/></source><target><sc id="1"/>سلام<ec id="2" startRef="1"/></target></segment></unit></file></xliff>';
  const a=parseCatalog(x,'xlf',{role:'source'});assert.equal(auditCatalog(a,parseCatalog(x,'xlf')).errors,0);
- assert.ok(auditCatalog(a,parseCatalog(x.replace('سلام<ec id="2" startRef="1"','سلام<ec id="2" startRef="9"'),'xlf')).errors>0);
+ assert.throws(()=>parseCatalog(x.replace('سلام<ec id="2" startRef="1"','سلام<ec id="2" startRef="9"'),'xlf'),/unresolved/);
 });

@@ -28,12 +28,29 @@ export function readPo(text,role){
  return out;
 }
 export function readXliff(text,role,offsets){
- const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='',nativeData=null,totalText=0;
+ const out=map(),stack=[],codes=[];let version,namespace='',unit=null,segment=null,field=null,fileId='',nativeData=null,totalText=0;
+ const files=new Set(),units=new Set();
  const parser=new SaxesParser({xmlns:true});
  const attr=(n,k)=>n.attributes[k]?.value;
  const pointer=k=>k.replace(/~/g,'~0').replace(/\//g,'~1');
  const fail=m=>{throw Error('XLIFF: '+m);};
  function addText(s){if(segment[field].length+s.length>1000000||totalText+s.length>10000000)fail('normalized text limit exceeded');segment[field]+=s;totalText+=s.length;}
+ function verifyPair(tag,n){
+  if(!['sc','ec','bpt','ept'].includes(tag))return;
+  const state=unit.pairs[field];
+  if(attr(n,'isolated')==='yes')fail('isolated code unsupported');
+  if(tag==='sc'||tag==='ec'){
+   const key=tag==='sc'?attr(n,'id'):attr(n,'startRef');
+   if(!key)fail('missing startRef');
+   if(tag==='sc'){if(state.seen.has(key))fail('duplicate start code '+key);state.seen.add(key);state.open.add(key);}
+   else if(!state.open.delete(key))fail('unresolved or repeated end code '+key);
+  }else{
+   const rid=attr(n,'rid');
+   if(rid){if(tag==='bpt'){if(state.seen.has(rid))fail('duplicate pair reference '+rid);state.seen.add(rid);state.open.add(rid);}else if(!state.open.delete(rid))fail('unresolved pair reference '+rid);}
+   else if(tag==='bpt')state.implicit++;
+   else if(state.implicit===0)fail('unpaired native end code');else state.implicit--;
+  }
+ }
  function marker(v){const raw=JSON.stringify(v);if(raw.length>250000)fail('inline code limit exceeded');return encodeInlineCode(v);}
  parser.on('doctype',()=>fail('DTD forbidden'));
  parser.on('error',e=>{throw e;});
@@ -46,25 +63,31 @@ export function readXliff(text,role,offsets){
    const single=version==='1.2'?['x','ph','bpt','ept','it'].includes(tag):['ph','sc','ec'].includes(tag);
    const native=version==='1.2'&&['ph','bpt','ept','it'].includes(tag);
    if((!paired&&!single)||!attr(n,'id')||codes.some(c=>c.single))fail('unsupported inline XML code or missing id');
+   if(n.uri!==namespace)fail('foreign inline namespace');
+   if(attr(n,'copyOf')!==undefined)fail('copyOf references unsupported');
+   verifyPair(tag,n);
    const attrs=Object.values(n.attributes).filter(a=>a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local??a.name,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
    const refs=[];
    for(const a of ['dataRef','dataRefStart','dataRefEnd'])if(attr(n,a)!==undefined){const ref=attr(n,a);if(!unit.data.has(ref))fail('unresolved originalData reference '+ref);refs.push([a,unit.data.get(ref)]);}
    const code={tag,attrs,single,native,body:'',refs};codes.push(code);
    if(!single)addText(marker(['open',tag,attrs,refs]));return;
   }
-  if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
-  if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
+  if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');namespace=n.uri;if(namespace&&namespace!=='urn:oasis:names:tc:xliff:document:'+(version==='1.2'?'1.2':'2.0'))fail('unexpected document namespace');}
+  if(['file','unit','trans-unit','segment','source','target','originalData','data'].includes(tag)&&n.uri!==namespace)fail('foreign structural namespace');
+  if(tag==='file'){if(stack.length!==2||fileId)fail('nested file');fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId||files.has(fileId))fail('missing or duplicate file identifier');files.add(fileId);units.clear();}
   if(tag==='trans-unit'||tag==='unit'){
-   if(unit)fail('nested units unsupported');
-   unit={id:attr(n,'id'),segments:0,data:new Map()};if(!unit.id)fail('unit id required');
+   if(unit||!fileId||tag!==(version==='1.2'?'trans-unit':'unit')||!stack.slice(2,-1).every(t=>['body','group'].includes(t)))fail('unit outside supported hierarchy');
+   const id=attr(n,'id');if(!id||units.has(id))fail('missing or duplicate unit identifier');units.add(id);
+   const pairState=()=>({open:new Set(),seen:new Set(),implicit:0});
+   unit={id,segments:0,data:new Map(),pairs:{source:pairState(),target:pairState()}};
    if(tag==='trans-unit')segment={id:'',source:null,target:null};
   }
   if(tag==='data'&&stack.at(-2)==='originalData'){
    if(!unit||version==='1.2'||!attr(n,'id')||unit.data.has(attr(n,'id')))fail('invalid originalData');
    nativeData={id:attr(n,'id'),text:'',attrs:Object.values(n.attributes).filter(a=>a.local!=='id'&&a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'))};return;
   }
-  if(tag==='segment'){if(!unit||segment)fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null,state:attr(n,'state')};}
-  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';if(tag==='target'){segment.targetOffset=text.lastIndexOf('<',parser.position-1);if(version==='1.2')segment.state=attr(n,'state');}}
+  if(tag==='segment'){if(version==='1.2'||!unit||segment||stack.at(-2)!=='unit')fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null,state:attr(n,'state')};}
+  if(tag==='source'||tag==='target'){if(!segment||stack.at(-2)!==(version==='1.2'?'trans-unit':'segment'))fail('source/target outside segment');if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';if(tag==='target'){segment.targetOffset=text.lastIndexOf('<',parser.position-1);if(version==='1.2')segment.state=attr(n,'state');}}
   if(tag==='ignorable'||tag==='alt-trans')fail('alternative/ignorable segments unsupported');
  });
  const append=s=>{
@@ -92,10 +115,11 @@ export function readXliff(text,role,offsets){
   }
   if(field===tag)field=null;
   if(tag==='segment'||tag==='trans-unit')finish();
-  if(tag==='unit'||tag==='trans-unit'){if(!unit?.segments)fail('unit without segments');unit=null;}
+  if(tag==='unit'||tag==='trans-unit'){if(!unit?.segments)fail('unit without segments');for(const s of Object.values(unit.pairs))if(s.open.size||s.implicit)fail('unclosed inline pair');unit=null;}
+  if(tag==='file')fileId='';
   stack.pop();
  });
- parser.write(text).close();if(!version)fail('empty input');return out;
+ parser.write(text).close();if(!version||!Object.keys(out).length)fail('no supported translation segments');return out;
 }
 // Restricted PHP grammar: return [string => string|array] or array(...).
 // No eval, include, interpolation, calls or expressions.
