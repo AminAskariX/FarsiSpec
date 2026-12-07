@@ -21,7 +21,7 @@ function flatten(value, path = '', map = new Map()) {
 // messages are intentionally flagged for review rather than misparsed.
 function tokens(s) {
   return [...s.matchAll(/\{\{\s*([\w.-]+)\s*\}\}|\{\s*([\w.-]+)\s*\}|(?<![\w:]):([A-Za-z_]\w*)|%(?:\d+\$)?[sdif]/g)]
-    .map(m => m[1] || m[2] || m[3] || m[0]).sort();
+    .map(m => m[1] ? '{{'+m[1]+'}}' : m[2] ? '{'+m[2]+'}' : m[3] ? ':'+m[3] : m[0]).sort();
 }
 function type(v) {
   return v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
@@ -77,6 +77,10 @@ export function auditCatalog(source, target, options = {}) {
     } else if (JSON.stringify(tokens(original)) !== JSON.stringify(tokens(translated))) {
       out.push(issue('template.placeholders', 'error', path, 'Placeholder set or multiplicity differs.', { expected: tokens(original), actual: tokens(translated) }));
     }
+    const printf = s => [...s.matchAll(/%%|%[sdif]/g)].map(m=>m[0]).filter(t=>t!=='%%');
+    if (JSON.stringify(printf(original)) !== JSON.stringify(printf(translated)) && JSON.stringify(tokens(original)) === JSON.stringify(tokens(translated))) {
+      out.push(issue('template.printf-order','error',path,'Non-indexed printf token order differs.',{expected:printf(original),actual:printf(translated)}));
+    }
     if (original === translated && latinWord.test(original)) {
       out.push(issue('catalog.unchanged', 'warning', path, 'Unchanged Latin source; review brand names and untranslated strings.'));
     }
@@ -109,3 +113,7 @@ export function auditJalali(formatter = new Intl.DateTimeFormat('fa-IR-u-ca-pers
   }
   return report(out);
 }
+
+export { inspectContracts, contractCases, referenceAdapter } from './contracts.js';
+export { inspectPage } from './browser.js';
+export { explainRule, explainIssues, listRules } from './guidance.js';

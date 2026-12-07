@@ -5,3 +5,15 @@ export function inspectText(value: unknown, path?: string, options?: Options): I
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
 export function auditJalali(formatter?: Pick<Intl.DateTimeFormat, 'formatToParts'>): Report;
 export function report(issues: Issue[]): Report;
+
+export interface Guidance { title:string; fix:string; fixFa:string }
+export function explainRule(rule:string): Guidance | null;
+export function explainIssues(issues:Issue[]): (Issue & {guidance:Guidance|null})[];
+export function listRules(): (Guidance & {rule:string})[];
+export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory';
+export type ContractAdapter = Partial<Record<ContractOperation, (input:any)=>unknown | Promise<unknown>>>;
+export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number;expected:string}>[];
+export const referenceAdapter: ContractAdapter;
+export function inspectContracts(adapter:ContractAdapter, operations?:ContractOperation[]):Promise<{issues:Issue[];executed:string[];planned:number}>;
+export interface BrowserOptions { root?:string;direction?:'rtl'|'ltr';language?:string;checkOverflow?:boolean;elements?:{selector:string;direction?:'rtl'|'ltr';noOverflow?:boolean}[] }
+export function inspectPage(page:{evaluate:(fn:any,arg:any)=>Promise<any>}, options?:BrowserOptions):Promise<{issues:Issue[];snapshot:unknown}>;
