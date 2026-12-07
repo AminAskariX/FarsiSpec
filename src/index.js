@@ -1,7 +1,7 @@
 // FarsiSpec: deterministic localization checks.
 import {auditXliffCodes} from './xliff-codes.js';
 import {applySuppressions} from './policy.js';
-import { auditIcu, isIcu } from './icu.js';
+import { auditIcu, isIcu, hasNumericTags } from './icu.js';
 import { auditMarkup } from './markup.js';
 import { catalogCoverage } from './coverage.js';
 import { validateGlossary, inspectGlossary, inspectConsistency } from './glossary.js';
@@ -72,7 +72,7 @@ export function auditCatalog(source, target, options = {}) {
   const out = [];
   if(!options||typeof options!=='object'||Array.isArray(options))throw Error('Invalid config');
   if(options.ignorePaths!==undefined&&(!Array.isArray(options.ignorePaths)||options.ignorePaths.some(p=>typeof p!=='string')))throw Error('Invalid ignorePaths');
-  if(!['auto','simple','icu'].includes(options.messageFormat??'auto')||!['any','persian'].includes(options.digits??'any'))throw Error('Invalid catalog policy');
+  if(!['auto','simple','icu','lingui'].includes(options.messageFormat??'auto')||!['any','persian'].includes(options.digits??'any'))throw Error('Invalid catalog policy');
   if(options.htmlPaths!==undefined&&(!Array.isArray(options.htmlPaths)||options.htmlPaths.some(p=>typeof p!=='string')))throw Error('Invalid htmlPaths');
   const htmlPaths=new Set(options.htmlPaths??[]);
   const glossary=validateGlossary(options.glossary??[]), pairs=[];
@@ -89,8 +89,9 @@ export function auditCatalog(source, target, options = {}) {
     if(htmlPaths.has(path))out.push(...auditMarkup(original,translated,path));
     out.push(...inspectGlossary(original,translated,path,glossary));
     if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));
-    if (options.messageFormat === 'icu' || (options.messageFormat !== 'simple' && (isIcu(original) || isIcu(translated)))) {
-      out.push(...auditIcu(original, translated, path));
+    if (options.messageFormat === 'icu' || (options.messageFormat !== 'simple' && (isIcu(original) || isIcu(translated) || (options.messageFormat==='lingui'&&(hasNumericTags(original)||hasNumericTags(translated)))))) {
+      const numericTags=options.messageFormat==='lingui'||(options.messageFormat!=='icu'&&(hasNumericTags(original)||hasNumericTags(translated)));
+      out.push(...auditIcu(original, translated, path,{numericTags}));
     } else if (JSON.stringify(tokens(original)) !== JSON.stringify(tokens(translated))) {
       out.push(issue('template.placeholders', 'error', path, 'Placeholder set or multiplicity differs.', { expected: tokens(original), actual: tokens(translated) }));
     }

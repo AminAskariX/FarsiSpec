@@ -37,7 +37,7 @@ try {
     } else if (positionals[0] === 'pseudo') {
       if(!values.source)throw Error('pseudo requires --source');
       const opts=values.config?await load(values.config):{};
-      if(!opts||!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
+      if(!opts||!['auto','simple','icu','lingui'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
       console.log(JSON.stringify(pseudoCatalog(await catalog(values.source,'source'),opts),null,2));
     } else if (positionals[0] === 'diff') {
       if (!values.baseline || !values.current) throw new Error('diff requires --baseline and --current');
@@ -56,7 +56,7 @@ try {
       if (!values.source || !values.target) throw new Error(usage);
       const opts = values.config ? await load(values.config) : {};
       if (!opts || typeof opts !== 'object' || (opts.ignorePaths !== undefined && (!Array.isArray(opts.ignorePaths) || opts.ignorePaths.some(x => typeof x !== 'string')))) throw new Error('Invalid config');
-      if(!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
+      if(!['auto','simple','icu','lingui'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
       result = attachScope(auditCatalog(await catalog(values.source,'source'), await catalog(values.target), opts),{source:values.source,target:values.target,config:opts});
       result=locateCatalogIssues(result,await readFile(values.target,'utf8'),detectFormat(values.target));
     } else if (positionals[0] === 'calendar') result = auditJalali();

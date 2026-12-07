@@ -55,7 +55,7 @@ const rules = {
  'browser.element-overflow': ['Element content overflows','Check wrapping, width and deliberate clipping for the selected element.','شکست متن، عرض و برش محتوای المان را بررسی کنید.']
 };
 export function explainRule(rule) {
-  const r = rules[rule];
+  const r = Object.hasOwn(rules,rule)?rules[rule]:null;
   return r ? { title: r[0], fix: r[1], fixFa: r[2] } : null;
 }
 export function explainIssues(issues) {

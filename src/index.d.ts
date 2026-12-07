@@ -1,6 +1,6 @@
 export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string; location?:{line:number;column:number} }
 export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage; scope?:ReportScope; suppressed?:SuppressedIssue[];asOf?:string }
-export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[]; suppressions?:Suppression[];asOf?:string }
+export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'|'lingui'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[]; suppressions?:Suppression[];asOf?:string }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
 export function auditJalali(formatter?: Pick<Intl.DateTimeFormat, 'formatToParts'>): Report;
@@ -18,7 +18,7 @@ export function inspectContracts(adapter:ContractAdapter, operations?:ContractOp
 export interface BrowserOptions { root?:string;direction?:'rtl'|'ltr';language?:string;checkOverflow?:boolean;elements?:{selector:string;direction?:'rtl'|'ltr';noOverflow?:boolean}[] }
 export function inspectPage(page:{evaluate:(fn:any,arg:any)=>Promise<any>}, options?:BrowserOptions):Promise<{issues:Issue[];snapshot:unknown}>;
 
-export function auditIcu(source:string,target:string,path?:string):Issue[];
+export function auditIcu(source:string,target:string,path?:string,options?:{numericTags?:boolean}):Issue[];
 export function compareReports(previous:Report,current:Report):{introduced:Issue[];persisting:Issue[];resolved:Issue[];passed:boolean};
 export function toSarif(report:Report,options?:{artifact?:string}):unknown;
 

@@ -1,14 +1,27 @@
 import { parse, TYPE } from '@formatjs/icu-messageformat-parser';
 export const isIcu = s => /\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal|number|date|time)\b/u.test(s);
+// Lingui rich-text components are numeric tags, unlike FormatJS XML-like tag names.
+export const hasNumericTags=s=>/<\/?\d+\/?>/u.test(s);
+function normalizeNumericTags(a,b){
+ let prefix='fsNumericComponent';
+ while(a.includes(prefix)||b.includes(prefix))prefix+='X';
+ const convert=s=>s.replace(/<(\/?)(\d+)(\/?)>/gu,(match,close,id,single)=>{
+  if(close&&single)return match;
+  const name=prefix+(single?'Single':'Pair')+id;
+  return single?'<'+name+'></'+name+'>':'<'+close+name+'>';
+ });
+ return [convert(a),convert(b)];
+}
 const sort = a => a.sort();
 const eq = (a,b) => JSON.stringify(a) === JSON.stringify(b);
 const signature = n => JSON.stringify([n.type,n.value ?? '',n.type===TYPE.plural?n.pluralType:null,n.type===TYPE.plural?n.offset:null]);
 const active = nodes => nodes.filter(n=>n.type!==TYPE.literal);
 const style = n => typeof n.style==='string'?n.style:n.style?.tokens??n.style?.pattern??null;
-export function auditIcu(source,target,path='') {
+export function auditIcu(source,target,path='',{numericTags=false}={}) {
  const issues=[];
  const add=(rule,message,expected,actual,branch='')=>issues.push({rule,severity:'error',path,message,expected,actual,branch});
  let a,b;
+ if(numericTags)[source,target]=normalizeNumericTags(source,target);
  for(const [side,s] of [['source',source],['target',target]]) {
   try {
    if(s.length>50000)throw Error('Message exceeds 50000 characters');

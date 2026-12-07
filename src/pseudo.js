@@ -29,7 +29,9 @@ function serialize(nodes){
 }
 export function pseudoText(text,{messageFormat='auto'}={}){
  if(typeof text!=='string'||!text.trim())return text;
- const icu=messageFormat==='icu'||(messageFormat==='auto'&&/\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal|number|date|time)\b/u.test(text));
+ const numeric=/<\/?\d+\/?>/u.test(text);
+ const icu=messageFormat==='icu'||((messageFormat==='auto'||messageFormat==='lingui')&&!numeric&&/\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal|number|date|time)\b/u.test(text));
+ if(numeric&&(messageFormat==='lingui'||messageFormat==='auto')&&/\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal|number|date|time)\b/u.test(text))throw Error('Pseudo-localization of numeric rich-text ICU is not supported; use the application compiler');
  if(icu)return '⟦'+serialize(parse(text,{requiresOtherClause:true,shouldParseSkeletons:false}))+'⟧';
  return '⟦'+simple(text)+'⟧';
 }
