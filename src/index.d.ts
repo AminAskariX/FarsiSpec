@@ -12,7 +12,7 @@ export function explainIssues(issues:Issue[]): (Issue & {guidance:Guidance|null}
 export function listRules(): (Guidance & {rule:string})[];
 export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory' | 'normalizeSearch' | 'roundToman' | 'parseJalaliCivil' | 'sortPersian';
 export type ContractAdapter = Partial<Record<ContractOperation, (input:any)=>unknown | Promise<unknown>>>;
-export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number;expected:string}>[];
+export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number|readonly string[];expected:string}>[];
 export const referenceAdapter: ContractAdapter;
 export function inspectContracts(adapter:ContractAdapter, operations?:ContractOperation[]):Promise<{issues:Issue[];executed:string[];planned:number}>;
 export interface BrowserOptions { root?:string;direction?:'rtl'|'ltr';language?:string;checkOverflow?:boolean;elements?:{selector:string;direction?:'rtl'|'ltr';noOverflow?:boolean}[] }
@@ -35,7 +35,7 @@ export function runtimeCoverage(planned:number,executed:string[],issues:Issue[])
 export function toHtml(report:Report,options?:{language?:'en'|'fa'}):string;
 
 export type CatalogFormat='json'|'yaml'|'yml'|'po'|'pot'|'xlf'|'xliff'|'php';
-export type ScenarioStep={action:'focus'|'tab'|'fill'|'press'|'expectValue'|'expectFocus'|'expectText'|'expectDirection';selector:string;value?:string;reverse?:boolean};
+export type ScenarioStep={action:'focus'|'tab'|'fill'|'press'|'click'|'expectVisible'|'expectValue'|'expectFocus'|'expectText'|'expectDirection';selector:string;value?:string;reverse?:boolean};
 export function inspectScenario(page:any,scenario:{id:string;steps:ScenarioStep[]}):Promise<{issues:Issue[];executed:string[];planned:number}>;
 
 export function auditMarkup(source:string,target:string,path?:string):Issue[];

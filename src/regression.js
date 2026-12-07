@@ -8,7 +8,7 @@ export function compareReports(previous,current){
  const old=new Map();
  for(const i of previous.issues){const k=key(i);if(!old.has(k))old.set(k,[]);old.get(k).push(i);}
  const introduced=[],persisting=[];
- for(const i of current.issues){const a=old.get(key(i));if(a?.length){a.shift();persisting.push(i);}else introduced.push(i);}
+ for(const i of current.issues){const a=old.get(key(i));if(a?.length){a.pop();persisting.push(i);}else introduced.push(i);}
  const resolved=[...old.values()].flat();
  return {introduced,persisting,resolved,passed:!introduced.some(i=>i.severity==='error')};
 }

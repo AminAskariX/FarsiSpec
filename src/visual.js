@@ -1,7 +1,9 @@
 import pngjs from 'pngjs';
 const {PNG}=pngjs;
 function read(bytes){
+ if(bytes instanceof Uint8Array&&!Buffer.isBuffer(bytes))bytes=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  if(!Buffer.isBuffer(bytes)||bytes.length>20*1024*1024||bytes.length<24||bytes.toString('hex',0,8)!=='89504e470d0a1a0a')throw Error('Expected bounded PNG');
+ if(bytes.readUInt32BE(8)!==13||bytes.toString('ascii',12,16)!=='IHDR')throw Error('Expected PNG IHDR header');
  const w=bytes.readUInt32BE(16),h=bytes.readUInt32BE(20);
  if(!w||!h||w*h>16000000)throw Error('PNG pixel limit exceeded');
  return PNG.sync.read(bytes);

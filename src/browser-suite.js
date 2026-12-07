@@ -17,6 +17,7 @@ export function validateSuite(config){
  for(const r of config.routes){
   if(!id(r?.id)||seen.has(r.id)||typeof r.path!=='string'||!r.path.startsWith('/')||new URL(r.path,base).origin!==base.origin||typeof r.ready!=='string'||!r.ready)throw Error('Invalid route or missing readiness selector');
   seen.add(r.id);
+  if(r.setup!==undefined){const s=r.setup;if(!s||typeof s.path!=='string'||!s.path.startsWith('/')||new URL(s.path,base).origin!==base.origin||typeof s.ready!=='string'||!s.ready||!s.scenario||!Array.isArray(s.scenario.steps)||!s.scenario.steps.length||s.scenario.steps.length>30)throw Error('Invalid route setup');}
   if(r.visual!==undefined&&(typeof r.visual!=='object'||!r.visual||Array.isArray(r.visual)))throw Error('Invalid visual policy');
   if(r.visual){const {channelTolerance=0,maxChangedPercent=0}=r.visual;if(!Number.isInteger(channelTolerance)||channelTolerance<0||channelTolerance>255||!Number.isFinite(maxChangedPercent)||maxChangedPercent<0||maxChangedPercent>100)throw Error('Invalid visual threshold');}
  }
@@ -58,6 +59,16 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
       if(typeof context.routeWebSocket==='function')await context.routeWebSocket('**/*',ws=>ws.close());
      }
      page=await context.newPage();page.setDefaultTimeout(5000);
+     if(route.setup){
+      const setup=route.setup;
+      try{
+       const start=await page.goto(new URL(setup.path,base).href,{waitUntil:'domcontentloaded',timeout:15000});
+       if(!start||!start.ok()||new URL(page.url()).origin!==base.origin)throw Error('Unexpected setup response');
+       await page.locator(setup.ready).waitFor({state:'visible',timeout:5000});
+       const s=await inspectScenario(page,setup.scenario);run.setup={planned:s.planned,executed:s.executed.length};
+       if(s.issues.length||s.executed.length!==s.planned||new URL(page.url()).origin!==base.origin)throw Error('Setup failed');
+      }catch{throw Error('Route setup failed; inspect trusted test application separately.');}
+     }
      const response=await page.goto(new URL(route.path,base).href,{waitUntil:'domcontentloaded',timeout:15000});
      if(!response||!response.ok()||new URL(page.url()).origin!==base.origin)throw Error('Unexpected navigation response or origin');
      await page.locator(route.ready).waitFor({state:'visible',timeout:5000});
@@ -82,7 +93,7 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
       }
      }
      run.completed=true;
-    }catch(e){add('suite.execution',key,'Route audit could not complete.',route.path,String(e.message));if(page)try{await page.screenshot({path:join(out,key+'.failure.png'),timeout:3000});}catch{}}
+    }catch(e){add('suite.execution',key,'Route audit could not complete.',route.path,String(e.message));if(page&&(!route.setup||run.setup?.executed===run.setup?.planned&&run.setup?.planned>0))try{await page.screenshot({path:join(out,key+'.failure.png'),timeout:3000});}catch{}}
     finally{if(context)await context.close();}
    }
   }finally{await browser.close();}

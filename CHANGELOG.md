@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.12.0
+- Bounded public catalog data validation, PNG header checks and test-only authenticated route setup with redacted setup failures.
 - Common Lingui numeric rich-text ICU contracts, indexed suppressions and bounded JSON policy hashing.
 - Optional persistent local Studio suite artifacts with operator-selected root.
 - Verified PO msgstr and XLIFF target diagnostic positions; compare referenced XLIFF originalData as opaque data.

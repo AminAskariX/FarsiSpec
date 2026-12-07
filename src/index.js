@@ -1,4 +1,5 @@
 // FarsiSpec: deterministic localization checks.
+import {validateCatalogData} from './catalog-data.js';
 import {auditXliffCodes} from './xliff-codes.js';
 import {applySuppressions} from './policy.js';
 import { auditIcu, isIcu, hasNumericTags } from './icu.js';
@@ -69,6 +70,7 @@ export function inspectText(value, path = '', options = {}) {
 }
 
 export function auditCatalog(source, target, options = {}) {
+  validateCatalogData(source);validateCatalogData(target);
   const out = [];
   if(!options||typeof options!=='object'||Array.isArray(options))throw Error('Invalid config');
   if(options.ignorePaths!==undefined&&(!Array.isArray(options.ignorePaths)||options.ignorePaths.some(p=>typeof p!=='string')))throw Error('Invalid ignorePaths');

@@ -49,3 +49,7 @@ Each route/viewport/engine combination is reported separately. Screenshots are t
 The planned/completed matrix counts are independent from issue counts. Browser launch, missing readiness selectors and incomplete scenarios fail explicitly. This is pixel-based regression, not semantic UI understanding or visual accessibility certification. Animation, time, network and font differences may cause false positives. Do not store screenshots containing sensitive data.
 
 The CI workflow runs the same deliberate regression fixture on Chromium, Firefox and WebKit. Studio integration of the browser runner remains future work.
+
+## Test-only authenticated routes
+
+A route may define setup: {path, ready, scenario}. The runner first navigates to that same-origin path, waits for ready, runs up to 30 explicit setup steps, then navigates to the protected route in the same fresh context. New click and expectVisible actions support form submission and readiness. Any setup issue blocks the route; setup failure details are generic rather than echoing entered values. Use only disposable test credentials and a synthetic local app; config and screenshots are not secret stores. Do not use production accounts. Each route starts a new context.

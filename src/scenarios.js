@@ -1,5 +1,5 @@
 // Explicit, test-only Playwright scenario runner. No network or browser launch here.
-const allowed=new Set(['focus','tab','fill','press','expectValue','expectFocus','expectText','expectDirection']);
+const allowed=new Set(['focus','tab','fill','press','click','expectVisible','expectValue','expectFocus','expectText','expectDirection']);
 export async function inspectScenario(page,scenario){
  if(!scenario||typeof scenario.id!=='string'||!scenario.id||!Array.isArray(scenario.steps)||!scenario.steps.length||scenario.steps.length>100)throw Error('Invalid scenario');
  for(const s of scenario.steps){
@@ -17,6 +17,8 @@ export async function inspectScenario(page,scenario){
     const actual=await loc.evaluate(el=>el===el.ownerDocument.activeElement,undefined,{timeout:3000});
     if(!actual)add('scenario.focus','Tab focus differs from expected selector.',true,actual);
    }else if(s.action==='focus')await loc.focus({timeout:3000});
+   else if(s.action==='click')await loc.click({timeout:3000});
+   else if(s.action==='expectVisible')await loc.waitFor({state:'visible',timeout:3000});
    else if(s.action==='fill')await loc.fill(s.value,{timeout:3000});
    else if(s.action==='press')await loc.press(s.value,{timeout:3000});
    else{
