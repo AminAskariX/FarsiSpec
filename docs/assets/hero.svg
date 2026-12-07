@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title">
+<title id="title">FarsiSpec — Persian localization engineering</title>
+<defs><pattern id="tile" width="84" height="84" patternUnits="userSpaceOnUse"><path d="M42 3 55 29 81 42 55 55 42 81 29 55 3 42 29 29Z M0 0 21 21 M84 0 63 21 M0 84 21 63 M84 84 63 63" fill="none" stroke="#76bdb1" stroke-width="1" opacity=".22"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102c36"/><stop offset="1" stop-color="#164b51"/></linearGradient></defs>
+<rect width="1200" height="420" rx="28" fill="url(#bg)"/><rect x="805" width="395" height="420" rx="28" fill="url(#tile)"/>
+<path d="M930 48H1096V95L1155 154V264L1096 323V372H930V323L871 264V154L930 95Z" fill="#143a43" stroke="#d7a464" stroke-width="2"/>
+<path d="M1013 81 1040 151 1110 179 1040 207 1013 277 986 207 916 179 986 151Z" fill="none" stroke="#75c5b7" stroke-width="3"/><path d="M1013 120 1072 179 1013 238 954 179Z" fill="#75c5b7" opacity=".12" stroke="#75c5b7" stroke-width="2"/>
+<path d="M976 181 1001 207 1054 153" fill="none" stroke="#f5d6a4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1013" cy="316" r="5" fill="#d7a464"/><path d="M955 316H997M1029 316H1071" stroke="#d7a464" stroke-width="2"/>
+<path d="M72 105H142" stroke="#d7a464" stroke-width="4" stroke-linecap="round"/><text x="68" y="214" font-family="system-ui,Arial,sans-serif" font-size="90" font-weight="700" fill="#faf7ed">FarsiSpec</text><text x="73" y="272" font-family="system-ui,Arial,sans-serif" font-size="28" fill="#b9e2d9">Persian localization engineering</text><text x="73" y="324" font-family="system-ui,Arial,sans-serif" font-size="22" fill="#d7a464">Verify the behavior. Preserve the language.</text>
+</svg>

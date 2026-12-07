@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title">
+<title id="title">Localization engineering workflow: catalog, runtime, browser, report</title>
+<rect width="1200" height="320" rx="24" fill="#f3efe6"/>
+<path d="M38 42H1162M38 278H1162" stroke="#c5a36e" stroke-width="1.5"/>
+<g fill="none" stroke="#b09b78" stroke-width="2"><path d="M38 42l18 18-18 18-18-18Z M1162 42l18 18-18 18-18-18Z M38 278l18 18-18 18-18-18Z M1162 278l18 18-18 18-18-18Z"/></g>
+<g fill="#e1e9e3" stroke="#34786f" stroke-width="2"><rect x="58" y="76" width="250" height="168" rx="18"/><rect x="336" y="76" width="250" height="168" rx="18"/><rect x="614" y="76" width="250" height="168" rx="18"/><rect x="892" y="76" width="250" height="168" rx="18"/></g>
+<g stroke="#34786f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M308 160H336m-9-8 9 8-9 8M586 160H614m-9-8 9 8-9 8M864 160H892m-9-8 9 8-9 8"/><path d="M160 111h46v55h-46z M170 124h26m-26 13h26m-26 13h17"/><path d="M461 108 490 137 461 166 432 137Z M450 137l8 8 15-15"/><rect x="708" y="112" width="62" height="48" rx="5"/><path d="M708 124h62m-20 12h-24m24 10h-34"/><path d="M994 111h46v55h-46z M1005 139l8 8 17-17"/></g>
+<g font-family="system-ui,Arial,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#173f42"><text x="183" y="212">Catalog</text><text x="461" y="212">Runtime</text><text x="739" y="212">Browser</text><text x="1017" y="212">Report</text></g>
+</svg>

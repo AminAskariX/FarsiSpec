@@ -1,38 +1,48 @@
-# FarsiSpec | فارسی‌اسپک
+<p align="center"><img src="docs/assets/hero.svg" alt="FarsiSpec — Persian localization engineering" width="100%"></p>
 
-**کنترل کیفیت مهندسی بومی‌سازی فارسی، فراتر از بررسی چشمی.**
+<p align="center">
+  <a href="docs/README.fa.md">راهنمای فارسی</a> ·
+  <a href="docs/README.en.md">English guide</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/AminAskariX/FarsiSpec/actions"><img alt="CI" src="https://github.com/AminAskariX/FarsiSpec/actions/workflows/ci.yml/badge.svg"></a>
+</p>
 
-فارسی‌اسپک یک ابزار متن‌باز برای تبدیل خطاهای پنهان ترجمه و یونیکد به آزمون‌های تکرارپذیر است. مناسب پروژه‌های چندزبانه، توسعه‌دهندگان و CI.
+# FarsiSpec
 
-نسخه اولیه ۰٫۱ — هسته و CLI، بدون وابستگی اجرایی.
+**Test Persian localization without having to read Persian.**
 
-## شروع سریع
+FarsiSpec is an open-source toolkit for detecting technical localization regressions in translation catalogs, application functions and rendered pages. It explains each supported problem in English and Persian, with a precise location and a practical remediation. It is not a machine translator or proof of linguistic accuracy.
+
+<p align="center"><img src="docs/assets/workflow.svg" alt="Catalog, runtime, browser, report" width="100%"></p>
+
+## Quick start
+
+Requires Node.js 20+. No runtime dependencies for the core.
 
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
 cd FarsiSpec
 npm test
 node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json --json
-node bin/farsispec.js calendar
+node bin/farsispec.js contracts --adapter examples/app-adapter.mjs
 ```
 
-نمونه عمداً دارای پارامتر حذف‌شده است و باید با کد خروج ۱ خاتمه یابد. برای نصب محلی: `npm link`. انتشار در npm هنوز انجام نشده است.
+The catalog fixture deliberately fails. The adapter is a reference implementation, **not an audit of your app**. Connect your own functions for meaningful runtime results. Use `npm link` to install locally; npm registry publication is not yet available.
 
-## پوشش فعلی
+## What you can verify
 
-- مقایسه ساختار JSON، کلیدهای مفقود، نوع داده و ترجمه خالی
-- پارامترهای ساده قالب، تکرار پارامتر و printf؛ پیام ICU پیچیده نیاز به بررسی اختصاصی دارد
-- حروف عربی، NFC، کنترل‌های جهت متن، نیم‌فاصله مشکوک و اعداد
-- آزمون تقویم جلالی و نیمه‌شب تهران در چند تاریخ مرزی ثابت
-- گزارش JSON و کد خروج قابل استفاده در CI؛ ۰ موفق، ۱ خطای ممیزی، ۲ خطای اجرا
-- گزینه `--strict` برای تبدیل هشدارها به شکست CI؛ `--config` برای سیاست اعداد و استثنای مسیرها
+| Layer | Coverage |
+| --- | --- |
+| Catalog | Missing keys, data types, empty translations, simple interpolation, positional printf order |
+| Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
+| Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
+| Browser | Computed direction, language metadata, viewport overflow and selected field contracts via a Playwright-compatible Page |
+| Reporting | English/Persian repair guidance, JSON output, CI exit codes and explicit exceptions |
 
-نمونه تنظیمات: `{"digits":"persian","ignorePaths":["/brand"]}`. مسیرها بر اساس JSON Pointer هستند. استثناها کنترل متن و قالب را کنار می‌گذارند، نه کنترل ساختار.
+Start with the [English step-by-step guide](docs/README.en.md) or [راهنمای جامع فارسی](docs/README.fa.md). For contributors: [architecture and roadmap](docs/ROADMAP.md).
 
-## محدودیت‌ها
+## فارسی
 
-این نسخه صحت معنایی ترجمه یا عملکرد مرورگر را تضمین نمی‌کند. آزمون calendar به صورت پیش‌فرض Intl محیط اجرا را بررسی می‌کند؛ برای آزمون برنامه خود، formatter برنامه را به API بدهید. هشدارها نیازمند بررسی هستند.
+فارسی‌اسپک ابزار مهندسی کنترل کیفیت فارسی‌سازی است؛ خطاهایی را پیدا می‌کند که با نگاه کردن به صفحه لزوماً قابل تشخیص نیستند. راهنمای هر خطا به انگلیسی و فارسی ارائه می‌شود. اعتبار معنایی، لحن و کیفیت ترجمه همچنان به بازبینی انسانی نیاز دارد.
 
-نقشه راه: [ROADMAP](docs/ROADMAP.md) · [English](docs/README.en.md)
-
-طراحی و برنامه‌نویسی: م. امین عسکری | AminAskariX.ir
+MIT · طراحی و برنامه‌نویسی: م. امین عسکری | AminAskariX.ir

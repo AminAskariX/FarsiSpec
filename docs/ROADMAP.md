@@ -1,16 +1,18 @@
-# Roadmap
+# Architecture and roadmap
 
-## Phase 1 — deterministic core (initial implementation)
-Catalog schema and placeholder checks, Unicode controls, Jalali boundary fixtures, CLI/JSON, CI.
+## v0.2.0 — engineering foundation
+- Catalog and Unicode checks; stable rule IDs and bilingual remediation.
+- Runtime contracts (16 fixtures), adapter interface and CLI.
+- Playwright-compatible page inspection with selected element assertions.
+- English-first landing documentation and complete bilingual onboarding.
+- Original SVG artwork using turquoise, warm brass and Persian geometric motifs.
 
-## Phase 2 — browser regression engine
-Playwright adapter, route/state scenarios, keyboard order, mixed-direction fields, computed overflow at multiple viewports, mirrored layout assertions, screenshot baselines with explicit review. Avoid automatic claims about semantic translation quality.
+## Next milestones
+1. ICU AST parsing and branch compatibility, rich-text tag/attribute verification, format-specific catalog adapters.
+2. Regression baselines and SARIF/GitHub annotations, coverage tracking and explicit suppressions.
+3. Browser interaction scenarios, keyboard order, screenshot baselines and accessibility integration.
+4. App-specific monetary rounding, calendar parsing round trips and property-based tests.
+5. Local graphical report viewer, release packaging and npm publication.
 
-## Phase 3 — runtime contracts
-ICU AST comparison, Persian plural rules, reversible Gregorian/Jalali parsing, timezone and leap-day property tests, monetary rounding and rial/toman contracts, Persian/Latin digit input and validation. Test actual app adapters, not just Intl.
-
-## Phase 4 — distribution
-Vue 3 + TypeScript bilingual dashboard, portable reports, GitHub Action, npm publishing, static demo, optional MCP integration. Keep checks local by default; no upload of translation catalogs.
-
-## Quality gates
-Known failing fixtures, passing fixtures, deterministic JSON output, CI matrix and documented false-positive suppression. No release claims until verified.
+## Boundaries
+No linguistic accuracy claims. Browser checks only assess selected measurable properties. No implicit network upload. Scope and exceptions must be explicit. The current module-loading CLI executes trusted local code. A release must have passing CI and reproducible documentation.
