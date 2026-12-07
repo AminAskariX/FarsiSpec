@@ -19,7 +19,7 @@ inputs:
     required: false
     default: 'false'
   annotations:
-    description: Emit up to 20 GitHub annotations (exact JSON lines when available)
+    description: Emit up to 20 GitHub annotations (verified target lines when available)
     required: false
     default: 'true'
   report-dir:

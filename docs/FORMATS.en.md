@@ -8,7 +8,7 @@ FarsiSpec reads UTF-8 data and converts supported files to a common catalog mode
 | --- | --- |
 | JSON | Nested objects and arrays, duplicate decoded keys rejected |
 | YAML | Data-only core schema, no aliases or custom tags |
-| PO / POT | Gettext context and msgid identity; singular and two-slot plural messages |
+| PO / POT | Gettext context and msgid identity; singular, two-slot and explicitly declared one-slot plural messages |
 | XLIFF 1.2 / 2.0 / 2.1 | Source/target segments and selected inline codes with stable IDs |
 | PHP | Literal associative arrays returned by a translation file, nested string values |
 
@@ -53,4 +53,4 @@ The pseudo command emits JSON, not the original file format. Use a converter to 
 
 Run `node bin/farsispec.js gettext --target fa.po --plural-policy persian --json` to check a catalog containing plural messages. The Persian two-form policy recognizes common exact expressions equivalent to n > 1 for nonnegative integers; zero and one select the first slot. `singular-only` and `single` are explicit alternatives for other project conventions. Expressions outside the restricted whitelist are rejected as policy mismatches, never evaluated. No plural entries is reported as not applicable. This check is separate from the existing two-slot source/target catalog audit. See [WordPress Persian plurals discussion](https://make.wordpress.org/polyglots/2024/04/16/persian-plurals/).
 
-Separate code markers are compared exactly between source and target; this is not full XLIFF schema or pair-reference validation. YAML scalar string keys and sequence items and restricted PHP string keys now have exact diagnostic locations, in addition to JSON. PO and XLIFF locations remain file-level.
+Separate code markers are compared exactly between source and target; this is not full XLIFF schema or pair-reference validation. YAML scalar string keys and sequence items and restricted PHP string keys now have exact diagnostic locations, in addition to JSON. PO positions are mapped to verified msgstr directives where the quoted syntax is unambiguous. XLIFF positions identify the target opening tag. Missing or ambiguous positions remain file-level. XLIFF 2 originalData references are resolved within the unit and their text and attributes compared as opaque technical data; unresolved or nested references fail closed. Cross-segment pairing and full schema validation remain outside this reader.

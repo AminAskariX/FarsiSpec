@@ -68,4 +68,4 @@ Use a native reviewer for meaning and context. Technical checks cannot replace t
 
 JSON target diagnostics now include exact one-based line and UTF-16 column when the key or array element exists. Missing keys and unsupported source formats remain file-level; no line is invented. SARIF and optional GitHub annotations use those verified positions. Downstream Code Scanning ingestion still requires verification.
 
-Version 0.12 adds exact key/sequence positions for YAML and restricted PHP. PO/XLIFF still use file-level diagnostics; missing keys have no invented line.
+Version 0.12 adds exact key/sequence positions for YAML and restricted PHP. PO msgstr locations are emitted when verified against the parsed entry, and XLIFF locations point to existing target tags. Missing or ambiguous keys have no invented line.

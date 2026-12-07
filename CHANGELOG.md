@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.12.0
+- Verified PO msgstr and XLIFF target diagnostic positions; compare referenced XLIFF originalData as opaque data.
+- Isolated-process benchmark with peak RSS; installed-package Studio and MCP smoke tests.
 - Portable Studio project bundles with fresh re-audit and explicitly configured loopback browser suites.
 - Four pinned real-project catalog acceptance cases with mutation detection and report artifacts.
 - Exact YAML and literal PHP diagnostic locations, including SARIF and GitHub annotations.

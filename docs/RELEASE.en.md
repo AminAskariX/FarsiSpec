@@ -21,3 +21,5 @@ The release readiness check retains the npm audit JSON and blocks on high/critic
 ## Dependency remediation record
 
 The initial 0.11.0 audit reported two high and two moderate affected packages. MCP SDK, Zod, YAML and the transitive Hono adapter were upgraded and tested on a separate branch. The resulting lockfile passed the full core tests and npm audit --omit=dev reported zero findings on December 7, 2026. This is a point-in-time registry audit, not a penetration test or a guarantee of security. Keep the release gate enabled and recheck before publishing.
+
+The package smoke check now starts the installed Studio, calls its audit API, and uses an SDK client to discover and call the installed MCP server over stdio. This checks package functionality rather than only the presence of entry files.

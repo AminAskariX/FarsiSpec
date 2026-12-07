@@ -20,7 +20,7 @@ npm run benchmark
 npm run benchmark -- 1000 10000 50000
 ```
 
-The synthetic benchmark checks expected error counts, then measures JSON parsing, catalog audit and location extraction together. It reports elapsed time, heap delta and RSS; the measurements vary by machine, Node version and garbage collection. It is not a measurement of browser tests, peak memory or real production workload.
+The synthetic benchmark checks expected error counts, then measures JSON parsing, catalog audit and location extraction together. Each size runs in an isolated child process. It reports elapsed time, heap delta, final RSS and process peak RSS; the measurements vary by machine, Node version and garbage collection. Peak RSS includes process startup and synthetic data generation; it is not a browser or production workload benchmark.
 
 ## Release verification
 

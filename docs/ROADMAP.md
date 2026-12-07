@@ -17,7 +17,7 @@
 
 - v0.11: Static bilingual docs portal, search and real sample reports; restricted Gettext plural-policy check, Persian sorting contracts, benchmark and release checks.
 
-- v0.12: Portable Studio project bundles, operator-configured local browser execution, real-project acceptance, YAML/PHP diagnostic positions, additional Gettext/XLIFF support, selected UI accessibility gates.
+- v0.12: Portable Studio project bundles, operator-configured local browser execution, real-project acceptance, YAML/PHP/PO/XLIFF diagnostic positions, additional Gettext/XLIFF support and originalData reference checks, selected UI accessibility gates.
 
 ## Remaining work before 1.0
 
@@ -27,7 +27,7 @@
 | Browser orchestration | Authentication test fixtures, richer scenario orchestration and platform/font baseline metadata; Studio local execution is available. |
 | Format fidelity | Full XLIFF schema/workflow and pair-reference validation; additional Gettext expressions; Lingui-specific ICU compatibility and real framework runtime acceptance. |
 | Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and independent collation fixtures. |
-| Policy and diagnostics | Exact locations for PO/XLIFF, verified SARIF ingestion; improve legacy ignore-path review. |
+| Policy and diagnostics | Broader PO escape/identity location coverage, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Public deployment and accessibility review; online sample already uses precomputed reports. |
