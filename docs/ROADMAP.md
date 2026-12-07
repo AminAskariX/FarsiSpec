@@ -29,7 +29,7 @@
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Public deployment and accessibility review; online sample already uses precomputed reports. |
-| Release engineering | Dependency lockfile, audit remediation, reproducible installation, real-project acceptance tests and publication authorization. Benchmark and package verification workflows added. |
+| Release engineering | Dependency audit remediation, real-project acceptance tests and publication authorization. Lockfile and npm ci added. Benchmark and package verification workflows added. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
 
 Prioritize documentation portal, realistic application acceptance, format fidelity and release engineering. Remaining milestones are planned, not claims of completed work.

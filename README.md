@@ -22,7 +22,7 @@ Requires Node.js 20+. Install the pinned parser dependencies with npm.
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
 cd FarsiSpec
-npm install
+npm ci
 npm test
 node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json --json
 node bin/farsispec.js contracts --adapter examples/app-adapter.mjs
