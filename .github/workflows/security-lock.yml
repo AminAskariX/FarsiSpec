@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install --package-lock-only --ignore-scripts
+      - run: npm update @hono/node-server --package-lock-only --ignore-scripts
       - name: Lockfile snapshot
         run: node -e "const fs=require('fs'); const s=fs.readFileSync('package-lock.json','utf8'); for(let i=0;i<s.length;i+=2000) console.log('FSLOCK:'+JSON.stringify(s.slice(i,i+2000)))"
       - run: npm ci --ignore-scripts
