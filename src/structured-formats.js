@@ -1,5 +1,6 @@
 import gettext from 'gettext-parser';
 import {SaxesParser} from 'saxes';
+import {encodeInlineCode} from './xliff-codes.js';
 const map=()=>Object.create(null);
 function put(obj,k,v){if(Object.hasOwn(obj,k))throw Error('Duplicate catalog key: '+k);obj[k]=v;}
 export function readPo(text,role){
@@ -24,7 +25,7 @@ export function readPo(text,role){
  return out;
 }
 export function readXliff(text,role){
- const out=map(), stack=[];let version,unit=null,segment=null,field=null,fileId='';
+ const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='';
  const parser=new SaxesParser({xmlns:true});
  const attr=(n,k)=>n.attributes[k]?.value;
  const fail=m=>{throw Error('XLIFF: '+m);};
@@ -33,7 +34,14 @@ export function readXliff(text,role){
  parser.on('opentag',n=>{
   const tag=n.local;stack.push(tag);
   if(stack.length>100)fail('nesting limit');
-  if(field)fail('inline XML markup requires an explicit converter');
+  if(field){
+   const paired=version==='1.2'?tag==='g':tag==='pc';
+   const single=version==='1.2'?tag==='x'||tag==='ph':tag==='ph';
+   if((!paired&&!single)||!attr(n,'id')||codes.some(c=>c.single))fail('unsupported inline XML code or missing id');
+   const attrs=Object.values(n.attributes).filter(a=>a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local??a.name,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
+   const code={tag,attrs,single};codes.push(code);
+   segment[field]+=encodeInlineCode([single?'single':'open',tag,attrs]);return;
+  }
   if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
   if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
   if(tag==='trans-unit'||tag==='unit'){
@@ -41,19 +49,30 @@ export function readXliff(text,role){
    unit={id:attr(n,'id'),segments:0};if(!unit.id)fail('unit id required');
    if(tag==='trans-unit')segment={id:'',source:null,target:null};
   }
-  if(tag==='segment'){if(!unit||segment)fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null};}
-  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';}
+  if(tag==='segment'){if(!unit||segment)fail('invalid segment');segment={id:attr(n,'id')??String(unit.segments),source:null,target:null,state:attr(n,'state')};}
+  if((tag==='source'||tag==='target')&&segment){if(segment[tag]!==null)fail('duplicate '+tag);field=tag;segment[tag]='';if(tag==='target'&&version==='1.2')segment.state=attr(n,'state');}
   if(tag==='ignorable'||tag==='alt-trans')fail('alternative/ignorable segments unsupported');
  });
- const append=s=>{if(field)segment[field]+=s;};
+ const append=s=>{
+  if(!field)return;
+  if(s.includes('⟦FSX:'))fail('reserved inline marker in literal text');
+  if(codes.at(-1)?.single){if(s.trim())fail('inline native code body unsupported');return;}
+  segment[field]+=s;
+ };
  parser.on('text',append);parser.on('cdata',append);
  function finish(){
   if(!unit||!segment||segment.source===null)fail('missing source');
   const k=JSON.stringify([fileId,unit.id,segment.id]);
-  put(out,k,role==='source'?segment.source:segment.target??'');unit.segments++;segment=null;
+  const pending=['initial','new','needs-translation'].includes(segment.state);
+  put(out,k,role==='source'?segment.source:pending?'':segment.target??'');unit.segments++;segment=null;
  }
  parser.on('closetag',n=>{
   const tag=n.local;
+  if(field&&codes.length){
+   const c=codes.pop();if(c.tag!==tag)fail('invalid inline nesting');
+   if(!c.single)segment[field]+=encodeInlineCode(['close',c.tag,c.attrs]);
+   stack.pop();return;
+  }
   if(field===tag)field=null;
   if(tag==='segment'||tag==='trans-unit')finish();
   if(tag==='unit'||tag==='trans-unit'){if(!unit?.segments)fail('unit without segments');unit=null;}

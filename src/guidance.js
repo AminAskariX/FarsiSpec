@@ -1,5 +1,6 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'xliff.inline':['Changed XLIFF inline code','Preserve inline IDs, technical attributes, order and paired nesting. Review intended code rearrangements with a format-aware translator.','شناسه، ویژگی فنی، ترتیب و تو‌در‌تویی کدهای XLIFF را حفظ کنید.'],
  'suite.engine':['Browser launch failed','Install the selected Playwright browser and system dependencies.','مرورگر و وابستگی‌های آن را نصب کنید.'],
  'suite.execution':['Route audit incomplete','Check test server, readiness selector and scenario state; inspect failure artifact.','سرور تست، سلکتور آمادگی و سناریو را بررسی کنید.'],
  'visual.baseline':['Missing visual baseline','Record and manually review a baseline before comparison.','خط مبنای تصویری را ثبت و بازبینی کنید.'],

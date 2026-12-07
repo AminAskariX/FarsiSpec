@@ -1,4 +1,5 @@
 // FarsiSpec: deterministic localization checks.
+import {auditXliffCodes} from './xliff-codes.js';
 import {applySuppressions} from './policy.js';
 import { auditIcu, isIcu } from './icu.js';
 import { auditMarkup } from './markup.js';
@@ -84,6 +85,7 @@ export function auditCatalog(source, target, options = {}) {
     const translated = b.get(path);
     if (typeof translated !== 'string') continue;
     pairs.push({path,source:original,target:translated});
+    out.push(...auditXliffCodes(original,translated,path));
     if(htmlPaths.has(path))out.push(...auditMarkup(original,translated,path));
     out.push(...inspectGlossary(original,translated,path,glossary));
     if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));

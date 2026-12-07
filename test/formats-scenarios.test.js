@@ -19,7 +19,7 @@ test('XLIFF 1.2 and 2.0 extract plain segments',()=>{
 });
 test('XLIFF refuses DTD and unsupported inline codes',()=>{
  assert.throws(()=>parseCatalog('<!DOCTYPE xliff [<!ENTITY x SYSTEM "file:///etc/passwd">]><xliff version="1.2"/>','xlf'));
- assert.throws(()=>parseCatalog('<xliff version="1.2"><file original="app"><trans-unit id="1"><source>Hi <ph id="x"/></source></trans-unit></file></xliff>','xlf'));
+ assert.throws(()=>parseCatalog('<xliff version="1.2"><file original="app"><trans-unit id="1"><source>Hi <unsupported id="x"/></source></trans-unit></file></xliff>','xlf'));
 });
 test('PHP literal arrays and escapes',()=>{
  const x=parseCatalog("<?php /* comment */ return ['a' => ['b' => 'سلام'], 'c' => \"line\\ntext\", 'd' => array('x' => 'it\\'s'),];",'php');

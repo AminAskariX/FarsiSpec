@@ -1,9 +1,9 @@
 import { parse, TYPE } from '@formatjs/icu-messageformat-parser';
 // Arabic-script stress strings, not translations.
 const letters='ابپتثجچحخدذرزژسشصضطظعغفقکگل';
-const token=/%%|%(?:\d+\$)?[sdif]|\{\{\s*[\w.-]+\s*\}\}|\{\s*[\w.-]+\s*\}|(?<![\w:]):[A-Za-z_]\w*|<[^<>]+>|&(?:#\d+|#x[\da-f]+|[a-z]+);|https?:\/\/[^\s<>]+/giu;
+const token=/⟦FSX:[A-Za-z0-9_-]+⟧|%%|%(?:\d+\$)?[sdif]|\{\{\s*[\w.-]+\s*\}\}|\{\s*[\w.-]+\s*\}|(?<![\w:]):[A-Za-z_]\w*|<[^<>]+>|&(?:#\d+|#x[\da-f]+|[a-z]+);|https?:\/\/[^\s<>]+/giu;
 function transform(s){
- return s.replace(/[A-Za-z]+/g,w=>[...w.toLowerCase()].map(c=>letters[c.charCodeAt(0)-97]).join('')+'ـ'.repeat(Math.ceil(w.length*.3)));
+ return s.replace(/⟦FSX:[A-Za-z0-9_-]+⟧|[A-Za-z]+/g,w=>w.startsWith('⟦FSX:')?w:[...w.toLowerCase()].map(c=>letters[c.charCodeAt(0)-97]).join('')+'ـ'.repeat(Math.ceil(w.length*.3)));
 }
 function simple(s){let out='',last=0;for(const m of s.matchAll(token)){out+=transform(s.slice(last,m.index))+m[0];last=m.index+m[0].length;}return out+transform(s.slice(last));}
 const quote=s=>s.replace(/'/g,"''").replace(/[{}#<>]/g,c=>"'"+c+"'");

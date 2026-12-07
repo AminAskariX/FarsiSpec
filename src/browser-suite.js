@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
+import {policyHash} from './policy.js';
 import {inspectPage} from './browser.js';
 import {inspectScenario} from './scenarios.js';
 import {inspectAccessibility,inspectMixedDirection} from './accessibility.js';
@@ -22,6 +23,8 @@ export function validateSuite(config){
  const viewports=config.viewports??[{id:'mobile',width:360,height:800},{id:'desktop',width:1440,height:900}];
  const vs=new Set();
  if(!Array.isArray(viewports)||!viewports.length||viewports.length>6||viewports.some(v=>!id(v?.id)||vs.has(v.id)||!vs.add(v.id)||!Number.isInteger(v.width)||!Number.isInteger(v.height)||v.width<240||v.width>2400||v.height<240||v.height>1800))throw Error('Invalid viewports');
+ const matrixKeys=viewports.flatMap(v=>config.routes.map(r=>v.id+'-'+r.id));
+ if(new Set(matrixKeys).size!==matrixKeys.length)throw Error('Ambiguous viewport/route artifact names');
  const engines=config.engines??['chromium'];
  if(!Array.isArray(engines)||!engines.length||engines.some(e=>!browsers.includes(e))||new Set(engines).size!==engines.length||engines.length*viewports.length*config.routes.length>120)throw Error('Invalid engines or suite size');
  return {base,viewports,engines,routes:config.routes};
@@ -33,7 +36,9 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
  const out=resolve(output),baseDir=baseline?resolve(baseline):null;
  if(out===baseDir)throw Error('Output and baseline must differ');
  await mkdir(out);
- if(record&&baseDir)await mkdir(baseDir);
+ const manifest={schemaVersion:1,policyHash:policyHash(config)};
+ if(record&&baseDir){await mkdir(baseDir);await writeFile(join(baseDir,'manifest.json'),JSON.stringify(manifest,null,2),{flag:'wx'});}
+ if(!record&&routes.some(r=>r.visual)){const stored=JSON.parse(await readFile(join(baseDir,'manifest.json'),'utf8'));if(stored.schemaVersion!==1||stored.policyHash!==manifest.policyHash)throw Error('Visual baseline suite configuration differs');}
  const issues=[],runs=[];
  const add=(rule,path,message,expected,actual)=>issues.push({rule,severity:'error',path,message,expected,actual});
  for(const engine of engines){
