@@ -20,7 +20,7 @@ node bin/farsispec.js --help
 
 ## 2. Compare your catalogs
 
-Export source and Persian translations as JSON using the same structure (nested objects and arrays are supported). Other catalog formats require conversion outside FarsiSpec for now.
+Export source and Persian translations as JSON using the same structure (nested objects and arrays are supported). YAML catalogs are also supported; other formats require conversion for now.
 
 ```bash
 node bin/farsispec.js check --source locales/en.json --target locales/fa.json --json
@@ -128,6 +128,8 @@ Use LTR for email, serial numbers or other machine identifiers when your design 
 | Solar Hijri / Jalali | Iranian calendar, distinct from the Islamic lunar calendar |
 | Asia/Tehran | IANA time-zone ID; do not assume UTC midnight |
 | rial / toman | Currency units; never silently mix them |
+
+For terminology and pseudo-localization, see the [policy guide](POLICY.en.md).
 
 ## 7. Release checklist
 

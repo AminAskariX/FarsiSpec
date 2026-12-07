@@ -17,7 +17,7 @@ FarsiSpec is an open-source toolkit for detecting technical localization regress
 
 ## Quick start
 
-Requires Node.js 20+. Install the pinned ICU parser dependency with npm.
+Requires Node.js 20+. Install the pinned ICU and YAML parser dependencies with npm.
 
 ```bash
 git clone https://github.com/AminAskariX/FarsiSpec.git
@@ -34,11 +34,15 @@ The catalog fixture deliberately fails. The adapter is a reference implementatio
 
 | Layer | Coverage |
 | --- | --- |
-| Catalog | Missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST contracts |
+| Terminology | Project glossary, approved/forbidden terms, consistency warnings |
+| Pseudo-locale | Synthetic Arabic-script expanded strings for pre-translation layout testing |
+| Catalog | JSON/YAML, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
 | Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow and selected field contracts via a Playwright-compatible Page |
 | Reporting | Bilingual guidance, JSON, SARIF 2.1.0, regression baselines and CI exit codes |
+
+For terminology and pseudo-localization, see [policy guide](docs/POLICY.en.md) · [راهنمای سیاست واژگان](docs/POLICY.fa.md).
 
 For baseline comparisons, ICU settings and SARIF, see [advanced workflows](docs/ADVANCED.en.md) · [راهنمای پیشرفته](docs/ADVANCED.fa.md).
 

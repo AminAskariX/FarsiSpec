@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- Project glossary policies and optional consistency diagnostics.
+- Arabic-script pseudo-localization with supported template preservation.
+- Safe JSON/YAML catalog readers and cross-format comparison.
+- Bilingual policy documentation and artwork.
+
 ## 0.3.0
 - ICU AST contracts via FormatJS, including nested branches and tags.
 - Baseline comparison and SARIF export.

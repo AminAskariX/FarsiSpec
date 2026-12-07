@@ -12,8 +12,11 @@
 - Multiset baseline comparison and SARIF 2.1.0 export (downstream upload not verified).
 - Pinned Ubuntu 24.04 for Chromium CI.
 
+## v0.4.0 — terminology and pre-translation stress testing
+- Project glossary, consistency checks, pseudo-localization, YAML catalogs.
+
 ## Next milestones
-1. Format-specific catalog adapters, HTML attribute verification and glossary policy.
+1. PO/XLIFF adapters, safe PHP catalog ingestion, HTML attribute verification.
 2. GitHub annotations and downstream upload verification, coverage tracking and explicit suppressions.
 3. Browser interaction scenarios, keyboard order, screenshot baselines and accessibility integration.
 4. App-specific monetary rounding, calendar parsing round trips and property-based tests.
