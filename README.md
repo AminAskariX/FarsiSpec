@@ -36,12 +36,14 @@ The catalog fixture deliberately fails. The adapter is a reference implementatio
 | --- | --- |
 | Terminology | Project glossary, approved/forbidden terms, consistency warnings |
 | Pseudo-locale | Synthetic Arabic-script expanded strings for pre-translation layout testing |
-| Catalog | JSON/YAML/PO/POT/XLIFF/restricted PHP, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST contracts |
+| Catalog | JSON/YAML/PO/POT/XLIFF/restricted PHP, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
 | Runtime | 16 reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
-| Browser | Computed direction, language metadata, viewport overflow, keyboard and input interaction contracts via a Playwright-compatible Page |
+| Browser | Computed direction, language metadata, viewport overflow, keyboard, input, mixed-direction and automated accessibility contracts via a Playwright-compatible Page |
 | Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and regression baselines |
 | CI | Composite GitHub Action with artifacts and configurable gate |
+
+For HTML and accessibility checks, see [accessibility guide](docs/ACCESSIBILITY.en.md) · [راهنمای دسترس‌پذیری](docs/ACCESSIBILITY.fa.md).
 
 For supported catalog formats and interaction scenarios, see [formats](docs/FORMATS.en.md) · [browser contracts](docs/BROWSER.en.md) · [فرمت‌ها](docs/FORMATS.fa.md) · [تعاملات مرورگر](docs/BROWSER.fa.md).
 

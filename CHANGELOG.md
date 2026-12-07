@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+- Opt-in HTML structural contracts via parse5.
+- axe-core accessibility violations and manual-review diagnostics.
+- Explicit mixed-direction identifier contracts.
+- Real Chromium integration and bilingual accessibility guide.
+
 ## 0.6.0
 - PO/POT, plain-text XLIFF and restricted PHP literal-array ingestion.
 - Explicit browser interaction scenarios for keyboard, focus and localized inputs.

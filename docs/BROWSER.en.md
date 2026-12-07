@@ -26,3 +26,5 @@ Supported actions: focus, fill, press, tab, expectValue, expectFocus, expectText
 Assertions use exact values; focus is compared against the active element in the document (shadow DOM is not covered). A failed assertion is recorded; execution exceptions stop later steps. The result lists planned and executed steps. Inputs are synthetic: do not use passwords or personal data in reports. Selectors must resolve uniquely, and the caller must arrange page readiness and any asynchronous state transitions.
 
 The example expects ASCII digits in an input because that is its application contract. Other apps may normalize only at submit time; choose a contract that matches your design. The included integration test runs real Chromium with Persian digits, keyboard focus, direction and interactive report filtering.
+
+For mixed-direction identifiers and automated accessibility checks, see [accessibility](ACCESSIBILITY.en.md).
