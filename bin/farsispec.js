@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage, attachScope, runBrowserSuite, locateJsonIssues, inspectGettextPlural } from '../src/index.js';
+import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage, attachScope, runBrowserSuite, locateCatalogIssues, inspectGettextPlural } from '../src/index.js';
 const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec gettext --target fa.po [--plural-policy persian|singular-only|single] [--json]\n       farsispec mcp\n       farsispec studio [--port 4173] [--suite suite.json] [--visual-baseline dir]\n       farsispec browser --config suite.json --output new-dir [--visual-baseline dir] [--record] [--json]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
@@ -58,7 +58,7 @@ try {
       if (!opts || typeof opts !== 'object' || (opts.ignorePaths !== undefined && (!Array.isArray(opts.ignorePaths) || opts.ignorePaths.some(x => typeof x !== 'string')))) throw new Error('Invalid config');
       if(!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
       result = attachScope(auditCatalog(await catalog(values.source,'source'), await catalog(values.target), opts),{source:values.source,target:values.target,config:opts});
-      if(detectFormat(values.target)==='json')result=locateJsonIssues(result,await readFile(values.target,'utf8'));
+      result=locateCatalogIssues(result,await readFile(values.target,'utf8'),detectFormat(values.target));
     } else if (positionals[0] === 'calendar') result = auditJalali();
     else throw new Error(usage);
     if (result) {

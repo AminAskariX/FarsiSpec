@@ -82,7 +82,8 @@ export function readXliff(text,role){
 }
 // Restricted PHP grammar: return [string => string|array] or array(...).
 // No eval, include, interpolation, calls or expressions.
-export function readPhp(text){
+export function readPhp(text,offsets){
+ const pointer=k=>k.replace(/~/g,'~0').replace(/\//g,'~1');
  let i=0;
  const fail=()=>{throw Error('Unsupported PHP catalog syntax at offset '+i);};
  function ws(){while(i<text.length){const m=/^(?:\s+|\/\/[^\r\n]*|#[^\r\n]*|\/\*[\s\S]*?\*\/)/.exec(text.slice(i));if(!m)break;i+=m[0].length;}}
@@ -100,12 +101,12 @@ export function readPhp(text){
   }
   fail();
  }
- function value(depth){
+ function value(depth,path=''){
   if(depth>100)fail();ws();
   let end;
   if(eat('['))end=']';else if(eat('array')){need('(');end=')';}else return str();
   const out=map();if(eat(end))return out;
-  while(true){const k=str();need('=>');put(out,k,value(depth+1));if(eat(end))return out;need(',');if(eat(end))return out;}
+  while(true){ws();const offset=i,k=str(),child=path+'/'+pointer(k);if(offsets)offsets.set(child,offset);need('=>');put(out,k,value(depth+1,child));if(eat(end))return out;need(',');if(eat(end))return out;}
  }
  need('<?php');need('return');const result=value(0);need(';');eat('?>');ws();if(i!==text.length||typeof result==='string')fail();return result;
 }

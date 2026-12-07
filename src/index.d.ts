@@ -69,3 +69,5 @@ export function sortPersian(values:string[]):string[];
 export const collationCases:readonly Readonly<{id:string;operation:'sortPersian';input:readonly string[];expected:string}>[];
 
 export function openProject(bundle:unknown):{project:{kind:'farsispec-project';schemaVersion:1;name:string;source:{name:string;text:string};target:{name:string;text:string};config:Options};report:Report};
+
+export function locateCatalogIssues(report:Report,text:string,format?:CatalogFormat):Report;
