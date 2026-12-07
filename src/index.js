@@ -164,3 +164,6 @@ export {githubAnnotations} from './annotations.js';
 export {importReport} from './import-report.js';
 
 export {locateJsonIssues} from './locations.js';
+
+export {inspectGettextPlural} from './gettext-policy.js';
+export {sortPersian,collationCases} from './collation.js';

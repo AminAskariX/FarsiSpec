@@ -1,5 +1,7 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'gettext.plural-policy':['Gettext plural header differs','Use the explicitly selected integer plural policy; for Persian two-form catalogs use nplurals=2; plural=(n > 1);. Do not execute arbitrary expressions.','هدر جمع را مطابق سیاست صریح پروژه تنظیم کنید.'],
+ 'gettext.plural-slots':['Gettext plural slots differ','Provide every translation slot required by the selected plural policy.','تمام شاخه‌های جمع مورد نیاز را ترجمه کنید.'],
  'xliff.inline':['Changed XLIFF inline code','Preserve inline IDs, technical attributes, order and paired nesting. Review intended code rearrangements with a format-aware translator.','شناسه، ویژگی فنی، ترتیب و تو‌در‌تویی کدهای XLIFF را حفظ کنید.'],
  'suite.engine':['Browser launch failed','Install the selected Playwright browser and system dependencies.','مرورگر و وابستگی‌های آن را نصب کنید.'],
  'suite.execution':['Route audit incomplete','Check test server, readiness selector and scenario state; inspect failure artifact.','سرور تست، سلکتور آمادگی و سناریو را بررسی کنید.'],

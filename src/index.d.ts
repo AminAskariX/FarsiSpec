@@ -10,7 +10,7 @@ export interface Guidance { title:string; fix:string; fixFa:string }
 export function explainRule(rule:string): Guidance | null;
 export function explainIssues(issues:Issue[]): (Issue & {guidance:Guidance|null})[];
 export function listRules(): (Guidance & {rule:string})[];
-export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory' | 'normalizeSearch' | 'roundToman' | 'parseJalaliCivil';
+export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory' | 'normalizeSearch' | 'roundToman' | 'parseJalaliCivil' | 'sortPersian';
 export type ContractAdapter = Partial<Record<ContractOperation, (input:any)=>unknown | Promise<unknown>>>;
 export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number;expected:string}>[];
 export const referenceAdapter: ContractAdapter;
@@ -63,3 +63,7 @@ export function githubAnnotations(report:Report,artifact:string,options?:{limit?
 export function importReport(input:unknown):Report;
 
 export function locateJsonIssues(report:Report,text:string):Report;
+
+export function inspectGettextPlural(text:string,options?:{policy?:'persian'|'singular-only'|'single'}):{issues:Issue[];checked:number;policy:string;applicable:boolean};
+export function sortPersian(values:string[]):string[];
+export const collationCases:readonly Readonly<{id:string;operation:'sortPersian';input:readonly string[];expected:string}>[];

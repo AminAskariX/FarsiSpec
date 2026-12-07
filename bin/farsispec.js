@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage, attachScope, runBrowserSuite, locateJsonIssues } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec mcp\n       farsispec studio [--port 4173]\n       farsispec browser --config suite.json --output new-dir [--visual-baseline dir] [--record] [--json]';
+import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage, attachScope, runBrowserSuite, locateJsonIssues, inspectGettextPlural } from '../src/index.js';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec gettext --target fa.po [--plural-policy persian|singular-only|single] [--json]\n       farsispec mcp\n       farsispec studio [--port 4173]\n       farsispec browser --config suite.json --output new-dir [--visual-baseline dir] [--record] [--json]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    output: {type:'string'}, 'visual-baseline':{type:'string'}, record:{type:'boolean'}, port: { type: 'string' }, language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
+    'plural-policy':{type:'string'}, output: {type:'string'}, 'visual-baseline':{type:'string'}, record:{type:'boolean'}, port: { type: 'string' }, language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
     json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
   }});
   if (values.help || !positionals.length) console.log(usage);
@@ -17,7 +17,11 @@ try {
     const catalog=async (path,role='target')=>parseCatalog(await readFile(path,'utf8'),detectFormat(path),{role});
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
-    else if (positionals[0] === 'mcp') {
+    else if (positionals[0] === 'gettext') {
+      if(!values.target||!['po','pot'].includes(detectFormat(values.target)))throw Error('gettext requires --target PO/POT');
+      const p=inspectGettextPlural(await readFile(values.target,'utf8'),{policy:values['plural-policy']??'persian'});
+      result={...report(p.issues),gettext:{checked:p.checked,policy:p.policy,applicable:p.applicable}};
+    } else if (positionals[0] === 'mcp') {
       const {startMcp}=await import('../src/mcp.js');await startMcp();
     } else if (positionals[0] === 'browser') {
       if(!values.config||!values.output)throw Error('browser requires --config and --output');

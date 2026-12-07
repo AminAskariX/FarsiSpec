@@ -1,4 +1,5 @@
 import {extendedContractCases,normalizeSearch,roundToman,parseJalaliCivil} from './locale-extended.js';
+import {sortPersian,collationCases} from './collation.js';
 // Runtime contracts: verify the application's behavior, not its screenshots.
 const issue = (rule, path, message, expected, actual) => ({ rule, severity: 'error', path, message, expected, actual });
 const ascii = s => String(s).replace(/[۰-۹٠-٩]/g, c => String(c.charCodeAt(0) - (c >= '۰' ? 0x6f0 : 0x660)));
@@ -21,7 +22,7 @@ export const contractCases = Object.freeze([
   { id: 'plural.decimal', operation: 'pluralCategory', input: 0.5, expected: 'one' }
 ].map(Object.freeze));
 export async function inspectContracts(adapter, operations = []) {
-  const all=[...contractCases,...extendedContractCases];
+  const all=[...contractCases,...extendedContractCases,...collationCases];
   const cases = operations.length?all.filter(c=>operations.includes(c.operation)):contractCases;
   if (!cases.length || operations.some(op => !all.some(c => c.operation === op))) throw new Error('Unknown contract operation');
   const issues = [], executed = [];
@@ -33,7 +34,8 @@ export async function inspectContracts(adapter, operations = []) {
     try {
       const actual = await adapter[c.operation](c.input);
       executed.push(c.id);
-      if (actual !== c.expected) issues.push(issue('runtime.mismatch', c.id, 'Application output violates the selected locale contract.', c.expected, actual === undefined ? null : String(actual)));
+      const comparable=c.operation==='sortPersian'&&Array.isArray(actual)?JSON.stringify(actual):actual;
+      if (comparable !== c.expected) issues.push(issue('runtime.mismatch', c.id, 'Application output violates the selected locale contract.', c.expected, actual === undefined ? null : String(actual)));
     } catch (e) { issues.push(issue('runtime.exception', c.id, 'Application adapter threw an exception.', c.expected, String(e.message ?? e))); }
   }
   return { issues, executed, planned: cases.length };
@@ -41,7 +43,7 @@ export async function inspectContracts(adapter, operations = []) {
 // Reference adapter for demonstrations only; applications must supply their own.
 export const referenceAdapter = {
   normalizeDigits: ascii,
-  normalizeSearch,roundToman,parseJalaliCivil,
+  normalizeSearch,roundToman,parseJalaliCivil,sortPersian,
   jalaliDate: input => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { timeZone:'Asia/Tehran', year:'numeric', month:'numeric', day:'numeric' }).formatToParts(new Date(input)).map(v => [v.type,v.value]));
     return [p.year,p.month,p.day].join('/');
