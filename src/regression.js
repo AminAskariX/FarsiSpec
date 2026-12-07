@@ -3,6 +3,7 @@ function validate(r){if(r?.schemaVersion!==1||!Array.isArray(r.issues)||r.issues
 const key=i=>JSON.stringify([i.rule,i.path,i.branch??'',i.severity]);
 export function compareReports(previous,current){
  validate(previous);validate(current);
+ if(previous.scope||current.scope){const keys=['source','target','policyHash','engine'];if(!previous.scope||!current.scope||keys.some(k=>typeof previous.scope[k]!=='string'||previous.scope[k]!==current.scope[k]))throw Error('Baseline scope, policy or engine differs');}
  const old=new Map();
  for(const i of previous.issues){const k=key(i);if(!old.has(k))old.set(k,[]);old.get(k).push(i);}
  const introduced=[],persisting=[];

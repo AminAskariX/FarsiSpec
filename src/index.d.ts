@@ -1,6 +1,6 @@
 export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string }
-export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage }
-export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[] }
+export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage; scope?:ReportScope; suppressed?:SuppressedIssue[];asOf?:string }
+export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[]; suppressions?:Suppression[];asOf?:string }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
 export function auditJalali(formatter?: Pick<Intl.DateTimeFormat, 'formatToParts'>): Report;
@@ -46,3 +46,10 @@ export function normalizeSearch(input:string):string;
 export function roundToman(input:string,mode?:'half-away'|'floor'|'ceil'|'truncate'):string;
 export function parseJalaliCivil(input:string):string;
 export const extendedContractCases:typeof contractCases;
+
+export interface Suppression {id:string;rule:string;path:string;branch?:string;reason:string;expires:string}
+export interface SuppressedIssue {issue:Issue;suppression:Suppression}
+export interface ReportScope {source:string;target:string;policyHash:string;engine:string}
+export function applySuppressions(issues:Issue[],entries?:Suppression[],asOf?:string):{issues:Issue[];suppressed:SuppressedIssue[];asOf:string};
+export function attachScope(report:Report,scope:{source:string;target:string;config?:Options}):Report;
+export function policyHash(config:unknown):string;

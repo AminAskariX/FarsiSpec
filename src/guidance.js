@@ -1,5 +1,8 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'policy.expired':['Expired exception','Re-evaluate and remove or explicitly renew the reviewed exception.','استثنا را بازبینی و حذف یا تمدید کنید.'],
+ 'policy.unused':['Unused exception','Remove the stale suppression or verify its exact rule and path.','استثنای بلااستفاده را حذف یا مسیر را بررسی کنید.'],
+ 'policy.unsuppressible':['Error cannot be suppressed','Fix the error. Only reviewed warnings may be suppressed.','خطا را رفع کنید؛ فقط هشدار قابل استثناست.'],
  'markup.syntax':['Malformed HTML fragment','Repair invalid syntax and explicitly close non-void tags; use a valid source fragment.','ساختار HTML و تگ‌های بسته‌نشده را اصلاح کنید.'],
  'a11y.violation':['Automated accessibility violation','Review the axe rule ID, affected node and remediation URL; reproduce the failure on the test page.','شناسه قانون axe، عنصر و راهنمای رفع ایراد را بررسی کنید.'],
  'a11y.review':['Manual accessibility review needed','Perform the manual check described by the axe rule; automated results are inconclusive.','بررسی دستی قانون دسترس‌پذیری لازم است.'],

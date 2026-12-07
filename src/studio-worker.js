@@ -1,6 +1,5 @@
 import {parentPort,workerData} from 'node:worker_threads';
-import {createHash} from 'node:crypto';
-import {auditCatalog,parseCatalog,detectFormat,explainIssues,toHtml,toSarif,compareReports,pseudoCatalog} from './index.js';
+import {auditCatalog,parseCatalog,detectFormat,explainIssues,toHtml,toSarif,compareReports,pseudoCatalog,attachScope} from './index.js';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 function catalog(file,role){
  if(!file||typeof file.name!=='string'||typeof file.text!=='string'||file.name.length>240)throw Error('Invalid catalog file');
@@ -11,9 +10,8 @@ try{
  let result;
  if(action==='audit'){
   const {source,target,config={}}=payload;
-  const r=auditCatalog(catalog(source,'source'),catalog(target,'target'),config);
+  const r=attachScope(auditCatalog(catalog(source,'source'),catalog(target,'target'),config),{source:source.name,target:target.name,config});
   r.issues=explainIssues(r.issues);
-  r.scope={source:source.name,target:target.name,policyHash:createHash('sha256').update(JSON.stringify(canonical(config))).digest('hex')};
   result=r;
  }else if(action==='html')result=toHtml(payload.report,{language:payload.language});
  else if(action==='sarif')result=toSarif(payload.report,{artifact:payload.artifact});

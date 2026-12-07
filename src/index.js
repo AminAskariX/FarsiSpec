@@ -1,4 +1,5 @@
 // FarsiSpec: deterministic localization checks.
+import {applySuppressions} from './policy.js';
 import { auditIcu, isIcu } from './icu.js';
 import { auditMarkup } from './markup.js';
 import { catalogCoverage } from './coverage.js';
@@ -102,7 +103,8 @@ export function auditCatalog(source, target, options = {}) {
   }
   if(options.consistency)out.push(...inspectConsistency(pairs));
   for (const [path, value] of b) if (!ignored.has(path)) out.push(...inspectText(value, path, options));
-  return {...report(out),coverage:catalogCoverage(a,b,ignored,out)};
+  const result=applySuppressions(out,options.suppressions??[],options.asOf);
+  return {...report(result.issues),coverage:catalogCoverage(a,b,ignored,out),suppressed:result.suppressed,asOf:result.asOf};
 }
 
 export function report(issues) {
@@ -149,3 +151,5 @@ export {auditMarkup} from './markup.js';
 export {inspectAccessibility,inspectMixedDirection} from './accessibility.js';
 
 export {normalizeSearch,roundToman,parseJalaliCivil,extendedContractCases} from './locale-extended.js';
+
+export {applySuppressions,attachScope,policyHash} from './policy.js';
