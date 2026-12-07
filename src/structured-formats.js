@@ -6,6 +6,8 @@ function put(obj,k,v){if(Object.hasOwn(obj,k))throw Error('Duplicate catalog key
 export function readPo(text,role){
  const doc=gettext.po.parse(text,{validation:true});
  const out=map();
+ const header=Object.entries(doc.headers??{}).find(([k])=>k.toLowerCase()==='plural-forms')?.[1]??'';
+ const oneSlot=/^\s*nplurals\s*=\s*1\s*;\s*plural\s*=\s*(?:0|\(\s*0\s*\))\s*;?\s*$/u.test(header);
  for(const [context,entries] of Object.entries(doc.translations??{})){
   const group=map();
   for(const entry of Object.values(entries)){
@@ -16,7 +18,8 @@ export function readPo(text,role){
    if(role==='target'&&entry.msgstr.length>slots)throw Error('Unsupported PO plural count for '+entry.msgid);
    if(role==='source')put(group,entry.msgid,plural?[entry.msgid,entry.msgid_plural]:entry.msgid);
    else {
-    const values=Array.from({length:slots},(_,i)=>fuzzy?'':entry.msgstr[i]??'');
+    // A declared single translation is checked against BOTH source branches.
+    const values=Array.from({length:slots},(_,i)=>fuzzy?'':entry.msgstr[plural&&oneSlot?0:i]??'');
     put(group,entry.msgid,plural?values:values[0]);
    }
   }
@@ -36,11 +39,12 @@ export function readXliff(text,role){
   if(stack.length>100)fail('nesting limit');
   if(field){
    const paired=version==='1.2'?tag==='g':tag==='pc';
-   const single=version==='1.2'?tag==='x'||tag==='ph':tag==='ph';
+   const single=version==='1.2'?['x','ph','bpt','ept','it'].includes(tag):['ph','sc','ec'].includes(tag);
+   const native=version==='1.2'&&['ph','bpt','ept','it'].includes(tag);
    if((!paired&&!single)||!attr(n,'id')||codes.some(c=>c.single))fail('unsupported inline XML code or missing id');
    const attrs=Object.values(n.attributes).filter(a=>a.uri!=='http://www.w3.org/2000/xmlns/').map(a=>[a.uri??'',a.local??a.name,a.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b),'en'));
-   const code={tag,attrs,single};codes.push(code);
-   segment[field]+=encodeInlineCode([single?'single':'open',tag,attrs]);return;
+   const code={tag,attrs,single,native,body:''};codes.push(code);
+   if(!single)segment[field]+=encodeInlineCode(['open',tag,attrs]);return;
   }
   if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
   if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
@@ -56,7 +60,7 @@ export function readXliff(text,role){
  const append=s=>{
   if(!field)return;
   if(s.includes('⟦FSX:'))fail('reserved inline marker in literal text');
-  if(codes.at(-1)?.single){if(s.trim())fail('inline native code body unsupported');return;}
+  if(codes.at(-1)?.single){const c=codes.at(-1);if(c.native)c.body+=s;else if(s.trim())fail('inline native code body unsupported');return;}
   segment[field]+=s;
  };
  parser.on('text',append);parser.on('cdata',append);
@@ -70,7 +74,8 @@ export function readXliff(text,role){
   const tag=n.local;
   if(field&&codes.length){
    const c=codes.pop();if(c.tag!==tag)fail('invalid inline nesting');
-   if(!c.single)segment[field]+=encodeInlineCode(['close',c.tag,c.attrs]);
+   if(c.single)segment[field]+=encodeInlineCode(c.native?['native',c.tag,c.attrs,c.body]:['single',c.tag,c.attrs]);
+   else segment[field]+=encodeInlineCode(['close',c.tag,c.attrs]);
    stack.pop();return;
   }
   if(field===tag)field=null;

@@ -1,6 +1,6 @@
 {
   "name": "farsispec",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Persian localization regression testing toolkit",
   "type": "module",
   "license": "MIT",
@@ -31,7 +31,8 @@
     "check:example": "node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json",
     "studio": "node bin/farsispec.js studio",
     "benchmark": "node scripts/benchmark.mjs",
-    "docs:build": "node scripts/build-docs.mjs"
+    "docs:build": "node scripts/build-docs.mjs",
+    "acceptance": "node scripts/acceptance.mjs"
   },
   "repository": {
     "type": "git",

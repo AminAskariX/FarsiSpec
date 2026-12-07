@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+- Portable Studio project bundles with fresh re-audit and explicitly configured loopback browser suites.
+- Four pinned real-project catalog acceptance cases with mutation detection and report artifacts.
+- Exact YAML and literal PHP diagnostic locations, including SARIF and GitHub annotations.
+- Explicit single-slot Gettext normalization; selected native and separated XLIFF inline codes.
+- Selected automated accessibility checks on both UI languages.
+
 ## 0.11.0
 - Updated MCP SDK, Zod, YAML and the transitive Hono adapter; tested the lockfile and eliminated all four reported production dependency advisories.
 - Explicit restricted Gettext integer plural-policy audit and three optional Persian sorting contracts.
