@@ -17,10 +17,12 @@ try {
         document.documentElement.lang='en';
         document.querySelector('input').dir='rtl';
         const wide = document.createElement('div');
-        wide.style.width='2000px';
+        wide.style.cssText='display:block;width:2000px;min-width:2000px;height:40px';
+        wide.textContent='Intentional horizontal overflow';
         document.body.append(wide);
       });
       const bad = await inspectPage(page,options);
+      console.log(JSON.stringify({doctype:!!doctype,width,snapshot:bad.snapshot}));
       assert.deepEqual(new Set(bad.issues.map(i=>i.rule)),new Set(['browser.direction','browser.language','browser.overflow','browser.element-direction']), 'Known regressions at '+width);
       console.log('PASS: Chromium browser contracts at '+width+'px');
     } finally { await page.close(); }
