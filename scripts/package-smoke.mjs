@@ -7,9 +7,12 @@ import assert from 'node:assert/strict';
 const dir=await mkdtemp(join(tmpdir(),'farsispec-pack-'));
 try{
  const npm=process.platform==='win32'?'npm.cmd':'npm';
- const packed=JSON.parse(execFileSync(npm,['pack','--json','--pack-destination',dir],{encoding:'utf8'}))[0];
+ const tarball=process.argv[2]?resolve(process.argv[2]):join(dir,JSON.parse(execFileSync(npm,['pack','--json','--pack-destination',dir],{encoding:'utf8'}))[0].filename);
  await writeFile(join(dir,'package.json'),'{"name":"farsispec-smoke","version":"1.0.0","private":true}');
- execFileSync(npm,['install','--ignore-scripts','--no-audit','--no-fund',join(dir,packed.filename)],{cwd:dir,stdio:'inherit'});
+ execFileSync(npm,['install','--ignore-scripts','--no-audit','--no-fund',tarball],{cwd:dir,stdio:'inherit'});
+ const audit=JSON.parse(execFileSync(npm,['audit','--omit=dev','--json'],{cwd:dir,encoding:'utf8'}));
+ assert.ok(audit.metadata?.vulnerabilities);assert.equal(audit.metadata.vulnerabilities.total,0,'Installed consumer dependency audit');
+ console.log('PASS: installed consumer dependency audit, zero reported production advisories');
  const base=join(dir,'node_modules','farsispec'),cli=join(base,'bin','farsispec.js');
  const run=args=>execFileSync(process.execPath,[cli,...args],{cwd:dir,encoding:'utf8'});
  assert.match(run(['--help']),/farsispec mcp/);

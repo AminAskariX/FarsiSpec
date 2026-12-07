@@ -1,5 +1,5 @@
-export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string; location?:{line:number;column:number} }
-export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage; scope?:ReportScope; suppressed?:SuppressedIssue[];asOf?:string }
+export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string; location?:{line:number;column:number}; guidance?:Guidance|null }
+export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage; scope?:ReportScope; suppressed?:SuppressedIssue[];asOf?:string; suite?:SuiteSummary }
 export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'|'lingui'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[]; suppressions?:Suppression[];asOf?:string }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
@@ -13,7 +13,7 @@ export function listRules(): (Guidance & {rule:string})[];
 export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory' | 'normalizeSearch' | 'roundToman' | 'parseJalaliCivil' | 'sortPersian';
 export type ContractAdapter = Partial<Record<ContractOperation, (input:any)=>unknown | Promise<unknown>>>;
 export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number|readonly string[];expected:string}>[];
-export const referenceAdapter: ContractAdapter;
+export const referenceAdapter: Required<ContractAdapter>;
 export function inspectContracts(adapter:ContractAdapter, operations?:ContractOperation[]):Promise<{issues:Issue[];executed:string[];planned:number}>;
 export interface BrowserOptions { root?:string;direction?:'rtl'|'ltr';language?:string;checkOverflow?:boolean;elements?:{selector:string;direction?:'rtl'|'ltr';noOverflow?:boolean}[] }
 export function inspectPage(page:{evaluate:(fn:any,arg:any)=>Promise<any>}, options?:BrowserOptions):Promise<{issues:Issue[];snapshot:unknown}>;
@@ -54,9 +54,18 @@ export function applySuppressions(issues:Issue[],entries?:Suppression[],asOf?:st
 export function attachScope(report:Report,scope:{source:string;target:string;config?:Options}):Report;
 export function policyHash(config:unknown):string;
 
-export function comparePng(before:Uint8Array,after:Uint8Array,options?:{channelTolerance?:number;maxChangedPercent?:number}):{passed:boolean;dimensionMismatch:boolean;changedPercent:number|null;diff:Uint8Array|null};
-export function validateSuite(config:unknown):unknown;
-export function runBrowserSuite(playwright:any,config:unknown,options:{output:string;baseline?:string;record?:boolean;sameOriginOnly?:boolean}):Promise<Report & {suite:unknown}>;
+export type PngComparison = {passed:false;dimensionMismatch:true;expected:[number,number];actual:[number,number];changedPercent:null;diff:null}|{passed:boolean;dimensionMismatch:false;changed:number;pixels:number;changedPercent:number;diff:Uint8Array};
+export function comparePng(before:Uint8Array,after:Uint8Array,options?:{channelTolerance?:number;maxChangedPercent?:number}):PngComparison;
+export type BrowserEngine='chromium'|'firefox'|'webkit';
+export interface SuiteViewport {id:string;width:number;height:number}
+export interface Scenario {id:string;steps:ScenarioStep[]}
+export interface SuiteRoute {id:string;path:string;ready:string;layout?:BrowserOptions;mixed?:{selector:string;direction:'ltr'|'rtl';isolated?:boolean;language?:string}[];accessibility?:boolean|{tags?:string[];root?:string};scenario?:Scenario;setup?:{path:string;ready:string;scenario:Scenario};visual?:{channelTolerance?:number;maxChangedPercent?:number}}
+export interface SuiteConfig {baseUrl:string;routes:SuiteRoute[];viewports?:SuiteViewport[];engines?:BrowserEngine[];environmentLabel?:string}
+export interface SuiteEnvironment {platform:string;arch:string;label:string|null;browsers:Partial<Record<BrowserEngine,string>>}
+export interface SuiteRun {id:string;engine:BrowserEngine;viewport:string;route:string;completed:boolean;visual:'pending'|'not-requested'|'recorded'|'passed'|'failed'|'missing';changedPercent?:number|null;setup?:{planned:number;executed:number;passed?:boolean};scenario?:{planned:number;executed:number}}
+export interface SuiteSummary {planned:number;completed:number;runs:SuiteRun[];recording:boolean;environment:SuiteEnvironment;artifactDirectory?:string}
+export function validateSuite(config:unknown):{base:URL;viewports:SuiteViewport[];engines:BrowserEngine[];routes:SuiteRoute[]};
+export function runBrowserSuite(playwright:any,config:SuiteConfig,options:{output:string;baseline?:string;record?:boolean;sameOriginOnly?:boolean}):Promise<Report & {suite:SuiteSummary}>;
 
 export function githubAnnotations(report:Report,artifact:string,options?:{limit?:number}):string[];
 

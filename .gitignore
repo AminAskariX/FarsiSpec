@@ -7,3 +7,6 @@ acceptance-results/
 release-artifacts/
 
 sarif-validation/
+
+consumer/
+checked-release-package/
