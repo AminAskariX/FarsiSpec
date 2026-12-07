@@ -1,3 +1,4 @@
+import {openProject} from './project-bundle.js';
 import {parentPort,workerData} from 'node:worker_threads';
 import {auditCatalog,parseCatalog,detectFormat,explainIssues,toHtml,toSarif,compareReports,pseudoCatalog,attachScope,importReport,comparePng,locateJsonIssues} from './index.js';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
@@ -14,7 +15,8 @@ try{
   if(detectFormat(target.name)==='json')r=locateJsonIssues(r,target.text);
   r.issues=explainIssues(r.issues);
   result=r;
- }else if(action==='import')result=importReport(payload.report);
+ }else if(action==='project')result=openProject(payload.project);
+ else if(action==='import')result=importReport(payload.report);
  else if(action==='visual'){
   const {before,after,options}=payload;
   if(typeof before!=='string'||typeof after!=='string'||before.length>14000000||after.length>14000000)throw Error('Invalid image payload');

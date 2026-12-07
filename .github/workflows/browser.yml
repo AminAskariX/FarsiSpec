@@ -21,3 +21,4 @@ jobs:
       - run: node test-integration/accessibility.mjs
       - run: node test-integration/studio.mjs
       - run: node test-integration/studio-import.mjs
+      - run: node test-integration/studio-project.mjs

@@ -67,3 +67,5 @@ export function locateJsonIssues(report:Report,text:string):Report;
 export function inspectGettextPlural(text:string,options?:{policy?:'persian'|'singular-only'|'single'}):{issues:Issue[];checked:number;policy:string;applicable:boolean};
 export function sortPersian(values:string[]):string[];
 export const collationCases:readonly Readonly<{id:string;operation:'sortPersian';input:readonly string[];expected:string}>[];
+
+export function openProject(bundle:unknown):{project:{kind:'farsispec-project';schemaVersion:1;name:string;source:{name:string;text:string};target:{name:string;text:string};config:Options};report:Report};

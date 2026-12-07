@@ -29,7 +29,7 @@ export function validateSuite(config){
  if(!Array.isArray(engines)||!engines.length||engines.some(e=>!browsers.includes(e))||new Set(engines).size!==engines.length||engines.length*viewports.length*config.routes.length>120)throw Error('Invalid engines or suite size');
  return {base,viewports,engines,routes:config.routes};
 }
-export async function runBrowserSuite(playwright,config,{output,baseline,record=false}={}){
+export async function runBrowserSuite(playwright,config,{output,baseline,record=false,sameOriginOnly=false}={}){
  const {base,viewports,engines,routes}=validateSuite(config);
  if(typeof output!=='string'||!output)throw Error('New output directory required');
  if(routes.some(r=>r.visual)&&!baseline)throw Error('Visual routes require baseline directory');
@@ -52,7 +52,11 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
     runs.push(run);let context,page;
     const prefix=i=>({...i,path:key+'/'+i.path});
     try{
-     context=await browser.newContext({viewport:{width:v.width,height:v.height},deviceScaleFactor:1,locale:'fa-IR',timezoneId:'Asia/Tehran',colorScheme:'light',reducedMotion:'reduce'});
+     context=await browser.newContext({viewport:{width:v.width,height:v.height},deviceScaleFactor:1,locale:'fa-IR',timezoneId:'Asia/Tehran',colorScheme:'light',reducedMotion:'reduce',...(sameOriginOnly?{serviceWorkers:'block'}:{})});
+     if(sameOriginOnly){
+      await context.route('**/*',route=>{try{return new URL(route.request().url()).origin===base.origin?route.continue():route.abort();}catch{return route.abort();}});
+      if(typeof context.routeWebSocket==='function')await context.routeWebSocket('**/*',ws=>ws.close());
+     }
      page=await context.newPage();page.setDefaultTimeout(5000);
      const response=await page.goto(new URL(route.path,base).href,{waitUntil:'domcontentloaded',timeout:15000});
      if(!response||!response.ok()||new URL(page.url()).origin!==base.origin)throw Error('Unexpected navigation response or origin');

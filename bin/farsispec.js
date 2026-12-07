@@ -4,10 +4,10 @@ import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage, attachScope, runBrowserSuite, locateJsonIssues, inspectGettextPlural } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec gettext --target fa.po [--plural-policy persian|singular-only|single] [--json]\n       farsispec mcp\n       farsispec studio [--port 4173]\n       farsispec browser --config suite.json --output new-dir [--visual-baseline dir] [--record] [--json]';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]\n       farsispec gettext --target fa.po [--plural-policy persian|singular-only|single] [--json]\n       farsispec mcp\n       farsispec studio [--port 4173] [--suite suite.json] [--visual-baseline dir]\n       farsispec browser --config suite.json --output new-dir [--visual-baseline dir] [--record] [--json]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    'plural-policy':{type:'string'}, output: {type:'string'}, 'visual-baseline':{type:'string'}, record:{type:'boolean'}, port: { type: 'string' }, language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
+    suite:{type:'string'}, 'plural-policy':{type:'string'}, output: {type:'string'}, 'visual-baseline':{type:'string'}, record:{type:'boolean'}, port: { type: 'string' }, language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
     json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
   }});
   if (values.help || !positionals.length) console.log(usage);
@@ -29,7 +29,7 @@ try {
       result=await runBrowserSuite(playwright,await load(values.config),{output:values.output,baseline:values['visual-baseline'],record:values.record});
     } else if (positionals[0] === 'studio') {
       const {startStudio}=await import('../src/studio-server.js');
-      const studio=await startStudio({port:values.port===undefined?4173:Number(values.port)});
+      const studio=await startStudio({port:values.port===undefined?4173:Number(values.port),suite:values.suite?await load(values.suite):undefined,baseline:values['visual-baseline']});
       console.log('FarsiSpec Studio: '+studio.url+' (Ctrl+C to stop)');
     } else if (positionals[0] === 'html') {
       if(!values.current)throw Error('html requires --current');

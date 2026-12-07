@@ -167,3 +167,5 @@ export {locateJsonIssues} from './locations.js';
 
 export {inspectGettextPlural} from './gettext-policy.js';
 export {sortPersian,collationCases} from './collation.js';
+
+export {openProject} from './project-bundle.js';
