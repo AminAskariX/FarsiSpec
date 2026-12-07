@@ -37,10 +37,24 @@ Studio is a single-user local Node server, not a hosted service. It binds only t
 
 No external fonts, telemetry or network service is required after installation. Do not reverse-proxy the server, expose it on a LAN, or assume it protects against malicious software on the same computer. Review exported reports before sharing. Neither Studio nor the CLI certifies linguistic meaning.
 
-The interface supports English/LTR, Persian/RTL and system/light/dark themes. Browser automation, application adapters and accessibility scans remain separate APIs/CLI workflows; Studio currently handles catalog data and report comparisons.
+The interface supports English/LTR, Persian/RTL and system/light/dark themes. Application adapters and arbitrary browser automation remain separate APIs/CLI workflows; Studio currently handles catalog data and report comparisons.
 
 Reviewed warning exceptions are displayed separately. See [policy identity](POLICY-V2.en.md).
 
 ## Imported evidence and image comparison
 
-Import a previously exported JSON report, including CLI browser suite reports, without rerunning the audit. Planned/completed combinations are displayed separately. Select two local PNG files (up to 7 MiB each) to run the same pixel comparison engine and inspect baseline, current and diff images. Set the SARIF repository path explicitly. Imported reports are not authenticated or fresh audits. Browser launching from Studio is not supported.
+Import a previously exported JSON report, including CLI browser suite reports, without rerunning the audit. Planned/completed combinations are displayed separately. Select two local PNG files (up to 7 MiB each) to run the same pixel comparison engine and inspect baseline, current and diff images. Set the SARIF repository path explicitly. Imported reports are not authenticated or fresh audits. Browser launching is available only for an operator-configured local suite, described below.
+
+## Portable project bundles and trusted local browser suites
+
+Export complete project includes the current raw source and target contents and config in one JSON envelope. These data are not stored in history automatically. Import validates the envelope and performs a fresh audit rather than trusting an embedded report. File names are basenames, never filesystem paths. The current report can be exported separately. The file picker accepts up to 10 MiB per import; split large projects and avoid sharing confidential translation data.
+
+To enable browser execution, install Playwright separately and start Studio with an explicit suite configuration:
+
+```bash
+npm install --no-save playwright@1.56.1
+npx playwright install chromium
+node bin/farsispec.js studio --suite examples/browser-suite.json --visual-baseline reviewed-baselines
+```
+
+The suite is selected by the operator at startup, not uploaded through the web UI. Only http://127.0.0.1 origins and up to six route/viewport/engine combinations are accepted. Visual comparisons require a reviewed baseline directory; Studio never records or overwrites it. The browser runner uses temporary output directories, returns report data, and deletes temporary screenshot files. Use the CLI for persistent screenshot/diff artifacts and larger suites. The interface does not accept arbitrary target URLs, shell commands or adapters. Ordinary cross-origin requests and WebSockets are blocked where supported; this is defense in depth, not a network sandbox. Run only trusted local test applications, never real checkout or authenticated production sessions.

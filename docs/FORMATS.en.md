@@ -18,7 +18,7 @@ FarsiSpec reads UTF-8 data and converts supported files to a common catalog mode
 node bin/farsispec.js check --source messages.pot --target fa.po --json
 ```
 
-Source text is read from msgid and msgid_plural, regardless of msgstr in the source. Target text comes from msgstr. Contexts are retained. Fuzzy target messages are treated as untranslated. Plural comparison supports two slots and checks each slot against its corresponding source message; it does not evaluate arbitrary Plural-Forms expressions. This is a conservative structural audit, not a proof of locale-specific Gettext plural semantics. Catalogs with more than two target slots are rejected. The parser validates plural headers; provide a concrete two-form Plural-Forms header when auditing plural entries, including a POT with a placeholder header.
+Source text is read from msgid and msgid_plural, regardless of msgstr in the source. Target text comes from msgstr. Contexts are retained. Fuzzy target messages are treated as untranslated. Plural comparison supports two slots and checks each slot against its corresponding source message; it does not evaluate arbitrary Plural-Forms expressions. This is a conservative structural audit, not a proof of locale-specific Gettext plural semantics. Catalogs with more than two target slots are rejected. An explicit one-slot target with nplurals=1; plural=0 is normalized to both source branches so both source variants are checked against the same translation. The parser validates plural headers; provide a concrete two-form Plural-Forms header when auditing plural entries, including a POT with a placeholder header.
 
 ## XLIFF
 
@@ -28,7 +28,7 @@ node bin/farsispec.js check --source en.xlf --target fa.xlf --json
 node bin/farsispec.js check --source fa.xlf --target fa.xlf --json
 ```
 
-Use the same file and unit identifiers in both files. XLIFF 2 segments are keyed by ID (or positional index when absent). Supported inline codes: XLIFF 1.2 g, empty x/ph; XLIFF 2.x pc and empty ph, all with IDs. Their order, nesting and technical attributes are compared conservatively. Native code bodies, other inline code types, alternative translations and ignorable segments remain unsupported. Explicit initial, new and needs-translation states are treated as untranslated. Other workflow states are not fully validated. Internal markers appear in normalized JSON/pseudo output; use a format-aware converter to recreate XLIFF. DTDs are rejected. The reader does not implement full XLIFF schema validation or workflow state validation.
+Use the same file and unit identifiers in both files. XLIFF 2 segments are keyed by ID (or positional index when absent). Supported inline codes: XLIFF 1.2 g, x, ph, bpt, ept and it; XLIFF 2.x pc and empty ph/sc/ec, all with IDs. Their order, nesting and technical attributes are compared conservatively. XLIFF 1.2 native code text is preserved as opaque data. Nested native code bodies, other inline code types, alternative translations and ignorable segments remain unsupported. Explicit initial, new and needs-translation states are treated as untranslated. Other workflow states are not fully validated. Internal markers appear in normalized JSON/pseudo output; use a format-aware converter to recreate XLIFF. DTDs are rejected. The reader does not implement full XLIFF schema validation or workflow state validation.
 
 ## PHP (Laravel-style translation files)
 
@@ -52,3 +52,5 @@ The pseudo command emits JSON, not the original file format. Use a converter to 
 ## Explicit Gettext integer plural policy
 
 Run `node bin/farsispec.js gettext --target fa.po --plural-policy persian --json` to check a catalog containing plural messages. The Persian two-form policy recognizes common exact expressions equivalent to n > 1 for nonnegative integers; zero and one select the first slot. `singular-only` and `single` are explicit alternatives for other project conventions. Expressions outside the restricted whitelist are rejected as policy mismatches, never evaluated. No plural entries is reported as not applicable. This check is separate from the existing two-slot source/target catalog audit. See [WordPress Persian plurals discussion](https://make.wordpress.org/polyglots/2024/04/16/persian-plurals/).
+
+Separate code markers are compared exactly between source and target; this is not full XLIFF schema or pair-reference validation. YAML scalar string keys and sequence items and restricted PHP string keys now have exact diagnostic locations, in addition to JSON. PO and XLIFF locations remain file-level.

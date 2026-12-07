@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v0.11.0
+## Implemented through v0.12.0
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -17,22 +17,24 @@
 
 - v0.11: Static bilingual docs portal, search and real sample reports; restricted Gettext plural-policy check, Persian sorting contracts, benchmark and release checks.
 
+- v0.12: Portable Studio project bundles, operator-configured local browser execution, real-project acceptance, YAML/PHP diagnostic positions, additional Gettext/XLIFF support, selected UI accessibility gates.
+
 ## Remaining work before 1.0
 
 | Milestone | Acceptance criteria |
 | --- | --- |
-| Studio expansion | Portable full project bundles, richer issue comparison, runtime/browser orchestration UI; verify larger files and accessibility. |
-| Browser orchestration | Studio integration, authentication test fixtures, richer scenario orchestration and platform/font baseline metadata. |
-| Format fidelity | Remaining XLIFF inline codes and full workflow states; additional Gettext plural expressions and one-slot structural audit; verify realistic framework exports. |
+| Studio expansion | Richer issue comparison, runtime adapter workflows, portable large-project handling and persistent visual artifacts; manual accessibility review. |
+| Browser orchestration | Authentication test fixtures, richer scenario orchestration and platform/font baseline metadata; Studio local execution is available. |
+| Format fidelity | Full XLIFF schema/workflow and pair-reference validation; additional Gettext expressions; Lingui-specific ICU compatibility and real framework runtime acceptance. |
 | Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and independent collation fixtures. |
-| Policy and diagnostics | Exact locations for non-JSON formats, verified SARIF ingestion; improve legacy ignore-path review. |
+| Policy and diagnostics | Exact locations for PO/XLIFF, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Public deployment and accessibility review; online sample already uses precomputed reports. |
-| Release engineering | Real-project acceptance tests, independent security review and publication authorization. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
+| Release engineering | Independent security review and publication authorization; expand real-project tests to runtime and rendered UI. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
 
-Prioritize documentation portal, realistic application acceptance, format fidelity and release engineering. Remaining milestones are planned, not claims of completed work.
+Prioritize release candidate verification, public documentation deployment, security review, real runtime acceptance and distribution. Remaining milestones are planned, not claims of completed work.
 
 ## Boundaries
 

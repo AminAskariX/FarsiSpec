@@ -54,6 +54,10 @@ Run `node bin/farsispec.js mcp` with a compatible local stdio MCP client. [MCP g
 
 Build the static bilingual portal with `npm run docs:build` (output: `dist/docs`). It includes full-text guide search and real precomputed audit examples. [Portal guide](docs/PORTAL.en.md) · [راهنمای پرتال](docs/PORTAL.fa.md).
 
+## Real project acceptance
+
+The regression suite audits four pinned catalog pairs from MyIP, Speedtest Tracker and Beszel and checks injected missing-key detection. [Results and reproduction](docs/ACCEPTANCE.en.md) · [آزمون پذیرش](docs/ACCEPTANCE.fa.md).
+
 ## What you can verify
 
 | Layer | Coverage |
