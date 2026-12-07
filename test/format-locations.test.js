@@ -11,4 +11,8 @@ test('PHP literal key positions including comments and nested arrays',()=>{
  assert.deepEqual(x.issues.map(i=>i.location),[{line:5,column:3},undefined,undefined]);
  assert.throws(()=>locateCatalogIssues(r,"<?php return ['a'=>system('x')];",'php'));
 });
-test('unsupported formats retain file-level diagnostics',()=>assert.equal(locateCatalogIssues(r,'msgid "a"','po'),r));
+test('unsupported formats retain file-level diagnostics',()=>assert.equal(locateCatalogIssues(r,'unmapped','txt'),r));
+test('valid PO with unmapped paths remains file-level; invalid PO is rejected',()=>{
+ const result=locateCatalogIssues(r,'msgid "a"\nmsgstr "سلام"\n','po');assert.deepEqual(result.issues,r.issues);
+ assert.throws(()=>locateCatalogIssues(r,'msgid "a"','po'));
+});
