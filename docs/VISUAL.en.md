@@ -36,7 +36,7 @@ A route can also have mixed (mixed direction contracts), accessibility (true or 
 node bin/farsispec.js browser --config suite.json --output initial-run --visual-baseline reviewed-baselines --record --json > initial.json
 ```
 
-The output and baseline directories must be new (existing parent directories required). Record is explicit and does not overwrite existing baselines. Review the PNGs and diagnostics before committing the baseline; recording does not certify the page. A manifest records the configuration hash. Changing the suite config requires a new reviewed baseline. Maintain the same origin, browser version, fonts, OS, locale, test data and viewport when comparing.
+The output and baseline directories must be new (existing parent directories required). Record is explicit and does not overwrite existing baselines. Review the PNGs and diagnostics before committing the baseline; recording does not certify the page. A schema-2 manifest records the configuration hash, OS platform, CPU architecture and actual browser version for each engine. Set optional environmentLabel (up to 160 characters) to identify a reviewed font/OS image or CI container; the label is not an automatic font fingerprint. A platform or label mismatch rejects comparison; a browser-version mismatch fails that engine without comparing its pixels. Schema-1 baselines require explicit re-recording and review. Changing the suite config requires a new reviewed baseline. Maintain the same origin, browser version, fonts, OS, locale, test data and viewport when comparing.
 
 ## Compare
 
@@ -48,7 +48,7 @@ Each route/viewport/engine combination is reported separately. Screenshots are t
 
 The planned/completed matrix counts are independent from issue counts. Browser launch, missing readiness selectors and incomplete scenarios fail explicitly. This is pixel-based regression, not semantic UI understanding or visual accessibility certification. Animation, time, network and font differences may cause false positives. Do not store screenshots containing sensitive data.
 
-The CI workflow runs the same deliberate regression fixture on Chromium, Firefox and WebKit. Studio integration of the browser runner remains future work.
+The CI workflow runs the same deliberate regression fixture on Chromium, Firefox and WebKit. Studio can run operator-configured local suites; the same baseline checks apply.
 
 ## Test-only authenticated routes
 

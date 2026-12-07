@@ -1,5 +1,6 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+  'visual.environment':['Visual baseline browser differs','Use the same browser build and reviewed environment, or explicitly record and review a new baseline.','از همان نسخه مرورگر و محیط بازبینی‌شده استفاده کنید یا مبنای جدید را صریحاً ثبت و بازبینی کنید.'],
  'gettext.plural-policy':['Gettext plural header differs','Use the explicitly selected integer plural policy; for Persian two-form catalogs use nplurals=2; plural=(n > 1);. Do not execute arbitrary expressions.','هدر جمع را مطابق سیاست صریح پروژه تنظیم کنید.'],
  'gettext.plural-slots':['Gettext plural slots differ','Provide every translation slot required by the selected plural policy.','تمام شاخه‌های جمع مورد نیاز را ترجمه کنید.'],
  'xliff.inline':['Changed XLIFF inline code','Preserve inline IDs, technical attributes, order and paired nesting. Review intended code rearrangements with a format-aware translator.','شناسه، ویژگی فنی، ترتیب و تو‌در‌تویی کدهای XLIFF را حفظ کنید.'],

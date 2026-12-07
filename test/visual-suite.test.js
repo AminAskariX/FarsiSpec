@@ -15,6 +15,7 @@ test('visual diff, tolerance, size mismatch and invalid input',()=>{
 test('suite validates same-origin routes, bounded matrices and ready selectors',()=>{
  const c={baseUrl:'http://127.0.0.1:8000',routes:[{id:'home',path:'/',ready:'main',visual:{}}]};
  assert.equal(validateSuite(c).engines.length,1);
+ assert.throws(()=>validateSuite({...c,environmentLabel:'x'.repeat(161)}));
  assert.throws(()=>validateSuite({...c,routes:[{id:'bad',path:'//evil.test',ready:'main'}]}));
  assert.throws(()=>validateSuite({...c,routes:[{id:'../bad',path:'/',ready:'main'}]}));
  assert.throws(()=>validateSuite({...c,routes:[{id:'x',path:'/'}]}));

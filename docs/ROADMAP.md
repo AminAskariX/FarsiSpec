@@ -28,12 +28,12 @@
 | Milestone | Acceptance criteria |
 | --- | --- |
 | Studio expansion | Richer issue comparison, runtime adapter workflows, portable large-project handling and retention cleanup workflow and manual accessibility review; optional local artifact persistence implemented. |
-| Browser orchestration | Broader multi-page orchestration; test-only authenticated route setup implemented and platform/font baseline metadata; Studio local execution is available. |
+| Browser orchestration | Broader multi-page orchestration; test-only authenticated route setup implemented and automatic font fingerprinting; platform, architecture, browser and operator environment label metadata implemented; Studio local execution is available. |
 | Format fidelity | Full XLIFF schema/workflow, isolated and copyOf reference validation (common unit-scoped pairs implemented); additional Gettext expressions; remaining Lingui compiler dialects and broader real framework runtime acceptance (selected Beszel runtime rendering added). |
 | Locale behavior | Broader supported year range, configurable application rounding and independent collation fixtures. Independent 1300–1499 calendar cross-check added. |
 | Policy and diagnostics | Broader PO escape/identity location coverage, actual GitHub SARIF ingestion (schema validation implemented); improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
-| MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
+| MCP | Independent protocol and Codex registration smoke; verify signed-in third-party agent use; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Public deployment and manual accessibility review (SEO and link checks implemented); online sample already uses precomputed reports. |
 | Release engineering | Independent security review and publication authorization; expand real-project tests to runtime and rendered UI. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |

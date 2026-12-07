@@ -10,6 +10,7 @@ const id=s=>typeof s==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(s);
 const browsers=['chromium','firefox','webkit'];
 export function validateSuite(config){
  if(!config||typeof config!=='object')throw Error('Invalid browser suite');
+ if(config.environmentLabel!==undefined&&(typeof config.environmentLabel!=='string'||!config.environmentLabel.trim()||config.environmentLabel.length>160))throw Error('Invalid visual environment label');
  const base=new URL(config.baseUrl);
  if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.search||base.hash||base.pathname!=='/')throw Error('baseUrl must be an HTTP(S) origin');
  if(!Array.isArray(config.routes)||!config.routes.length||config.routes.length>20)throw Error('Expected 1–20 routes');
@@ -37,9 +38,15 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
  const out=resolve(output),baseDir=baseline?resolve(baseline):null;
  if(out===baseDir)throw Error('Output and baseline must differ');
  await mkdir(out);
- const manifest={schemaVersion:1,policyHash:policyHash(config)};
- if(record&&baseDir){await mkdir(baseDir);await writeFile(join(baseDir,'manifest.json'),JSON.stringify(manifest,null,2),{flag:'wx'});}
- if(!record&&routes.some(r=>r.visual)){const stored=JSON.parse(await readFile(join(baseDir,'manifest.json'),'utf8'));if(stored.schemaVersion!==1||stored.policyHash!==manifest.policyHash)throw Error('Visual baseline suite configuration differs');}
+ const manifest={schemaVersion:2,policyHash:policyHash(config),environment:{platform:process.platform,arch:process.arch,label:config.environmentLabel??null,browsers:{}}};
+ let stored=null;
+ if(record&&baseDir)await mkdir(baseDir);
+ if(!record&&routes.some(r=>r.visual)){
+  stored=JSON.parse(await readFile(join(baseDir,'manifest.json'),'utf8'));
+  if(stored.schemaVersion!==2)throw Error('Visual baseline must be re-recorded for environment metadata (schema 2)');
+  if(stored.policyHash!==manifest.policyHash)throw Error('Visual baseline suite configuration differs');
+  if(stored.environment?.platform!==manifest.environment.platform||stored.environment?.arch!==manifest.environment.arch||stored.environment?.label!==manifest.environment.label)throw Error('Visual baseline platform or environment label differs');
+ }
  const issues=[],runs=[];
  const add=(rule,path,message,expected,actual)=>issues.push({rule,severity:'error',path,message,expected,actual});
  for(const engine of engines){
@@ -47,6 +54,8 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
   try{browser=await playwright[engine].launch({headless:true});}
   catch(e){add('suite.engine',engine,'Browser could not launch.',engine,String(e.message));continue;}
   try{
+   const version=browser.version();manifest.environment.browsers[engine]=version;
+   if(stored&&stored.environment?.browsers?.[engine]!==version){add('visual.environment',engine,'Browser version differs from the reviewed visual baseline.',stored.environment?.browsers?.[engine]??null,version);continue;}
    for(const v of viewports)for(const route of routes){
     const key=engine+'-'+v.id+'-'+route.id;
     const run={id:key,engine,viewport:v.id,route:route.id,completed:false,visual:route.visual?'pending':'not-requested'};
@@ -99,5 +108,6 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
    }
   }finally{await browser.close();}
  }
- return {...report(issues),suite:{planned:engines.length*viewports.length*routes.length,completed:runs.filter(r=>r.completed).length,runs,recording:record}};
+ if(record&&baseDir)await writeFile(join(baseDir,'manifest.json'),JSON.stringify(manifest,null,2),{flag:'wx'});
+ return {...report(issues),suite:{environment:manifest.environment,planned:engines.length*viewports.length*routes.length,completed:runs.filter(r=>r.completed).length,runs,recording:record}};
 }
