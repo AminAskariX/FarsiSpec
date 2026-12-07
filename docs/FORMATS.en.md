@@ -9,7 +9,7 @@ FarsiSpec reads UTF-8 data and converts supported files to a common catalog mode
 | JSON | Nested objects and arrays, duplicate decoded keys rejected |
 | YAML | Data-only core schema, no aliases or custom tags |
 | PO / POT | Gettext context and msgid identity; singular and two-slot plural messages |
-| XLIFF 1.2 / 2.0 / 2.1 | Plain-text source/target segments with stable file and unit IDs |
+| XLIFF 1.2 / 2.0 / 2.1 | Source/target segments and selected inline codes with stable IDs |
 | PHP | Literal associative arrays returned by a translation file, nested string values |
 
 ## Gettext
@@ -28,7 +28,7 @@ node bin/farsispec.js check --source en.xlf --target fa.xlf --json
 node bin/farsispec.js check --source fa.xlf --target fa.xlf --json
 ```
 
-Use the same file and unit identifiers in both files. XLIFF 2 segments are keyed by ID (or positional index when absent). Inline XML codes such as ph, pc and g, alternative translations and ignorable segments are explicitly unsupported; export them through a format-aware converter first. DTDs are rejected. The reader does not implement full XLIFF schema validation or workflow state validation.
+Use the same file and unit identifiers in both files. XLIFF 2 segments are keyed by ID (or positional index when absent). Supported inline codes: XLIFF 1.2 g, empty x/ph; XLIFF 2.x pc and empty ph, all with IDs. Their order, nesting and technical attributes are compared conservatively. Native code bodies, other inline code types, alternative translations and ignorable segments remain unsupported. Explicit initial, new and needs-translation states are treated as untranslated. Other workflow states are not fully validated. Internal markers appear in normalized JSON/pseudo output; use a format-aware converter to recreate XLIFF. DTDs are rejected. The reader does not implement full XLIFF schema validation or workflow state validation.
 
 ## PHP (Laravel-style translation files)
 

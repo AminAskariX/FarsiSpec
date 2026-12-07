@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v0.8.0
+## Implemented through v0.9.0
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -11,22 +11,24 @@
 
 - v0.8: Local Studio catalog workspace, optional report history and scope-matched comparison, duplicate JSON detection, eleven opt-in locale fixtures.
 
+- v0.9: Reviewed warning exceptions, scoped baselines, multi-browser multi-route visual suite, selected XLIFF codes and sampled locale property tests.
+
 ## Remaining work before 1.0
 
 | Milestone | Acceptance criteria |
 | --- | --- |
 | Studio expansion | Portable project/report imports, richer issue comparison, user-selectable SARIF path, runtime/browser orchestration UI; verify larger files and accessibility. |
-| Browser orchestration | Multi-route viewport/scenario configuration, explicit readiness, screenshots and visual regression, failure artifacts, Firefox/WebKit coverage where supported. |
-| Format fidelity | XLIFF inline codes and states; locale-aware Gettext plural contracts; verify realistic framework exports. |
-| Locale behavior | Jalali round-trip property tests, broader year range, configurable application rounding and Persian sorting policies. |
-| Policy and diagnostics | Reviewed suppressions with rationale, baseline config/scope identity, source locations, GitHub annotations, verified SARIF ingestion. |
+| Browser orchestration | Studio integration, authentication test fixtures, richer scenario orchestration and platform/font baseline metadata. |
+| Format fidelity | Remaining XLIFF inline codes and full workflow states; locale-aware Gettext plural contracts; verify realistic framework exports. |
+| Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and Persian sorting policies. |
+| Policy and diagnostics | Source locations, GitHub annotations, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Read-only local audit tools with bounded inputs and no arbitrary execution, documented setup and protocol tests. |
 | Documentation site | Bilingual, responsive, searchable examples and accessible graphics; build/deploy verification. |
 | Release engineering | Dependency lockfile, reproducible installation, security and performance benchmarks, real-project acceptance tests, package contents and release workflow. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
 
-Prioritize browser orchestration, MCP, format fidelity and release engineering. Remaining milestones are planned, not claims of completed work.
+Prioritize MCP, documentation portal, realistic framework examples, format fidelity and release engineering. Remaining milestones are planned, not claims of completed work.
 
 ## Boundaries
 

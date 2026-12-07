@@ -40,17 +40,23 @@ npm run studio
 
 Open http://127.0.0.1:4173. [Studio guide](docs/STUDIO.en.md) · [راهنمای استودیو](docs/STUDIO.fa.md).
 
+## Browser and visual suites
+
+Record and review screenshots, then compare multi-route and multi-viewport tests in Chromium, Firefox and WebKit. [Visual suite guide](docs/VISUAL.en.md) · [راهنمای فارسی](docs/VISUAL.fa.md).
+
+[Reviewed exceptions and baseline identity](docs/POLICY-V2.en.md) · [استثناهای بازبینی‌شده](docs/POLICY-V2.fa.md).
+
 ## What you can verify
 
 | Layer | Coverage |
 | --- | --- |
 | Terminology | Project glossary, approved/forbidden terms, consistency warnings |
 | Pseudo-locale | Synthetic Arabic-script expanded strings for pre-translation layout testing |
-| Catalog | JSON/YAML/PO/POT/XLIFF/restricted PHP, duplicate JSON keys, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
+| Catalog | JSON/YAML/PO/POT/XLIFF (selected inline codes)/restricted PHP, duplicate JSON keys, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
 | Runtime | 16 default + 11 opt-in reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow, keyboard, input, mixed-direction and automated accessibility contracts via a Playwright-compatible Page |
-| Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and regression baselines |
+| Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and scoped regression baselines and reviewed warning exceptions |
 | CI | Composite GitHub Action with artifacts and configurable gate |
 
 For search, monetary rounding and civil date parsing contracts, see [extended locale policies](docs/LOCALE.en.md) · [قراردادهای اجرایی تکمیلی](docs/LOCALE.fa.md).

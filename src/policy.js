@@ -1,10 +1,12 @@
+import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {listRules} from './guidance.js';
+const engine=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 export function policyHash(config){return createHash('sha256').update(JSON.stringify(canonical(config))).digest('hex');}
 export function attachScope(report,{source,target,config={}}){
  if(typeof source!=='string'||!source||typeof target!=='string'||!target)throw Error('Scope requires source and target names');
- return {...report,scope:{source,target,policyHash:policyHash(config),engine:'0.9.0'}};
+ return {...report,scope:{source,target,policyHash:policyHash(config),engine}};
 }
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export function applySuppressions(issues,entries=[],asOf=new Date().toISOString().slice(0,10)){

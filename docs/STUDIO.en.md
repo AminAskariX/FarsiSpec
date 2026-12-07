@@ -27,7 +27,7 @@ All supported catalog formats use the same engine as the CLI. Read [format limit
 
 ## Projects and baseline comparison
 
-Check the optional save box to retain a report in browser local storage. Up to 20 recent reports are retained across named projects; raw source and target files are not retained, but diagnostics may contain their text. Local storage quota can prevent saving large reports. Open a previous report, or compare it against the current report. Comparison requires identical source and target file names and a matching canonical configuration hash. Confirm both reports belong to the same logical project. The hash describes policy, not source content, and cannot prove that the same modules or engine version were used. Compare only equivalent audit scopes.
+Check the optional save box to retain a report in browser local storage. Up to 20 recent reports are retained across named projects; raw source and target files are not retained, but diagnostics may contain their text. Local storage quota can prevent saving large reports. Open a previous report, or compare it against the current report. Comparison requires identical source and target file names and a matching canonical configuration hash and engine version. Confirm both reports belong to the same logical project. The hash describes policy, not source content, and cannot prove that the same logical modules were used. Compare only equivalent audit scopes.
 
 History is isolated by browser profile and origin (including port), not a portable database. Export reports for durable storage. Delete selected reports or clear the history. Opening a saved report does not restore original source data.
 
@@ -38,3 +38,5 @@ Studio is a single-user local Node server, not a hosted service. It binds only t
 No external fonts, telemetry or network service is required after installation. Do not reverse-proxy the server, expose it on a LAN, or assume it protects against malicious software on the same computer. Review exported reports before sharing. Neither Studio nor the CLI certifies linguistic meaning.
 
 The interface supports English/LTR, Persian/RTL and system/light/dark themes. Browser automation, application adapters and accessibility scans remain separate APIs/CLI workflows; Studio currently handles catalog data and report comparisons.
+
+Reviewed warning exceptions are displayed separately. See [policy identity](POLICY-V2.en.md).

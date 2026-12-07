@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+- Reviewed warning suppressions with rationale and expiry, raw coverage and scoped report comparisons.
+- Sampled Jalali round-trip, exact rounding and search normalization property tests.
+- Multi-route, multi-viewport Chromium/Firefox/WebKit suite with explicit PNG baselines, manifests and diff artifacts.
+- Selected XLIFF inline codes and pending translation state checks.
+- Bilingual visual and policy guides; reviewed exceptions in Studio.
+
 ## 0.8.0
 - Functional loopback Studio with bilingual responsive UI, themes, optional report history, scoped comparison and exports.
 - Worker isolation, request/session controls and bounded audit execution.
