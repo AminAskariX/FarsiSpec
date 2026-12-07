@@ -18,7 +18,7 @@ FarsiSpec reads UTF-8 data and converts supported files to a common catalog mode
 node bin/farsispec.js check --source messages.pot --target fa.po --json
 ```
 
-Source text is read from msgid and msgid_plural, regardless of msgstr in the source. Target text comes from msgstr. Contexts are retained. Fuzzy target messages are treated as untranslated. Plural comparison supports two slots and checks each slot against its corresponding source message; it does not evaluate arbitrary Plural-Forms expressions. This is a conservative structural audit, not a proof of locale-specific Gettext plural semantics. Catalogs with more than two target slots are rejected.
+Source text is read from msgid and msgid_plural, regardless of msgstr in the source. Target text comes from msgstr. Contexts are retained. Fuzzy target messages are treated as untranslated. Plural comparison supports two slots and checks each slot against its corresponding source message; it does not evaluate arbitrary Plural-Forms expressions. This is a conservative structural audit, not a proof of locale-specific Gettext plural semantics. Catalogs with more than two target slots are rejected. The parser validates plural headers; provide a concrete two-form Plural-Forms header when auditing plural entries, including a POT with a placeholder header.
 
 ## XLIFF
 

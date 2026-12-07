@@ -9,7 +9,7 @@ test('PO context and fuzzy translations',()=>{
  assert.equal(auditCatalog(a,b).errors,1);
 });
 test('PO plural branches stay distinct',()=>{
- const po='msgid "%d item"\nmsgid_plural "%d items"\nmsgstr[0] "%d کالا"\nmsgstr[1] "کالا"\n';
+ const po='msgid ""\nmsgstr "Plural-Forms: nplurals=2; plural=(n != 1);\\n"\n\nmsgid "%d item"\nmsgid_plural "%d items"\nmsgstr[0] "%d کالا"\nmsgstr[1] "کالا"\n';
  assert.equal(auditCatalog(parseCatalog(po,'po',{role:'source'}),parseCatalog(po,'po')).errors,1);
 });
 test('XLIFF 1.2 and 2.0 extract plain segments',()=>{
