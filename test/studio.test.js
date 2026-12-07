@@ -16,3 +16,16 @@ test('Studio serves loopback UI, rejects cross-origin requests, audits and compa
   const html=await (await request('html',{report:result,language:'fa'})).json();assert.match(html.result,/lang="fa"/);
  }finally{await studio.close();}
 });
+
+test('Studio rejects unconfigured artifact retention, invalid browser payloads and unauthorized requests',async()=>{
+ await assert.rejects(startStudio({port:0,artifactRoot:'.'}));
+ const studio=await startStudio({port:0});
+ try{
+  const token=(await (await fetch(studio.url)).text()).match(/name="farsispec-token" content="([a-f0-9]+)"/)[1];
+  const req=(body,t=token,origin=studio.url)=>fetch(studio.url+'/api/browser',{method:'POST',headers:{'content-type':'application/json','x-farsispec-token':t,origin},body:JSON.stringify(body)});
+  assert.equal((await req({},'0'.repeat(64))).status,403);
+  assert.equal((await req({},token,'https://evil.example')).status,403);
+  assert.equal((await req({})).status,400);
+  assert.equal((await req([])).status,400);
+ }finally{await studio.close();}
+});

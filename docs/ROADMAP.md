@@ -23,9 +23,9 @@
 
 | Milestone | Acceptance criteria |
 | --- | --- |
-| Studio expansion | Richer issue comparison, runtime adapter workflows, portable large-project handling and persistent visual artifacts; manual accessibility review. |
+| Studio expansion | Richer issue comparison, runtime adapter workflows, portable large-project handling and retention cleanup workflow and manual accessibility review; optional local artifact persistence implemented. |
 | Browser orchestration | Authentication test fixtures, richer scenario orchestration and platform/font baseline metadata; Studio local execution is available. |
-| Format fidelity | Full XLIFF schema/workflow and pair-reference validation; additional Gettext expressions; Lingui-specific ICU compatibility and real framework runtime acceptance. |
+| Format fidelity | Full XLIFF schema/workflow and pair-reference validation; additional Gettext expressions; remaining Lingui compiler dialects and real framework runtime acceptance. |
 | Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and independent collation fixtures. |
 | Policy and diagnostics | Broader PO escape/identity location coverage, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |

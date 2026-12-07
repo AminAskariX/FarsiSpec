@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {validateStudioSuite,runStudioSuite} from './studio-suite.js';
+import {validateStudioSuite,runStudioSuite,resolveArtifactRoot} from './studio-suite.js';
 import {Worker} from 'node:worker_threads';
 const assets={
  '/':['../studio/index.html','text/html; charset=utf-8'],
@@ -31,9 +31,10 @@ function run(action,payload){
   w.once('exit',()=>finish(Error('Audit worker exited')));
  });
 }
-export async function startStudio({port=4173,suite,baseline}={}){
+export async function startStudio({port=4173,suite,baseline,artifactRoot}={}){
  if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid port');
  if(suite)validateStudioSuite(suite,baseline);
+ if(artifactRoot!==undefined){if(!suite)throw Error('Artifact retention requires a configured suite');artifactRoot=await resolveArtifactRoot(artifactRoot);}
  const token=randomBytes(32).toString('hex');let origin,active=false;
  const server=createServer(async(req,res)=>{
   try{
@@ -51,7 +52,7 @@ export async function startStudio({port=4173,suite,baseline}={}){
    if(!['audit','html','sarif','compare','pseudo','import','visual','project','browser'].includes(action))return send(res,404,{error:'Unknown action'});
    if(active)return send(res,429,{error:'Another audit is running'});
    active=true;
-   try{const payload=await body(req);if(action==='browser'){if(!suite||!payload||Object.keys(payload).length)throw Error('Browser suite is disabled or request is invalid');send(res,200,{result:await runStudioSuite(suite,baseline)});}else send(res,200,{result:await run(action,payload)});}
+   try{const payload=await body(req);if(action==='browser'){if(!suite||!payload||typeof payload!=='object'||Array.isArray(payload)||Object.keys(payload).length)throw Error('Browser suite is disabled or request is invalid');send(res,200,{result:await runStudioSuite(suite,baseline,artifactRoot)});}else send(res,200,{result:await run(action,payload)});}
    catch(e){send(res,400,{error:String(e.message??e)});}
    finally{active=false;}
   }catch(e){if(!res.headersSent)send(res,400,{error:'Invalid request'});else res.end();}

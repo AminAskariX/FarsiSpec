@@ -41,3 +41,7 @@ node bin/farsispec.js sarif --current after.json --artifact locales/fa.json > fa
 The artifact must be a repository-relative path; the export includes logical translation keys and file references, not fabricated line numbers. It exports SARIF 2.1.0 for compatible consumers. GitHub Code Scanning upload requires repository configuration and permissions; it has not yet been verified against a downstream repository. Keep reports private if they contain sensitive project values.
 
 For CI, install dependencies using npm install, then npm test. Use the audit command as a gate, or the diff command for gradual cleanup. Do not ignore exit code 2.
+
+## Lingui numeric rich text
+
+Auto mode recognizes numeric component tags inside typed ICU messages (e.g. <0>... </0>). Set messageFormat to lingui to check numeric component tags in otherwise simple messages too. Numeric paired and standalone tags are mapped to collision-free internal tag names before AST comparison. This covers common Lingui component syntax, not the full application compiler. Explicit icu mode retains the original strict parser. Pseudo-localization of typed ICU containing numeric components is rejected explicitly until a reversible serializer is available.

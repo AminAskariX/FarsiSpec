@@ -1,4 +1,4 @@
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,realpath,stat,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {validateSuite,runBrowserSuite} from './browser-suite.js';
@@ -10,12 +10,19 @@ export function validateStudioSuite(config,baseline){
  if(v.routes.some(r=>r.visual)&&!baseline)throw Error('Studio visual suite requires a reviewed baseline directory');
  return v;
 }
-export async function runStudioSuite(config,baseline){
+export async function resolveArtifactRoot(path){
+ if(typeof path!=='string'||!path)throw Error('Invalid artifact root');
+ const root=await realpath(path);if(!(await stat(root)).isDirectory())throw Error('Artifact root must be an existing directory');return root;
+}
+export async function runStudioSuite(config,baseline,artifactRoot){
  validateStudioSuite(config,baseline);
  let playwright;try{playwright=await import('playwright');}catch{throw Error('Install Playwright locally: npm install --no-save playwright');}
- const dir=await mkdtemp(join(tmpdir(),'farsispec-studio-'));
+ const dir=await mkdtemp(join(artifactRoot??tmpdir(),'farsispec-studio-'));
+ let retained=false;
  try{
   const result=await runBrowserSuite(playwright,config,{output:join(dir,'output'),baseline,sameOriginOnly:true});
-  result.issues=explainIssues(result.issues);return result;
- }finally{await rm(dir,{recursive:true,force:true});}
+  result.issues=explainIssues(result.issues);
+  if(artifactRoot){result.suite.artifactDirectory=dir;await writeFile(join(dir,'report.json'),JSON.stringify(result,null,2),{flag:'wx',mode:0o600});retained=true;}
+  return result;
+ }finally{if(!retained)await rm(dir,{recursive:true,force:true});}
 }

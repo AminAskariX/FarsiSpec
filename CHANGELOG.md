@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.12.0
+- Common Lingui numeric rich-text ICU contracts, indexed suppressions and bounded JSON policy hashing.
+- Optional persistent local Studio suite artifacts with operator-selected root.
 - Verified PO msgstr and XLIFF target diagnostic positions; compare referenced XLIFF originalData as opaque data.
 - Isolated-process benchmark with peak RSS; installed-package Studio and MCP smoke tests.
 - Portable Studio project bundles with fresh re-audit and explicitly configured loopback browser suites.

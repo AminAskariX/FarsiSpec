@@ -16,6 +16,6 @@ test('explicit Lingui mode checks numeric tags without typed ICU and distinguish
  assert.ok(audit('Open <0>{name}</0>','بازکردن {name}',o).errors);
  assert.ok(audit('Hi <0/>','سلام <0></0>',o).errors);
  assert.ok(audit('Hi <0>name</0>','سلام <0>نام</1>',o).errors);
- assert.ok(audit('Hi <0>{name}</0>','سلام <0>{name}</0><fsNumericComponentPair0/>',o).errors);
+ assert.ok(audit('Hi <0>{name}</0>','سلام <0>{name}</0><fsNumericComponentPair0>extra</fsNumericComponentPair0>',o).errors);
  assert.throws(()=>pseudoText('<0>{n, plural, other {# items}}</0>',o));
 });
