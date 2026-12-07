@@ -153,3 +153,6 @@ export {inspectAccessibility,inspectMixedDirection} from './accessibility.js';
 export {normalizeSearch,roundToman,parseJalaliCivil,extendedContractCases} from './locale-extended.js';
 
 export {applySuppressions,attachScope,policyHash} from './policy.js';
+
+export {comparePng} from './visual.js';
+export {validateSuite,runBrowserSuite} from './browser-suite.js';

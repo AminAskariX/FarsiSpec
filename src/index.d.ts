@@ -53,3 +53,7 @@ export interface ReportScope {source:string;target:string;policyHash:string;engi
 export function applySuppressions(issues:Issue[],entries?:Suppression[],asOf?:string):{issues:Issue[];suppressed:SuppressedIssue[];asOf:string};
 export function attachScope(report:Report,scope:{source:string;target:string;config?:Options}):Report;
 export function policyHash(config:unknown):string;
+
+export function comparePng(before:Uint8Array,after:Uint8Array,options?:{channelTolerance?:number;maxChangedPercent?:number}):{passed:boolean;dimensionMismatch:boolean;changedPercent:number|null;diff:Uint8Array|null};
+export function validateSuite(config:unknown):unknown;
+export function runBrowserSuite(playwright:any,config:unknown,options:{output:string;baseline?:string;record?:boolean}):Promise<Report & {suite:unknown}>;

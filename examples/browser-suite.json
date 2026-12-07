@@ -1,0 +1,33 @@
+{
+  "baseUrl": "http://127.0.0.1:8000",
+  "engines": [
+    "chromium"
+  ],
+  "viewports": [
+    {
+      "id": "mobile",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "routes": [
+    {
+      "id": "home",
+      "path": "/",
+      "ready": "main",
+      "layout": {
+        "language": "fa",
+        "direction": "rtl"
+      },
+      "visual": {
+        "channelTolerance": 8,
+        "maxChangedPercent": 0.1
+      }
+    }
+  ]
+}

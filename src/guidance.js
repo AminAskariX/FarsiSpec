@@ -1,5 +1,9 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'suite.engine':['Browser launch failed','Install the selected Playwright browser and system dependencies.','مرورگر و وابستگی‌های آن را نصب کنید.'],
+ 'suite.execution':['Route audit incomplete','Check test server, readiness selector and scenario state; inspect failure artifact.','سرور تست، سلکتور آمادگی و سناریو را بررسی کنید.'],
+ 'visual.baseline':['Missing visual baseline','Record and manually review a baseline before comparison.','خط مبنای تصویری را ثبت و بازبینی کنید.'],
+ 'visual.changed':['Visual regression','Inspect the PNG and diff artifact, then fix or explicitly approve the change.','تصویر و اختلاف را بررسی کنید؛ تغییر را رفع یا تأیید کنید.'],
  'policy.expired':['Expired exception','Re-evaluate and remove or explicitly renew the reviewed exception.','استثنا را بازبینی و حذف یا تمدید کنید.'],
  'policy.unused':['Unused exception','Remove the stale suppression or verify its exact rule and path.','استثنای بلااستفاده را حذف یا مسیر را بررسی کنید.'],
  'policy.unsuppressible':['Error cannot be suppressed','Fix the error. Only reviewed warnings may be suppressed.','خطا را رفع کنید؛ فقط هشدار قابل استثناست.'],
