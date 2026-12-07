@@ -17,10 +17,13 @@ export function parseJalaliCivil(input){
  if(!m)return 'invalid';
  const [y,mo,d]=m.slice(1).map(Number);
  if(y<1300||y>1499||mo<1||mo>12||d<1||d>31)return 'invalid';
- const start=Date.UTC(y+621,2,18),end=Date.UTC(y+622,2,23);
- for(let t=start;t<=end;t+=86400000){
-  const date=new Date(t),p=parts(date);
-  if(p[0]===y&&p[1]===mo&&p[2]===d)return date.toISOString().slice(0,10);
+ // Binary search over the bounded Gregorian day interval. Calendar tuples are monotonic.
+ let lo=Date.UTC(y+621,2,18)/86400000,hi=Date.UTC(y+622,2,23)/86400000;
+ while(lo<=hi){
+  const mid=Math.floor((lo+hi)/2),date=new Date(mid*86400000),p=parts(date);
+  const cmp=p[0]-y||p[1]-mo||p[2]-d;
+  if(cmp===0)return date.toISOString().slice(0,10);
+  if(cmp<0)lo=mid+1;else hi=mid-1;
  }
  return 'invalid';
 }

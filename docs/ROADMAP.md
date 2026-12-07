@@ -28,7 +28,7 @@
 | Studio expansion | Richer issue comparison, runtime adapter workflows, portable large-project handling and retention cleanup workflow and manual accessibility review; optional local artifact persistence implemented. |
 | Browser orchestration | Broader multi-page orchestration; test-only authenticated route setup implemented and platform/font baseline metadata; Studio local execution is available. |
 | Format fidelity | Full XLIFF schema/workflow and pair-reference validation; additional Gettext expressions; remaining Lingui compiler dialects and real framework runtime acceptance. |
-| Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and independent collation fixtures. |
+| Locale behavior | Broader supported year range, configurable application rounding and independent collation fixtures. Independent 1300–1499 calendar cross-check added. |
 | Policy and diagnostics | Broader PO escape/identity location coverage, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |

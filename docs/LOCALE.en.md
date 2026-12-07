@@ -19,3 +19,7 @@ No policy is universal. Use only contracts matching your application. Calendar a
 ## Persian ordering
 
 The optional sortPersian operation accepts an array and returns an ordered array (not a JSON string). The reference uses normalized search keys and Intl.Collator fa-IR with numeric ordering, preserving original display strings and stable order for equivalent keys. Three fixtures check alphabetic, numeric and stable ordering. ICU collation can vary by version; use an explicit application policy and do not rewrite stored display text.
+
+## Independent calendar cross-check
+
+The Independent calendar validation workflow uses jalaali-js 1.2.6 solely as a test oracle (no runtime dependency). It compares every civil day in Solar Hijri years 1300–1499 with Intl, verifies the reference inverse parser at both ends of all months, and rejects one invalid day after each month. Tehran midnight is checked separately. The oracle uses a distinct calendar algorithm, not official annual calendar certification. The supported parser range remains unchanged; outside it, calendar implementations can disagree. Source: https://github.com/jalaali/jalaali-js (pinned package 1.2.6). The inverse reference parser uses a bounded binary search, rather than scanning every day.
