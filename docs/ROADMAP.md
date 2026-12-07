@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v1.0.0-rc.3 (candidate source)
+## Implemented through v1.0.0-rc.4 (candidate source)
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -24,6 +24,12 @@
 - v1.0.0-rc.2: Independent calendar oracle, deployment SEO, common XLIFF pair validation, real Lingui rendering, SARIF schema and manual release draft gate, enhanced accessibility review.
 
 - v1.0.0-rc.3: Paginated MCP, independent protocol/Codex configuration checks, report consistency validation, visual environment manifest, real Laravel translation runtime, contribution and controlled npm release preparation.
+
+- v1.0.0-rc.4: exact artifact installation, resolved consumer dependency audit, cross-platform TypeScript/CLI consumer verification and installation guide.
+
+## Release scope
+
+The supported feature set is deliberately bounded. Full XLIFF extension coverage, broad application E2E tests, font fingerprinting and additional locale policies can evolve after 1.0; they are not promises of current coverage. Stable approval remains conditional on passing exact-commit CI, manual accessibility and independent security review, and operator-controlled publication. Do not indefinitely bump the candidate for unrelated enhancements.
 
 ## Remaining work before 1.0
 

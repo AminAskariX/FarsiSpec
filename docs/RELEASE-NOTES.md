@@ -13,3 +13,5 @@ This is a release candidate, not a certificate of linguistic correctness, access
 ## فارسی
 
 فارسی‌اسپک ابزار متن‌باز ممیزی فنی فارسی‌سازی نرم‌افزار است. این نسخه پیش‌انتشار شامل محیط محلی Studio، سرور MCP، آزمون مرورگر و تقویم، ممیزی فایل ترجمه و گزارش دوزبانه است. پیش از نصب هش بسته را بررسی کنید؛ کیفیت معنایی و دسترس‌پذیری کامل نیازمند بازبینی انسانی هستند.
+
+RC.4 adds exact-tarball consumer verification and a cross-platform TypeScript/CLI installation matrix, plus bilingual installation instructions. It supersedes RC.3 for evaluation.

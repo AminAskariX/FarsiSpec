@@ -41,3 +41,5 @@ RC.3 is the new candidate; re-record schema-1 visual baselines. Eleven exact-com
 ## Exact artifact consumer verification
 
 Release readiness installs the exact checksummed tarball that will be uploaded, runs CLI, Studio and MCP smoke tests, and audits the actual installed production dependency graph. A separate consumer matrix downloads that same artifact and installs it on Linux, Windows and macOS, type-checks and executes an ESM TypeScript consumer, and exercises the npm-installed CLI. This does not claim full Studio/browser support on each operating system; the cross-platform matrix covers package installation and the documented consumer API. TypeScript is test-only.
+
+RC.4 supersedes RC.3 for evaluation. See [installation and API](INSTALL.en.md). The release gate includes the cross-platform consumer jobs under Release readiness; public publishing remains explicit and manual.

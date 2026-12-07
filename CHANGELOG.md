@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.4
+- Install and test the exact checksummed release tarball, including an audit of its resolved consumer dependencies.
+- Cross-platform Linux, Windows and macOS package and TypeScript consumer matrix.
+- More precise declarations for suite configuration, environment, diagnostics and PNG comparison; bilingual installation and API guide.
+
 ## 1.0.0-rc.3
 - Paginated MCP diagnostics and independently tested Python JSON-RPC / Codex CLI configuration.
 - Validated report import coverage, separate active/suppressed HTML filters, scope and location details.

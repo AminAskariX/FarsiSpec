@@ -9,13 +9,24 @@
 
 # FarsiSpec
 
-**Release candidate: 1.0.0-rc.3 (source; not published to npm).**
+**Release candidate: 1.0.0-rc.4 (source; not published to npm).**
 
 **Test Persian localization without having to read Persian.**
 
 FarsiSpec is an open-source toolkit for detecting technical localization regressions in translation catalogs, application functions and rendered pages. It explains each supported problem in English and Persian, with a precise location and a practical remediation. It is not a machine translator or proof of linguistic accuracy.
 
 <p align="center"><img src="docs/assets/workflow.svg" alt="Catalog, runtime, browser, report" width="100%"></p>
+
+## Install a checked release candidate
+
+Download the `checked-release-package` artifact from a successful [Release readiness workflow](https://github.com/AminAskariX/FarsiSpec/actions/workflows/release-check.yml) on the exact candidate commit. Unzip it, verify `SHA256SUMS`, then install the `.tgz` locally in your project:
+
+```bash
+npm install -D ./farsispec-1.0.0-rc.4.tgz
+npx farsispec --help
+```
+
+This does not require the package to exist on npm. For library consumers, FarsiSpec exports an ESM API with TypeScript declarations. See [installation and API](docs/INSTALL.en.md) · [نصب و API](docs/INSTALL.fa.md).
 
 ## Quick start
 
