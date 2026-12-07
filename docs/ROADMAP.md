@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v1.0.0-rc.1 (candidate source)
+## Implemented through v1.0.0-rc.2 (candidate source)
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -21,6 +21,8 @@
 
 - v1.0.0-rc.1: Lingui numeric rich text, bounded policy/catalog/XLIFF input, optional retained Studio artifacts, test-only authenticated route setup, checked release package manifest.
 
+- v1.0.0-rc.2: Independent calendar oracle, deployment SEO, common XLIFF pair validation, real Lingui rendering, SARIF schema and manual release draft gate, enhanced accessibility review.
+
 ## Remaining work before 1.0
 
 | Milestone | Acceptance criteria |
@@ -29,10 +31,10 @@
 | Browser orchestration | Broader multi-page orchestration; test-only authenticated route setup implemented and platform/font baseline metadata; Studio local execution is available. |
 | Format fidelity | Full XLIFF schema/workflow, isolated and copyOf reference validation (common unit-scoped pairs implemented); additional Gettext expressions; remaining Lingui compiler dialects and broader real framework runtime acceptance (selected Beszel runtime rendering added). |
 | Locale behavior | Broader supported year range, configurable application rounding and independent collation fixtures. Independent 1300–1499 calendar cross-check added. |
-| Policy and diagnostics | Broader PO escape/identity location coverage, verified SARIF ingestion; improve legacy ignore-path review. |
+| Policy and diagnostics | Broader PO escape/identity location coverage, actual GitHub SARIF ingestion (schema validation implemented); improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
-| Documentation site | Public deployment and accessibility review; online sample already uses precomputed reports. |
+| Documentation site | Public deployment and manual accessibility review (SEO and link checks implemented); online sample already uses precomputed reports. |
 | Release engineering | Independent security review and publication authorization; expand real-project tests to runtime and rendered UI. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
 

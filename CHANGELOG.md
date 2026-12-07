@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.2
+- Independent 200-year calendar cross-check and binary-search civil parsing.
+- Deployment-aware bilingual SEO, sitemap, metadata and local link validation.
+- Unit-scoped XLIFF pair and identity validation; selected real Beszel messages rendered with Lingui React.
+- OASIS SARIF schema verification, exact-commit draft release gate, enhanced keyboard/axe review.
+
 ## 1.0.0-rc.1
 - Release candidate source version; checked npm artifact with commit identity, package inventory and SHA-256 manifest.
 - Common Lingui numeric rich text, defensive data bounds, local artifact retention and test-only authenticated route setup completed during stabilization.

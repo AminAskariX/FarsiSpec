@@ -9,7 +9,7 @@
 
 # FarsiSpec
 
-**Release candidate: 1.0.0-rc.1 (source; not published to npm).**
+**Release candidate: 1.0.0-rc.2 (source; not published to npm).**
 
 **Test Persian localization without having to read Persian.**
 
@@ -92,5 +92,7 @@ Start with the [English step-by-step guide](docs/README.en.md) or [راهنما�
 فارسی‌اسپک ابزار مهندسی کنترل کیفیت فارسی‌سازی است؛ خطاهایی را پیدا می‌کند که با نگاه کردن به صفحه لزوماً قابل تشخیص نیستند. راهنمای هر خطا به انگلیسی و فارسی ارائه می‌شود. اعتبار معنایی، لحن و کیفیت ترجمه همچنان به بازبینی انسانی نیاز دارد.
 
 MIT · طراحی و برنامه‌نویسی: م. امین عسکری | AminAskariX.ir
+
+Manual review: [English](docs/MANUAL-REVIEW.en.md) · [فارسی](docs/MANUAL-REVIEW.fa.md).
 
 Security model: [English](docs/SECURITY.en.md) · [فارسی](docs/SECURITY.fa.md).

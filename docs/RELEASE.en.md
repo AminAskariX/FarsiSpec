@@ -31,3 +31,5 @@ The source version is 1.0.0-rc.1. Release readiness builds a checked npm tarball
 ## Manual draft release
 
 After all exact-main-commit push workflows succeed, run Create reviewed release draft (manual) with confirmation CREATE DRAFT. It checks all required workflows on that exact SHA, downloads the checked release package, verifies its manifest, size and SHA-256, rejects existing tags, and creates an unpublished prerelease draft with attachments. Review it in Releases before publishing. The workflow never publishes to npm or Marketplace. It has not been dispatched as part of normal CI.
+
+RC.2 supersedes the RC.1 source artifact for further evaluation. Use the exact version and SHA in the current manifest. See [manual review](MANUAL-REVIEW.en.md); unperformed checks are not release approval.

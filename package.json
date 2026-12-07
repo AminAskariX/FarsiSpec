@@ -1,6 +1,6 @@
 {
   "name": "farsispec",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "description": "Persian localization regression testing toolkit",
   "type": "module",
   "license": "MIT",
