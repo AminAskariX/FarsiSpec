@@ -1,0 +1,111 @@
+// FarsiSpec: deterministic, dependency-free localization checks.
+const own = (obj, key) => Object.hasOwn(obj, key);
+const issue = (rule, severity, path, message, detail = {}) =>
+  ({ rule, severity, path, message, ...detail });
+const persian = /[\u0600-\u06ff]/u;
+const latinWord = /[A-Za-z]{2,}/g;
+const forbiddenBidi = /[\u202a-\u202e]/u;
+const invisible = /[\u200b\u200d\u2060\ufeff]/u;
+const escapePointer = key => key.replace(/~/g, '~0').replace(/\//g, '~1');
+
+function flatten(value, path = '', map = new Map()) {
+  if (value !== null && typeof value === 'object') {
+    const keys = Object.keys(value);
+    if (!keys.length) map.set(path, Array.isArray(value) ? [] : {});
+    for (const key of keys) flatten(value[key], path + '/' + escapePointer(key), map);
+  } else map.set(path, value);
+  return map;
+}
+
+// Supports simple {name}, {{name}}, :name and printf tokens. ICU complex
+// messages are intentionally flagged for review rather than misparsed.
+function tokens(s) {
+  return [...s.matchAll(/\{\{\s*([\w.-]+)\s*\}\}|\{\s*([\w.-]+)\s*\}|(?<![\w:]):([A-Za-z_]\w*)|%(?:\d+\$)?[sdif]/g)]
+    .map(m => m[1] || m[2] || m[3] || m[0]).sort();
+}
+function type(v) {
+  return v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
+}
+function compareShape(source, target, path, out) {
+  if (type(source) !== type(target)) {
+    out.push(issue('catalog.type', 'error', path, 'Translation value type differs from source.'));
+    return;
+  }
+  if (source && typeof source === 'object') {
+    for (const k of Object.keys(source)) {
+      const p = path + '/' + escapePointer(k);
+      if (!own(target, k)) out.push(issue('catalog.missing', 'error', p, 'Missing translation key.'));
+      else compareShape(source[k], target[k], p, out);
+    }
+    for (const k of Object.keys(target)) if (!own(source,k))
+      out.push(issue('catalog.extra', 'warning', path + '/' + escapePointer(k), 'Unexpected translation key.'));
+  }
+}
+
+export function inspectText(value, path = '', options = {}) {
+  const out = [];
+  if (typeof value !== 'string') return out;
+  if (/[يك]/u.test(value)) out.push(issue('unicode.arabic-letters', 'warning', path, 'Arabic yeh/kaf in Persian text.'));
+  if (value !== value.normalize('NFC')) out.push(issue('unicode.nfc', 'warning', path, 'Non-NFC Unicode sequence.'));
+  if (forbiddenBidi.test(value)) out.push(issue('unicode.bidi-override', 'error', path, 'Explicit bidi embedding/override control.'));
+  if (invisible.test(value)) out.push(issue('unicode.invisible', 'warning', path, 'Potential unintended invisible character.'));
+  if (/\u200c{2,}|(?:^|\s)\u200c|\u200c(?:\s|$)/u.test(value))
+    out.push(issue('unicode.zwnj', 'warning', path, 'Suspicious zero-width non-joiner placement.'));
+  let depth = 0, unbalanced = false;
+  for (const c of value) {
+    if (/[\u2066-\u2068]/u.test(c)) depth++;
+    if (c === '\u2069') { if (depth === 0) unbalanced = true; else depth--; }
+  }
+  if (depth || unbalanced) out.push(issue('unicode.bidi-isolate', 'error', path, 'Unbalanced bidi isolate controls.'));
+  if (options.digits === 'persian' && persian.test(value) && /[0-9\u0660-\u0669]/u.test(value))
+    out.push(issue('typography.digits', 'warning', path, 'Non-Persian digits in Persian string.'));
+  return out;
+}
+
+export function auditCatalog(source, target, options = {}) {
+  const out = [];
+  compareShape(source, target, '', out);
+  const a = flatten(source), b = flatten(target);
+  const ignored = new Set(options.ignorePaths || []);
+  for (const [path, original] of a) {
+    if (ignored.has(path) || !b.has(path) || typeof original !== 'string') continue;
+    const translated = b.get(path);
+    if (typeof translated !== 'string') continue;
+    if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));
+    if (/\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal)\s*,/u.test(original + translated)) {
+      out.push(issue('template.icu-review', 'warning', path, 'Complex ICU message requires dedicated parser.'));
+    } else if (JSON.stringify(tokens(original)) !== JSON.stringify(tokens(translated))) {
+      out.push(issue('template.placeholders', 'error', path, 'Placeholder set or multiplicity differs.', { expected: tokens(original), actual: tokens(translated) }));
+    }
+    if (original === translated && latinWord.test(original)) {
+      out.push(issue('catalog.unchanged', 'warning', path, 'Unchanged Latin source; review brand names and untranslated strings.'));
+    }
+    latinWord.lastIndex = 0;
+  }
+  for (const [path, value] of b) if (!ignored.has(path)) out.push(...inspectText(value, path, options));
+  return report(out);
+}
+
+export function report(issues) {
+  const errors = issues.filter(i => i.severity === 'error').length;
+  return { schemaVersion: 1, passed: errors === 0, errors, warnings: issues.length - errors, issues };
+}
+
+export function auditJalali(formatter = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', {
+  timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric'
+})) {
+  const fixtures = [
+    ['2024-03-19T12:00:00Z', '1402/12/29'],
+    ['2024-03-20T12:00:00Z', '1403/1/1'],
+    ['2025-03-20T12:00:00Z', '1403/12/30'],
+    ['2025-03-21T12:00:00Z', '1404/1/1'],
+    ['2024-03-19T21:00:00Z', '1403/1/1']
+  ];
+  const out = [];
+  for (const [input, expected] of fixtures) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(input)).map(p => [p.type, p.value]));
+    const actual = [parts.year, parts.month, parts.day].join('/');
+    if (actual !== expected) out.push(issue('calendar.boundary', 'error', input, 'Jalali date or Tehran midnight mismatch.', { expected, actual }));
+  }
+  return report(out);
+}

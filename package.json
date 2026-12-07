@@ -1,0 +1,43 @@
+{
+  "name": "farsispec",
+  "version": "0.1.0",
+  "description": "Persian localization regression testing toolkit",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "farsispec": "./bin/farsispec.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check:example": "node bin/farsispec.js check --source fixtures/en.json --target fixtures/fa.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AminAskariX/FarsiSpec.git"
+  },
+  "keywords": [
+    "persian",
+    "farsi",
+    "i18n",
+    "l10n",
+    "rtl",
+    "jalali",
+    "unicode",
+    "testing"
+  ]
+}

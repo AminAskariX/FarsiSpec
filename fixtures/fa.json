@@ -1,0 +1,8 @@
+{
+  "checkout": {
+    "total": "مبلغ کل",
+    "welcome": "خوش آمدید، {name}",
+    "pay": "پرداخت"
+  },
+  "brand": "FarsiSpec"
+}

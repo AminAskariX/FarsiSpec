@@ -1,0 +1,8 @@
+{
+  "checkout": {
+    "total": "Total: {amount}",
+    "welcome": "Welcome, {name}",
+    "pay": "Pay now"
+  },
+  "brand": "FarsiSpec"
+}
