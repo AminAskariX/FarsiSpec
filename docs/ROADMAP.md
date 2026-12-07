@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v0.10.0
+## Implemented through v0.11.0
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -15,19 +15,21 @@
 
 - v0.10: Read-only stdio MCP, GitHub annotations with exact JSON target locations, Studio report import and PNG comparison, four framework-shaped catalog examples.
 
+- v0.11: Static bilingual docs portal, search and real sample reports; restricted Gettext plural-policy check, Persian sorting contracts, benchmark and release checks.
+
 ## Remaining work before 1.0
 
 | Milestone | Acceptance criteria |
 | --- | --- |
 | Studio expansion | Portable full project bundles, richer issue comparison, runtime/browser orchestration UI; verify larger files and accessibility. |
 | Browser orchestration | Studio integration, authentication test fixtures, richer scenario orchestration and platform/font baseline metadata. |
-| Format fidelity | Remaining XLIFF inline codes and full workflow states; locale-aware Gettext plural contracts; verify realistic framework exports. |
-| Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and Persian sorting policies. |
+| Format fidelity | Remaining XLIFF inline codes and full workflow states; additional Gettext plural expressions and one-slot structural audit; verify realistic framework exports. |
+| Locale behavior | Broader year range, independent calendar fixtures, configurable application rounding and independent collation fixtures. |
 | Policy and diagnostics | Exact locations for non-JSON formats, verified SARIF ingestion; improve legacy ignore-path review. |
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Verify third-party client setups; consider remote transport only with explicit authentication and security review. |
-| Documentation site | Bilingual, responsive, searchable examples and accessible graphics; build/deploy verification. |
-| Release engineering | Dependency lockfile, reproducible installation, security and performance benchmarks, real-project acceptance tests, package contents and release workflow. |
+| Documentation site | Public deployment and accessibility review; online sample already uses precomputed reports. |
+| Release engineering | Dependency lockfile, audit remediation, reproducible installation, real-project acceptance tests and publication authorization. Benchmark and package verification workflows added. |
 | Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
 
 Prioritize documentation portal, realistic application acceptance, format fidelity and release engineering. Remaining milestones are planned, not claims of completed work.

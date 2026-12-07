@@ -50,6 +50,10 @@ Record and review screenshots, then compare multi-route and multi-viewport tests
 
 Run `node bin/farsispec.js mcp` with a compatible local stdio MCP client. [MCP guide](docs/MCP.en.md) · [راهنمای MCP](docs/MCP.fa.md). [Framework examples](examples/frameworks/README.md).
 
+## Documentation portal
+
+Build the static bilingual portal with `npm run docs:build` (output: `dist/docs`). It includes full-text guide search and real precomputed audit examples. [Portal guide](docs/PORTAL.en.md) · [راهنمای پرتال](docs/PORTAL.fa.md).
+
 ## What you can verify
 
 | Layer | Coverage |
@@ -58,7 +62,7 @@ Run `node bin/farsispec.js mcp` with a compatible local stdio MCP client. [MCP g
 | Pseudo-locale | Synthetic Arabic-script expanded strings for pre-translation layout testing |
 | Catalog | JSON/YAML/PO/POT/XLIFF (selected inline codes)/restricted PHP, duplicate JSON keys, missing keys, data types, empty translations, simple interpolation, positional printf order, nested ICU AST and opt-in HTML structure contracts |
 | Unicode | Arabic/Persian code points, NFC, half-space placement, invisible and bidi controls |
-| Runtime | 16 default + 11 opt-in reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
+| Runtime | 16 default + 14 opt-in reproducible fixtures for digit normalization, Jalali dates, Tehran midnight, currency conversion and plural categories |
 | Browser | Computed direction, language metadata, viewport overflow, keyboard, input, mixed-direction and automated accessibility contracts via a Playwright-compatible Page |
 | Reporting | Bilingual guidance, JSON, interactive offline HTML, SARIF, explicit scope coverage and scoped regression baselines and reviewed warning exceptions |
 | CI | Composite GitHub Action with artifacts and configurable gate |

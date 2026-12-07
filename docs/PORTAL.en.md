@@ -1,0 +1,27 @@
+# Documentation portal and package validation
+
+[Home](../README.md) · [فارسی](PORTAL.fa.md)
+
+The documentation portal is a static, bilingual website built directly from the repository guides. It uses no external fonts, analytics or remote audit service. Markdown is rendered at build time from reviewed repository content, not uploaded user documents.
+
+```bash
+npm install
+npm run docs:build
+```
+
+Open dist/docs/index.html (English) or dist/docs/fa.html (Persian), or serve the entire dist/docs directory with a local static web server. The overview includes full-text guide search, theme switching and an interactive defective/corrected example. The example uses real audit results generated during the build; it does not accept or transmit your files. For your own data, run the local [Studio](STUDIO.en.md).
+
+The Documentation and package checks workflow builds the website, validates navigation and the sample reports in Chromium, executes the benchmark, and uploads a static site archive and npm tarball as CI artifacts. This does not deploy GitHub Pages or publish to npm. Deployment requires repository Pages configuration or another static host.
+
+## Benchmark
+
+```bash
+npm run benchmark
+npm run benchmark -- 1000 10000 50000
+```
+
+The synthetic benchmark checks expected error counts, then measures JSON parsing, catalog audit and location extraction together. It reports elapsed time, heap delta and RSS; the measurements vary by machine, Node version and garbage collection. It is not a measurement of browser tests, peak memory or real production workload.
+
+## Release verification
+
+See [release checklist](RELEASE.en.md). No registry credentials are required to build or test the package.

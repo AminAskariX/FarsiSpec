@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+- Explicit restricted Gettext integer plural-policy audit and three optional Persian sorting contracts.
+- Static bilingual documentation portal, full-text search, themes and real sample audit results.
+- Synthetic catalog benchmark, package install smoke checks and dependency audit artifact.
+
 ## 0.10.0
 - Six read-only stdio MCP tools with SDK client integration test.
 - GitHub annotations with workflow-command escaping; exact target JSON locations in JSON and SARIF reports.

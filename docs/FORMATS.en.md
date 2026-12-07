@@ -48,3 +48,7 @@ node bin/farsispec.js check --source lang/en/shop.php --target lang/fa/shop.php
 Only literal quoted string keys and values, nested associative arrays, array(...) syntax, comments and supported escapes are accepted. Variables, expressions, includes, calls, interpolation and executable statements are rejected. PHP is never executed. Numeric keys and non-string leaf values are not supported in this restricted reader.
 
 The pseudo command emits JSON, not the original file format. Use a converter to import that test data into another localization system. Keep separate catalog pairs for each logical module. Cross-format comparisons are meaningful only when the extracted key models match.
+
+## Explicit Gettext integer plural policy
+
+Run `node bin/farsispec.js gettext --target fa.po --plural-policy persian --json` to check a catalog containing plural messages. The Persian two-form policy recognizes common exact expressions equivalent to n > 1 for nonnegative integers; zero and one select the first slot. `singular-only` and `single` are explicit alternatives for other project conventions. Expressions outside the restricted whitelist are rejected as policy mismatches, never evaluated. No plural entries is reported as not applicable. This check is separate from the existing two-slot source/target catalog audit. See [WordPress Persian plurals discussion](https://make.wordpress.org/polyglots/2024/04/16/persian-plurals/).
