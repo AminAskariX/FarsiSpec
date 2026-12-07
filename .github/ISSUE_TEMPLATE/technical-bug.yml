@@ -1,0 +1,30 @@
+name: Technical bug / ایراد فنی
+description: Reproducible catalog, runtime, browser or reporting problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include secrets or private catalogs. Report security issues privately.
+  - type: input
+    id: version
+    attributes:
+      label: FarsiSpec version or commit / نسخه یا کامیت
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal non-sensitive reproduction / نمونه بازتولید
+      description: Include the command, format and synthetic source/target or browser fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior / رفتار مورد انتظار و واقعی
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Node, OS and browser if relevant / محیط اجرا

@@ -1,6 +1,6 @@
 # Architecture and roadmap
 
-## Implemented through v1.0.0-rc.2 (candidate source)
+## Implemented through v1.0.0-rc.3 (candidate source)
 
 - v0.2: Catalog, Unicode, runtime contracts and bilingual diagnostics.
 - v0.3: ICU AST, regression baselines, SARIF export.
@@ -23,6 +23,8 @@
 
 - v1.0.0-rc.2: Independent calendar oracle, deployment SEO, common XLIFF pair validation, real Lingui rendering, SARIF schema and manual release draft gate, enhanced accessibility review.
 
+- v1.0.0-rc.3: Paginated MCP, independent protocol/Codex configuration checks, report consistency validation, visual environment manifest, real Laravel translation runtime, contribution and controlled npm release preparation.
+
 ## Remaining work before 1.0
 
 | Milestone | Acceptance criteria |
@@ -35,8 +37,8 @@
 | Accessibility | Manual-review workflow, shadow DOM/iframe scope, screen-reader test guidance; no automated compliance guarantee. |
 | MCP | Independent protocol and Codex registration smoke; verify signed-in third-party agent use; consider remote transport only with explicit authentication and security review. |
 | Documentation site | Public deployment and manual accessibility review (SEO and link checks implemented); online sample already uses precomputed reports. |
-| Release engineering | Independent security review and publication authorization; expand real-project tests to runtime and rendered UI. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
-| Distribution | Version tags and GitHub Releases, npm publication, Marketplace listing if authorized; verify downstream installations. |
+| Release engineering | Independent security review and publication authorization; expand selected real-catalog runtime tests to full application UI. Initial dependency advisories remediated; repeat the audit at release. Lockfile and npm ci added. Benchmark and package verification workflows added. |
+| Distribution | Manual GitHub release draft and npm prerelease workflow prepared; actual publication and Marketplace listing require operator authorization and registry/repository setup. Verify downstream installations. |
 
 Prioritize release candidate verification, public documentation deployment, security review, real runtime acceptance and distribution. Remaining milestones are planned, not claims of completed work.
 

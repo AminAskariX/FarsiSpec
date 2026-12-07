@@ -6,6 +6,7 @@ FarsiSpec is a bilingual open-source technical localization audit toolkit for Pe
 - Unicode, interpolation, ICU/Lingui, terminology, coverage, RTL and browser contracts.
 - Local Studio, visual regression, stdio MCP and GitHub Action.
 - Independent calendar validation and checked release package.
+- RC.3: paginated MCP diagnostics, independent Python protocol and Codex CLI configuration tests, visual environment baseline schema 2, actual Laravel translation runtime fixture and report consistency checks.
 
 This is a release candidate, not a certificate of linguistic correctness, accessibility compliance or security. Review known limitations in the repository documentation. Download the package and verify SHA256SUMS before local installation. No registry publication is implied.
 

@@ -1,6 +1,6 @@
 {
   "name": "farsispec",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "description": "Persian localization regression testing toolkit",
   "type": "module",
   "license": "MIT",
@@ -24,7 +24,10 @@
     "docs",
     "examples",
     "fixtures",
-    "studio"
+    "studio",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
   ],
   "scripts": {
     "test": "node --test",
@@ -46,7 +49,10 @@
     "rtl",
     "jalali",
     "unicode",
-    "testing"
+    "testing",
+    "localization",
+    "mcp",
+    "visual-regression"
   ],
   "dependencies": {
     "@formatjs/icu-messageformat-parser": "2.11.4",
@@ -61,5 +67,9 @@
   },
   "devDependencies": {
     "marked": "15.0.12"
+  },
+  "homepage": "https://github.com/AminAskariX/FarsiSpec#readme",
+  "bugs": {
+    "url": "https://github.com/AminAskariX/FarsiSpec/issues"
   }
 }

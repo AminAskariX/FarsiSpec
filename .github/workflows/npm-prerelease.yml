@@ -1,0 +1,50 @@
+name: Publish reviewed npm prerelease (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Enter PUBLISH NEXT to publish the reviewed prerelease to npm
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: farsispec-npm-prerelease
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'AminAskariX/FarsiSpec' && github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLISH NEXT'
+    runs-on: ubuntu-24.04
+    environment: npm-release
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Require published GitHub prerelease at exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]
+          test "$(git rev-list -n 1 "refs/tags/v$VERSION")" = "$GITHUB_SHA"
+          gh release view "v$VERSION" --json isDraft,isPrerelease,tagName > approved-release.json
+          node -e "const r=require('./approved-release.json'); if(r.isDraft||!r.isPrerelease||r.tagName!=='v'+require('./package.json').version)process.exit(1);"
+          node scripts/release-gate.mjs > gate.json
+          RUN=$(node -p "require('./gate.json').releaseRun")
+          gh run download "$RUN" --name checked-release-package --dir checked-release-package
+          node scripts/verify-release-artifact.mjs checked-release-package "$GITHUB_SHA"
+      - name: Publish checked tarball via configured npm trusted publisher
+        run: |
+          node -e "const v=process.argv[1].split('.').map(Number); if(v[0]<11||(v[0]===11&&(v[1]<5||(v[1]===5&&v[2]<1))))process.exit(1)" "$(npm --version)"
+          VERSION=$(node -p "require('./package.json').version")
+          npm publish "checked-release-package/farsispec-$VERSION.tgz" --tag next --access public --ignore-scripts

@@ -9,7 +9,7 @@
 
 # FarsiSpec
 
-**Release candidate: 1.0.0-rc.2 (source; not published to npm).**
+**Release candidate: 1.0.0-rc.3 (source; not published to npm).**
 
 **Test Persian localization without having to read Persian.**
 
@@ -94,5 +94,7 @@ Start with the [English step-by-step guide](docs/README.en.md) or [راهنما�
 MIT · طراحی و برنامه‌نویسی: م. امین عسکری | AminAskariX.ir
 
 Manual review: [English](docs/MANUAL-REVIEW.en.md) · [فارسی](docs/MANUAL-REVIEW.fa.md).
+
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · Security reports: [SECURITY.md](SECURITY.md).
 
 Security model: [English](docs/SECURITY.en.md) · [فارسی](docs/SECURITY.fa.md).

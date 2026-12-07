@@ -11,7 +11,7 @@ const npm=process.platform==='win32'?'npm.cmd':'npm';
 const pack=JSON.parse(execFileSync(npm,['pack','--json','--pack-destination',dest],{encoding:'utf8'}))[0];
 if(pack.name!==pkg.name||pack.version!==pkg.version||!/^[a-z0-9.-]+\.tgz$/.test(pack.filename))throw Error('Unexpected package metadata');
 const paths=new Set(pack.files.map(f=>f.path));
-for(const file of ['package.json','LICENSE','README.md','bin/farsispec.js','src/index.js','src/index.d.ts','src/mcp.js','src/studio-server.js','studio/index.html','studio/app.js','docs/README.en.md','docs/README.fa.md'])if(!paths.has(file))throw Error('Missing package file: '+file);
+for(const file of ['package.json','LICENSE','README.md','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','bin/farsispec.js','src/index.js','src/index.d.ts','src/mcp.js','src/studio-server.js','studio/index.html','studio/app.js','docs/README.en.md','docs/README.fa.md'])if(!paths.has(file))throw Error('Missing package file: '+file);
 for(const file of paths)if(file.startsWith('.github/')||file.startsWith('node_modules/')||file.startsWith('acceptance-results/')||file.startsWith('release-artifacts/')||/(?:^|\/)\.env(?:\.|$)/.test(file))throw Error('Unexpected package path: '+file);
 const bytes=await readFile(join(dest,pack.filename)),sha256=createHash('sha256').update(bytes).digest('hex');
 const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();

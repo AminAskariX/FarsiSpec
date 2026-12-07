@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.3
+- Paginated MCP diagnostics and independently tested Python JSON-RPC / Codex CLI configuration.
+- Validated report import coverage, separate active/suppressed HTML filters, scope and location details.
+- Visual baseline schema 2 checks platform, architecture, environment label and browser version. Re-record schema 1 baselines.
+- Pinned Speedtest Tracker catalogs checked through actual Laravel translation runtime.
+- Contribution/security guides, issue templates and explicit manual npm prerelease workflow; no public publishing performed.
+
 ## 1.0.0-rc.2
 - Independent 200-year calendar cross-check and binary-search civil parsing.
 - Deployment-aware bilingual SEO, sitemap, metadata and local link validation.

@@ -1,0 +1,17 @@
+name: Feature or format request / درخواست قابلیت
+description: Propose a technical contract, supported syntax or workflow improvement
+title: "[Feature] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and affected workflow / هدف و کاربرد
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples and acceptance criteria / نمونه و معیار پذیرش
+      description: Include valid and invalid non-sensitive examples if possible.
+    validations:
+      required: true
