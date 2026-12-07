@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-export const required=Object.freeze(['FarsiSpec CI','Browser integration','Multi-browser visual integration','Action integration','Documentation and package checks','Release readiness','Real project catalog acceptance','Independent calendar validation','Real catalog runtime rendering','SARIF compatibility']);
+export const required=Object.freeze(['FarsiSpec CI','Browser integration','Multi-browser visual integration','Action integration','Documentation and package checks','Release readiness','Real project catalog acceptance','Independent calendar validation','Real catalog runtime rendering','SARIF compatibility','MCP client interoperability']);
 export function selectReleaseRuns(runs,sha){
  if(!Array.isArray(runs)||!/^[a-f0-9]{40}$/.test(sha??''))throw Error('Invalid release evidence');
  const chosen={};
