@@ -19,10 +19,14 @@
 - Explicit catalog and runtime scope coverage, bilingual offline interactive HTML reports.
 - Composite GitHub Action, report artifacts and passing/failing integration fixtures.
 
+## v0.6.0 — structured formats and browser interaction
+- PO/POT, plain-text XLIFF and restricted PHP readers with fail-closed boundaries.
+- Explicit keyboard, focus, input and direction scenarios with Chromium integration.
+
 ## Next milestones
-1. PO/XLIFF adapters, safe PHP catalog ingestion, HTML attribute verification.
+1. Extended XLIFF inline codes, locale-aware Gettext plural contracts, HTML attribute verification.
 2. GitHub annotations and downstream upload verification, policy-aware baseline identities and explicit suppressions.
-3. Browser interaction scenarios, keyboard order, screenshot baselines and accessibility integration.
+3. Screenshot baselines, shadow DOM, accessibility integration and declarative multi-page orchestration.
 4. App-specific monetary rounding, calendar parsing round trips and property-based tests.
 5. Browser scenario runner, live graphical workspace, release packaging and npm publication.
 

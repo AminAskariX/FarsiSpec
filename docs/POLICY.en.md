@@ -50,6 +50,6 @@ For ICU-only catalogs, set messageFormat to icu. For other template dialects, us
 
 ## 3. Catalog formats
 
-JSON and YAML (.yaml/.yml) can be compared across formats. YAML uses a data-only core schema, rejects duplicate keys, aliases, unsupported tags and unsafe object keys. PHP, PO and XLIFF are not yet supported; export JSON via your application tooling. No PHP source is executed.
+JSON and YAML (.yaml/.yml) can be compared across formats. YAML uses a data-only core schema, rejects duplicate keys, aliases, unsupported tags and unsafe object keys. PO/POT, plain-text XLIFF and restricted PHP arrays are also supported; see [formats](FORMATS.en.md). No PHP source is executed.
 
 The CLI reports input errors with exit code 2. Validate reports before interpreting results.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- PO/POT, plain-text XLIFF and restricted PHP literal-array ingestion.
+- Explicit browser interaction scenarios for keyboard, focus and localized inputs.
+- Chromium integration for interaction and HTML report filtering.
+- Bilingual guides for supported formats and browser contracts.
+
 ## 0.5.0
 - Explicit catalog and runtime coverage, with excluded and unexecuted counts.
 - Offline bilingual HTML reports with filters and escaped diagnostic data.

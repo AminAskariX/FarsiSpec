@@ -1,5 +1,5 @@
 name: FarsiSpec Persian Localization Audit
-description: Detect Persian localization regressions in JSON and YAML catalogs
+description: Detect Persian localization regressions in supported translation catalogs
 branding:
   icon: check-circle
   color: green

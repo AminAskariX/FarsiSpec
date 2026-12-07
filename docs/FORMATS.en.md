@@ -1,0 +1,50 @@
+# Catalog formats and migration
+
+[Home](../README.md) · [فارسی](FORMATS.fa.md)
+
+FarsiSpec reads UTF-8 data and converts supported files to a common catalog model. Unsupported syntax fails with exit code 2 rather than silently discarding data.
+
+| Format | Supported scope |
+| --- | --- |
+| JSON | Nested objects and arrays |
+| YAML | Data-only core schema, no aliases or custom tags |
+| PO / POT | Gettext context and msgid identity; singular and two-slot plural messages |
+| XLIFF 1.2 / 2.0 / 2.1 | Plain-text source/target segments with stable file and unit IDs |
+| PHP | Literal associative arrays returned by a translation file, nested string values |
+
+## Gettext
+
+```bash
+node bin/farsispec.js check --source messages.pot --target fa.po --json
+```
+
+Source text is read from msgid and msgid_plural, regardless of msgstr in the source. Target text comes from msgstr. Contexts are retained. Fuzzy target messages are treated as untranslated. Plural comparison supports two slots and checks each slot against its corresponding source message; it does not evaluate arbitrary Plural-Forms expressions. This is a conservative structural audit, not a proof of locale-specific Gettext plural semantics. Catalogs with more than two target slots are rejected.
+
+## XLIFF
+
+```bash
+node bin/farsispec.js check --source en.xlf --target fa.xlf --json
+# Or audit both sides of one bilingual document:
+node bin/farsispec.js check --source fa.xlf --target fa.xlf --json
+```
+
+Use the same file and unit identifiers in both files. XLIFF 2 segments are keyed by ID (or positional index when absent). Inline XML codes such as ph, pc and g, alternative translations and ignorable segments are explicitly unsupported; export them through a format-aware converter first. DTDs are rejected. The reader does not implement full XLIFF schema validation or workflow state validation.
+
+## PHP (Laravel-style translation files)
+
+```php
+<?php
+return [
+    'checkout' => [
+        'total' => 'Total: :amount',
+    ],
+];
+```
+
+```bash
+node bin/farsispec.js check --source lang/en/shop.php --target lang/fa/shop.php
+```
+
+Only literal quoted string keys and values, nested associative arrays, array(...) syntax, comments and supported escapes are accepted. Variables, expressions, includes, calls, interpolation and executable statements are rejected. PHP is never executed. Numeric keys and non-string leaf values are not supported in this restricted reader.
+
+The pseudo command emits JSON, not the original file format. Use a converter to import that test data into another localization system. Keep separate catalog pairs for each logical module. Cross-format comparisons are meaningful only when the extracted key models match.
