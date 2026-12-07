@@ -27,3 +27,7 @@ The synthetic benchmark checks expected error counts, then measures JSON parsing
 See [release checklist](RELEASE.en.md). No registry credentials are required to build or test the package.
 
 A manual Publish documentation workflow is included. A repository administrator must first select GitHub Actions under Settings → Pages → Build and deployment, then run that workflow. It is not automatically deployed by a push. No Pages URL is claimed before deployment succeeds.
+
+## Search indexing and deployment metadata
+
+Offline builds intentionally emit noindex/nofollow and a disallow robots file. Set FS_DOCS_BASE_URL to the real HTTPS deployment URL when building a public site. The builder emits localized descriptions, canonical URLs, en/fa/x-default alternates, Open Graph and Twitter title/description, JSON-LD, sitemap.xml and robots.txt. GitHub Pages workflow supplies its configured base URL. A build verifier checks local links, metadata and sitemap counts. This prepares indexing, not a guarantee of search ranking. No public URL is claimed before deployment.

@@ -20,8 +20,14 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npm run docs:build
       - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm run docs:build
+        env:
+          FS_DOCS_BASE_URL: ${{ steps.pages.outputs.base_url }}
+      - run: node scripts/verify-docs.mjs
+        env:
+          FS_DOCS_BASE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/docs

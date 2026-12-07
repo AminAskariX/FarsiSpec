@@ -25,3 +25,7 @@ npm run benchmark -- 1000 10000 50000
 برای انتشار [چک‌لیست انتشار](RELEASE.fa.md) را ببینید.
 
 Workflow دستی Publish documentation اضافه شده است. مدیر مخزن ابتدا در Settings → Pages → Build and deployment گزینه GitHub Actions را انتخاب کند و سپس Workflow را اجرا کند. انتشار با push خودکار نیست و تا موفقیت انتشار، آدرس عمومی تأییدشده محسوب نمی‌شود.
+
+## سئو و داده استقرار
+
+ساخت آفلاین عمداً noindex/nofollow و robots محدود دارد. هنگام ساخت عمومی FS_DOCS_BASE_URL را روی آدرس HTTPS واقعی قرار دهید. سازنده توضیح محلی، canonical، hreflang فارسی و انگلیسی، Open Graph، Twitter، JSON-LD، sitemap و robots تولید می‌کند. Workflow Pages آدرس تنظیم‌شده را می‌دهد. آزمون ساخت، لینک‌های محلی و متادیتا را بررسی می‌کند. این امکانات مقدمات ایندکس هستند و تضمین رتبه نیستند. آدرس عمومی تا استقرار موفق تأیید نمی‌شود.
