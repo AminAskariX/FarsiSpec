@@ -1,4 +1,5 @@
-// FarsiSpec: deterministic, dependency-free localization checks.
+// FarsiSpec: deterministic localization checks.
+import { auditIcu, isIcu } from './icu.js';
 const own = (obj, key) => Object.hasOwn(obj, key);
 const issue = (rule, severity, path, message, detail = {}) =>
   ({ rule, severity, path, message, ...detail });
@@ -20,8 +21,8 @@ function flatten(value, path = '', map = new Map()) {
 // Supports simple {name}, {{name}}, :name and printf tokens. ICU complex
 // messages are intentionally flagged for review rather than misparsed.
 function tokens(s) {
-  return [...s.matchAll(/\{\{\s*([\w.-]+)\s*\}\}|\{\s*([\w.-]+)\s*\}|(?<![\w:]):([A-Za-z_]\w*)|%(?:\d+\$)?[sdif]/g)]
-    .map(m => m[1] ? '{{'+m[1]+'}}' : m[2] ? '{'+m[2]+'}' : m[3] ? ':'+m[3] : m[0]).sort();
+  return [...s.matchAll(/%%|\{\{\s*([\w.-]+)\s*\}\}|\{\s*([\w.-]+)\s*\}|(?<![\w:]):([A-Za-z_]\w*)|%(?:\d+\$)?[sdif]/g)]
+    .filter(m=>m[0]!=='%%').map(m => m[1] ? '{{'+m[1]+'}}' : m[2] ? '{'+m[2]+'}' : m[3] ? ':'+m[3] : m[0]).sort();
 }
 function type(v) {
   return v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
@@ -72,8 +73,8 @@ export function auditCatalog(source, target, options = {}) {
     const translated = b.get(path);
     if (typeof translated !== 'string') continue;
     if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));
-    if (/\{\s*[\w.-]+\s*,\s*(plural|select|selectordinal)\s*,/u.test(original + translated)) {
-      out.push(issue('template.icu-review', 'warning', path, 'Complex ICU message requires dedicated parser.'));
+    if (options.messageFormat === 'icu' || (options.messageFormat !== 'simple' && (isIcu(original) || isIcu(translated)))) {
+      out.push(...auditIcu(original, translated, path));
     } else if (JSON.stringify(tokens(original)) !== JSON.stringify(tokens(translated))) {
       out.push(issue('template.placeholders', 'error', path, 'Placeholder set or multiplicity differs.', { expected: tokens(original), actual: tokens(translated) }));
     }
@@ -117,3 +118,6 @@ export function auditJalali(formatter = new Intl.DateTimeFormat('fa-IR-u-ca-pers
 export { inspectContracts, contractCases, referenceAdapter } from './contracts.js';
 export { inspectPage } from './browser.js';
 export { explainRule, explainIssues, listRules } from './guidance.js';
+
+export { auditIcu } from './icu.js';
+export { compareReports, toSarif } from './regression.js';

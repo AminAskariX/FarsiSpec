@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]';
+import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif } from '../src/index.js';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
+    baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
     json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
   }});
   if (values.help || !positionals.length) console.log(usage);
@@ -16,7 +16,15 @@ try {
     const load = async path => JSON.parse(await readFile(path, 'utf8'));
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
-    else if (positionals[0] === 'contracts') {
+    else if (positionals[0] === 'diff') {
+      if (!values.baseline || !values.current) throw new Error('diff requires --baseline and --current');
+      const delta = compareReports(await load(values.baseline),await load(values.current));
+      console.log(JSON.stringify(delta,null,2));
+      process.exitCode = !delta.passed || (values.strict && delta.introduced.length) ? 1 : 0;
+    } else if (positionals[0] === 'sarif') {
+      if (!values.current || !values.artifact) throw new Error('sarif requires --current and --artifact');
+      console.log(JSON.stringify(toSarif(await load(values.current),{artifact:values.artifact}),null,2));
+    } else if (positionals[0] === 'contracts') {
       if (!values.adapter) throw new Error('A trusted local --adapter module is required');
       const module = await import(pathToFileURL(resolve(values.adapter)).href);
       const resultRaw = await inspectContracts(module.default, values.operations ? values.operations.split(',') : []);

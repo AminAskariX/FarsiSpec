@@ -1,5 +1,9 @@
 // Stable remediation metadata; no Persian knowledge required to act.
 const rules = {
+ 'icu.syntax':['Invalid ICU syntax','Fix the reported syntax in source or target using a valid ICU message with other branches.','ساختار پیام ICU و شاخه other را اصلاح کنید.'],
+ 'icu.arguments':['Changed ICU arguments','Preserve named arguments, types, tags and # tokens in the indicated branch.','نام و نوع پارامترها و نشانه‌ها را در شاخه مشخص حفظ کنید.'],
+ 'icu.selectors':['Changed ICU branch selectors','Restore select keys, exact-number selectors and applicable Persian plural branches.','شاخه‌های انتخاب و جمع مرتبط را بازیابی کنید.'],
+ 'icu.style':['Changed formatter style','Preserve the format skeleton unless an explicit locale-specific policy permits changing it.','الگوی قالب‌بندی را حفظ کنید مگر سیاست مشخص پروژه.'],
  'catalog.type': ['Broken data contract','Restore the original JSON value type.','نوع داده را مطابق فایل مبنا اصلاح کنید.'],
  'catalog.missing': ['Missing translation','Add the missing key at the reported JSON Pointer. Ask a translator for its value.','کلید مفقود را اضافه و ترجمه کنید.'],
  'catalog.extra': ['Unexpected key','Check whether this key is obsolete or the source catalog is incomplete.','کلید اضافه را با فایل مبنا تطبیق دهید.'],

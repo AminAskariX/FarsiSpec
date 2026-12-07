@@ -28,9 +28,9 @@ test('Arabic variants and digits are detected', () => {
 test('ignored brand text is not flagged', () => {
   assert.equal(auditCatalog({brand:'FarsiSpec'}, {brand:'FarsiSpec'}, {ignorePaths:['/brand']}).issues.length, 0);
 });
-test('ICU is explicitly flagged, not silently passed', () => {
+test('valid ICU is structurally checked', () => {
   const r = auditCatalog({a:'{n, plural, one {One} other {Many}}'}, {a:'{n, plural, one {یک} other {چند}}'});
-  assert.equal(r.issues[0].rule, 'template.icu-review');
+  assert.equal(r.errors, 0);
 });
 test('Tehran and Jalali boundary fixtures', () => assert.equal(auditJalali().errors, 0));
 test('wrong calendar fails known fixtures', () => {
