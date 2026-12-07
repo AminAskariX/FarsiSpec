@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.11.0
+- Updated MCP SDK, Zod, YAML and the transitive Hono adapter; tested the lockfile and eliminated all four reported production dependency advisories.
 - Explicit restricted Gettext integer plural-policy audit and three optional Persian sorting contracts.
 - Static bilingual documentation portal, full-text search, themes and real sample audit results.
 - Synthetic catalog benchmark, package install smoke checks and dependency audit artifact.
