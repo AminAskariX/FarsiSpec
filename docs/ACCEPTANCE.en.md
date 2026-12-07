@@ -36,3 +36,7 @@ The workflow is an engineering regression test. It does not claim that the appli
 ## Candidate stabilization follow-up
 
 On the same pinned Beszel catalog pair, the numeric-rich-text ICU compatibility fix reduced five reported errors to one empty translation. Four syntax findings were caused by common Lingui numeric component tags; no upstream translation was modified. See CI run 47807234049. This is a targeted dialect fix, not a proof of semantic correctness.
+
+## Real-catalog runtime rendering
+
+The Real catalog runtime rendering workflow retrieves two numeric-rich-text messages from the pinned Beszel source and Persian catalog, compiles their translations with the Lingui 5.4.1 message compiler, renders them with Lingui React and React 19.1.2, and inspects the actual resulting DOM in Chromium. Values 0, 1, 2 and 12 exercise plural rendering and component interpolation. The original catalogs are not changed. This is an isolated runtime rendering fixture using actual project messages, not a build or end-to-end test of the full Beszel application. Test-only dependencies are not shipped with FarsiSpec.
