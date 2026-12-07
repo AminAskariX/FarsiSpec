@@ -147,3 +147,5 @@ export {inspectScenario} from './scenarios.js';
 
 export {auditMarkup} from './markup.js';
 export {inspectAccessibility,inspectMixedDirection} from './accessibility.js';
+
+export {normalizeSearch,roundToman,parseJalaliCivil,extendedContractCases} from './locale-extended.js';

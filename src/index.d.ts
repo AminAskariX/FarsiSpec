@@ -10,7 +10,7 @@ export interface Guidance { title:string; fix:string; fixFa:string }
 export function explainRule(rule:string): Guidance | null;
 export function explainIssues(issues:Issue[]): (Issue & {guidance:Guidance|null})[];
 export function listRules(): (Guidance & {rule:string})[];
-export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory';
+export type ContractOperation = 'normalizeDigits' | 'jalaliDate' | 'rialToToman' | 'pluralCategory' | 'normalizeSearch' | 'roundToman' | 'parseJalaliCivil';
 export type ContractAdapter = Partial<Record<ContractOperation, (input:any)=>unknown | Promise<unknown>>>;
 export const contractCases: readonly Readonly<{id:string;operation:ContractOperation;input:string|number;expected:string}>[];
 export const referenceAdapter: ContractAdapter;
@@ -41,3 +41,8 @@ export function inspectScenario(page:any,scenario:{id:string;steps:ScenarioStep[
 export function auditMarkup(source:string,target:string,path?:string):Issue[];
 export function inspectAccessibility(page:any,options?:{tags?:string[];root?:string}):Promise<{issues:Issue[];summary:{tags:string[];root:string;passedRules:number;violatedRules:number;manualReviewRules:number;inapplicableRules:number}}>;
 export function inspectMixedDirection(page:any,items:{selector:string;direction:'ltr'|'rtl';isolated?:boolean;language?:string}[]):Promise<{issues:Issue[];checked:number}>;
+
+export function normalizeSearch(input:string):string;
+export function roundToman(input:string,mode?:'half-away'|'floor'|'ceil'|'truncate'):string;
+export function parseJalaliCivil(input:string):string;
+export const extendedContractCases:typeof contractCases;

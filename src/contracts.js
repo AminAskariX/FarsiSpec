@@ -1,3 +1,4 @@
+import {extendedContractCases,normalizeSearch,roundToman,parseJalaliCivil} from './locale-extended.js';
 // Runtime contracts: verify the application's behavior, not its screenshots.
 const issue = (rule, path, message, expected, actual) => ({ rule, severity: 'error', path, message, expected, actual });
 const ascii = s => String(s).replace(/[۰-۹٠-٩]/g, c => String(c.charCodeAt(0) - (c >= '۰' ? 0x6f0 : 0x660)));
@@ -20,8 +21,9 @@ export const contractCases = Object.freeze([
   { id: 'plural.decimal', operation: 'pluralCategory', input: 0.5, expected: 'one' }
 ].map(Object.freeze));
 export async function inspectContracts(adapter, operations = []) {
-  const cases = contractCases.filter(c => !operations.length || operations.includes(c.operation));
-  if (!cases.length || operations.some(op => !contractCases.some(c => c.operation === op))) throw new Error('Unknown contract operation');
+  const all=[...contractCases,...extendedContractCases];
+  const cases = operations.length?all.filter(c=>operations.includes(c.operation)):contractCases;
+  if (!cases.length || operations.some(op => !all.some(c => c.operation === op))) throw new Error('Unknown contract operation');
   const issues = [], executed = [];
   for (const c of cases) {
     if (typeof adapter?.[c.operation] !== 'function') {
@@ -39,6 +41,7 @@ export async function inspectContracts(adapter, operations = []) {
 // Reference adapter for demonstrations only; applications must supply their own.
 export const referenceAdapter = {
   normalizeDigits: ascii,
+  normalizeSearch,roundToman,parseJalaliCivil,
   jalaliDate: input => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { timeZone:'Asia/Tehran', year:'numeric', month:'numeric', day:'numeric' }).formatToParts(new Date(input)).map(v => [v.type,v.value]));
     return [p.year,p.month,p.day].join('/');

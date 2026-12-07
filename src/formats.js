@@ -1,3 +1,4 @@
+import {parseStrictJson} from './strict-json.js';
 import { parseDocument } from 'yaml';
 import {readPo,readXliff,readPhp} from './structured-formats.js';
 // Data-only readers; never evaluate catalog code.
@@ -7,7 +8,7 @@ export function parseCatalog(text,format='json',{role='target'}={}){
  if(!['source','target'].includes(role))throw Error('Invalid catalog role');
  text=text.replace(/^\ufeff/,'');
  let data;
- if(format==='json')data=JSON.parse(text.replace(/^\ufeff/,''));
+ if(format==='json')data=parseStrictJson(text);
  else if(format==='yaml'||format==='yml'){
   const doc=parseDocument(text,{schema:'core',uniqueKeys:true,strict:true});
   if(doc.errors.length||doc.warnings.length)throw Error('Invalid YAML: '+[...doc.errors,...doc.warnings].map(e=>e.message).join('; '));
