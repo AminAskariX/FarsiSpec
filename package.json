@@ -1,6 +1,6 @@
 {
   "name": "farsispec",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Persian localization regression testing toolkit",
   "type": "module",
   "license": "MIT",
@@ -47,6 +47,8 @@
     "@formatjs/icu-messageformat-parser": "2.11.4",
     "yaml": "2.8.2",
     "gettext-parser": "9.0.1",
-    "saxes": "6.0.0"
+    "saxes": "6.0.0",
+    "parse5": "7.3.0",
+    "axe-core": "4.10.3"
   }
 }

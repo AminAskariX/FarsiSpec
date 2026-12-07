@@ -1,5 +1,6 @@
 // FarsiSpec: deterministic localization checks.
 import { auditIcu, isIcu } from './icu.js';
+import { auditMarkup } from './markup.js';
 import { catalogCoverage } from './coverage.js';
 import { validateGlossary, inspectGlossary, inspectConsistency } from './glossary.js';
 const own = (obj, key) => Object.hasOwn(obj, key);
@@ -70,6 +71,8 @@ export function auditCatalog(source, target, options = {}) {
   if(!options||typeof options!=='object'||Array.isArray(options))throw Error('Invalid config');
   if(options.ignorePaths!==undefined&&(!Array.isArray(options.ignorePaths)||options.ignorePaths.some(p=>typeof p!=='string')))throw Error('Invalid ignorePaths');
   if(!['auto','simple','icu'].includes(options.messageFormat??'auto')||!['any','persian'].includes(options.digits??'any'))throw Error('Invalid catalog policy');
+  if(options.htmlPaths!==undefined&&(!Array.isArray(options.htmlPaths)||options.htmlPaths.some(p=>typeof p!=='string')))throw Error('Invalid htmlPaths');
+  const htmlPaths=new Set(options.htmlPaths??[]);
   const glossary=validateGlossary(options.glossary??[]), pairs=[];
   if(options.consistency!==undefined&&typeof options.consistency!=='boolean')throw Error('consistency must be boolean');
   compareShape(source, target, '', out);
@@ -80,6 +83,7 @@ export function auditCatalog(source, target, options = {}) {
     const translated = b.get(path);
     if (typeof translated !== 'string') continue;
     pairs.push({path,source:original,target:translated});
+    if(htmlPaths.has(path))out.push(...auditMarkup(original,translated,path));
     out.push(...inspectGlossary(original,translated,path,glossary));
     if (original.trim() && !translated.trim()) out.push(issue('catalog.empty', 'error', path, 'Empty translation.'));
     if (options.messageFormat === 'icu' || (options.messageFormat !== 'simple' && (isIcu(original) || isIcu(translated)))) {
@@ -140,3 +144,6 @@ export { toHtml } from './html.js';
 export { runtimeCoverage } from './coverage.js';
 
 export {inspectScenario} from './scenarios.js';
+
+export {auditMarkup} from './markup.js';
+export {inspectAccessibility,inspectMixedDirection} from './accessibility.js';

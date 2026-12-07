@@ -1,6 +1,6 @@
 export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string }
 export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage }
-export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean }
+export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean; htmlPaths?:string[] }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
 export function auditJalali(formatter?: Pick<Intl.DateTimeFormat, 'formatToParts'>): Report;
@@ -37,3 +37,7 @@ export function toHtml(report:Report,options?:{language?:'en'|'fa'}):string;
 export type CatalogFormat='json'|'yaml'|'yml'|'po'|'pot'|'xlf'|'xliff'|'php';
 export type ScenarioStep={action:'focus'|'tab'|'fill'|'press'|'expectValue'|'expectFocus'|'expectText'|'expectDirection';selector:string;value?:string;reverse?:boolean};
 export function inspectScenario(page:any,scenario:{id:string;steps:ScenarioStep[]}):Promise<{issues:Issue[];executed:string[];planned:number}>;
+
+export function auditMarkup(source:string,target:string,path?:string):Issue[];
+export function inspectAccessibility(page:any,options?:{tags?:string[];root?:string}):Promise<{issues:Issue[];summary:{tags:string[];root:string;passedRules:number;violatedRules:number;manualReviewRules:number;inapplicableRules:number}}>;
+export function inspectMixedDirection(page:any,items:{selector:string;direction:'ltr'|'rtl';isolated?:boolean;language?:string}[]):Promise<{issues:Issue[];checked:number}>;
