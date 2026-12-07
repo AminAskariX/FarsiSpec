@@ -4,7 +4,7 @@ export async function inspectPage(page, options = {}) {
   const snapshot = await page.evaluate(({root,elements}) => {
     const node = document.querySelector(root);
     const read = el => ({ direction: getComputedStyle(el).direction, lang: el.closest('[lang]')?.getAttribute('lang') ?? '', scroll: el.scrollWidth, client: el.clientWidth });
-    return { root: node ? read(node) : null, viewport: innerWidth, pageWidth: document.documentElement.scrollWidth,
+    return { root: node ? read(node) : null, viewport: innerWidth, pageWidth: Math.max(document.documentElement.scrollWidth, document.scrollingElement?.scrollWidth ?? 0, document.body?.scrollWidth ?? 0),
       elements: elements.map(e => { const el = document.querySelector(e.selector); return el ? read(el) : null; }) };
   }, {root,elements});
   const issues = [];
