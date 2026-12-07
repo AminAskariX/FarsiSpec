@@ -69,3 +69,7 @@ Use a native reviewer for meaning and context. Technical checks cannot replace t
 JSON target diagnostics now include exact one-based line and UTF-16 column when the key or array element exists. Missing keys and unsupported source formats remain file-level; no line is invented. SARIF and optional GitHub annotations use those verified positions. Downstream Code Scanning ingestion still requires verification.
 
 Version 0.12 adds exact key/sequence positions for YAML and restricted PHP. PO msgstr locations are emitted when verified against the parsed entry, and XLIFF locations point to existing target tags. Missing or ambiguous keys have no invented line.
+
+## SARIF interoperability
+
+The SARIF compatibility workflow validates both non-empty and empty SARIF reports against the pinned OASIS 2.1.0 schema using a Draft 4 validator. Optional manual upload_fixture sends intentional fixture diagnostics to GitHub Code Scanning with a separate category. Do not enable it unless you want those sample alerts in this repository. Schema validation alone is not proof of successful ingestion. GitHub upload requires the repository's Code Scanning availability and permissions.

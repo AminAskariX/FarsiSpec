@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+const dir=process.argv[2]??'checked-release-package',sha=process.argv[3],pkg=JSON.parse(await readFile('package.json','utf8'));
+if(!/^[a-f0-9]{40}$/.test(sha??''))throw Error('Exact commit SHA required');
+const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));
+assert.equal(manifest.commit,sha);assert.equal(manifest.name,pkg.name);assert.equal(manifest.version,pkg.version);
+assert.equal(manifest.filename,pkg.name+'-'+pkg.version+'.tgz');
+const bytes=await readFile(join(dir,manifest.filename)),hash=createHash('sha256').update(bytes).digest('hex');
+assert.equal(bytes.length,manifest.bytes);assert.equal(hash,manifest.sha256);
+assert.equal(await readFile(join(dir,'SHA256SUMS'),'utf8'),hash+'  '+manifest.filename+'\n');
+console.log('PASS: exact release commit, package version, bytes and SHA-256');

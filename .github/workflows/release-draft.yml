@@ -1,0 +1,42 @@
+name: Create reviewed release draft (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Enter CREATE DRAFT to create an unpublished prerelease draft
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: farsispec-release-draft
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'CREATE DRAFT'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Require all exact-commit CI checks
+        run: |
+          node scripts/release-gate.mjs > gate.json
+          cat gate.json
+      - name: Download verified artifact
+        run: |
+          RUN=$(node -p "require('./gate.json').releaseRun")
+          gh run download "$RUN" --name checked-release-package --dir checked-release-package
+          node scripts/verify-release-artifact.mjs checked-release-package "$GITHUB_SHA"
+      - name: Create unpublished draft
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]
+          if [ -n "$(git ls-remote --tags origin "refs/tags/v$VERSION")" ]; then
+            echo "Tag already exists; refusing to replace it"; exit 1
+          fi
+          gh release create "v$VERSION" "checked-release-package/farsispec-$VERSION.tgz" checked-release-package/manifest.json checked-release-package/SHA256SUMS --target "$GITHUB_SHA" --draft --prerelease --latest=false --title "FarsiSpec $VERSION" --notes-file docs/RELEASE-NOTES.md

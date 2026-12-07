@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {parseCatalog,auditCatalog,locateJsonIssues,toSarif,report} from '../src/index.js';
+const source=parseCatalog(await readFile('fixtures/en.json','utf8')),raw=await readFile('fixtures/fa.json','utf8'),target=parseCatalog(raw);
+const audit=locateJsonIssues(auditCatalog(source,target),raw);
+assert.ok(audit.errors>0);
+await mkdir('sarif-validation',{recursive:true});
+await writeFile('sarif-validation/results.sarif',JSON.stringify(toSarif(audit,{artifact:'fixtures/fa.json'}),null,2));
+await writeFile('sarif-validation/empty.sarif',JSON.stringify(toSarif(report([]),{artifact:'fixtures/fa.json'}),null,2));
+const schema=await fetch('https://raw.githubusercontent.com/oasis-tcs/sarif-spec/1742a253eb654bf8a4ed7c60eaef7412b2c23553/sarif-2.1/schema/sarif-schema-2.1.0.json',{redirect:'error',signal:AbortSignal.timeout(20000)});
+assert.equal(schema.status,200);
+const text=await schema.text();assert.ok(text.length<2000000);
+await writeFile('sarif-validation/schema.json',text);

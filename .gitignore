@@ -5,3 +5,5 @@ dist/
 acceptance-results/
 
 release-artifacts/
+
+sarif-validation/

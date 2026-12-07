@@ -27,3 +27,7 @@ The package smoke check now starts the installed Studio, calls its audit API, an
 ## 1.0.0-rc.1 candidate artifact
 
 The source version is 1.0.0-rc.1. Release readiness builds a checked npm tarball after dependency and installed-package checks, validates required package files, and retains a manifest containing exact git commit, version, byte count and SHA-256 plus SHA256SUMS. Download checked-release-package from the successful workflow for the exact commit. Verify SHA-256 and all other required workflows on that same commit before using the candidate. A CI artifact is not a registry publication, signed release or stable approval. No tag or external publication is performed automatically.
+
+## Manual draft release
+
+After all exact-main-commit push workflows succeed, run Create reviewed release draft (manual) with confirmation CREATE DRAFT. It checks all required workflows on that exact SHA, downloads the checked release package, verifies its manifest, size and SHA-256, rejects existing tags, and creates an unpublished prerelease draft with attachments. Review it in Releases before publishing. The workflow never publishes to npm or Marketplace. It has not been dispatched as part of normal CI.
