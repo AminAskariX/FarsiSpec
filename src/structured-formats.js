@@ -28,11 +28,13 @@ export function readPo(text,role){
  return out;
 }
 export function readXliff(text,role,offsets){
- const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='',nativeData=null;
+ const out=map(),stack=[],codes=[];let version,unit=null,segment=null,field=null,fileId='',nativeData=null,totalText=0;
  const parser=new SaxesParser({xmlns:true});
  const attr=(n,k)=>n.attributes[k]?.value;
  const pointer=k=>k.replace(/~/g,'~0').replace(/\//g,'~1');
  const fail=m=>{throw Error('XLIFF: '+m);};
+ function addText(s){if(segment[field].length+s.length>1000000||totalText+s.length>10000000)fail('normalized text limit exceeded');segment[field]+=s;totalText+=s.length;}
+ function marker(v){const raw=JSON.stringify(v);if(raw.length>250000)fail('inline code limit exceeded');return encodeInlineCode(v);}
  parser.on('doctype',()=>fail('DTD forbidden'));
  parser.on('error',e=>{throw e;});
  parser.on('opentag',n=>{
@@ -48,7 +50,7 @@ export function readXliff(text,role,offsets){
    const refs=[];
    for(const a of ['dataRef','dataRefStart','dataRefEnd'])if(attr(n,a)!==undefined){const ref=attr(n,a);if(!unit.data.has(ref))fail('unresolved originalData reference '+ref);refs.push([a,unit.data.get(ref)]);}
    const code={tag,attrs,single,native,body:'',refs};codes.push(code);
-   if(!single)segment[field]+=encodeInlineCode(['open',tag,attrs,refs]);return;
+   if(!single)addText(marker(['open',tag,attrs,refs]));return;
   }
   if(stack.length===1){if(tag!=='xliff')fail('expected xliff root');version=attr(n,'version');if(!['1.2','2.0','2.1'].includes(version))fail('unsupported version');}
   if(tag==='file'){fileId=attr(n,'id')??attr(n,'original')??'';if(!fileId)fail('file identifier required');}
@@ -66,11 +68,11 @@ export function readXliff(text,role,offsets){
   if(tag==='ignorable'||tag==='alt-trans')fail('alternative/ignorable segments unsupported');
  });
  const append=s=>{
-  if(nativeData){nativeData.text+=s;return;}
+  if(nativeData){if(nativeData.text.length+s.length>100000)fail('originalData size limit exceeded');nativeData.text+=s;return;}
   if(!field)return;
   if(s.includes('⟦FSX:'))fail('reserved inline marker in literal text');
-  if(codes.at(-1)?.single){const c=codes.at(-1);if(c.native)c.body+=s;else if(s.trim())fail('inline native code body unsupported');return;}
-  segment[field]+=s;
+  if(codes.at(-1)?.single){const c=codes.at(-1);if(c.native){if(c.body.length+s.length>100000)fail('native code size limit exceeded');c.body+=s;}else if(s.trim())fail('inline native code body unsupported');return;}
+  addText(s);
  };
  parser.on('text',append);parser.on('cdata',append);
  function finish(){
@@ -84,8 +86,8 @@ export function readXliff(text,role,offsets){
   if(nativeData){if(tag!=='data')fail('invalid originalData');unit.data.set(nativeData.id,[nativeData.attrs,nativeData.text]);nativeData=null;stack.pop();return;}
   if(field&&codes.length){
    const c=codes.pop();if(c.tag!==tag)fail('invalid inline nesting');
-   if(c.single)segment[field]+=encodeInlineCode(c.native?['native',c.tag,c.attrs,c.body,c.refs]:['single',c.tag,c.attrs,c.refs]);
-   else segment[field]+=encodeInlineCode(['close',c.tag,c.attrs,c.refs]);
+   if(c.single)addText(marker(c.native?['native',c.tag,c.attrs,c.body,c.refs]:['single',c.tag,c.attrs,c.refs]));
+   else addText(marker(['close',c.tag,c.attrs,c.refs]));
    stack.pop();return;
   }
   if(field===tag)field=null;

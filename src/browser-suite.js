@@ -67,6 +67,7 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
        await page.locator(setup.ready).waitFor({state:'visible',timeout:5000});
        const s=await inspectScenario(page,setup.scenario);run.setup={planned:s.planned,executed:s.executed.length};
        if(s.issues.length||s.executed.length!==s.planned||new URL(page.url()).origin!==base.origin)throw Error('Setup failed');
+       run.setup.passed=true;
       }catch{throw Error('Route setup failed; inspect trusted test application separately.');}
      }
      const response=await page.goto(new URL(route.path,base).href,{waitUntil:'domcontentloaded',timeout:15000});
@@ -93,7 +94,7 @@ export async function runBrowserSuite(playwright,config,{output,baseline,record=
       }
      }
      run.completed=true;
-    }catch(e){add('suite.execution',key,'Route audit could not complete.',route.path,String(e.message));if(page&&(!route.setup||run.setup?.executed===run.setup?.planned&&run.setup?.planned>0))try{await page.screenshot({path:join(out,key+'.failure.png'),timeout:3000});}catch{}}
+    }catch(e){add('suite.execution',key,'Route audit could not complete.',route.path,String(e.message));if(page&&(!route.setup||run.setup?.passed===true))try{await page.screenshot({path:join(out,key+'.failure.png'),timeout:3000});}catch{}}
     finally{if(context)await context.close();}
    }
   }finally{await browser.close();}

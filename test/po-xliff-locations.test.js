@@ -22,3 +22,9 @@ test('XLIFF target tag location and originalData technical changes',()=>{
  assert.ok(audit(make('&lt;b&gt;'),make('&lt;i&gt;'),'xlf').issues.some(i=>i.rule==='xliff.inline'));
  assert.throws(()=>parseCatalog(make('x').replace('dataRef="d"','dataRef="bad"'),'xlf'));
 });
+
+test('XLIFF rejects amplification from repeated originalData references',()=>{
+ const data='x'.repeat(90000),tags='<ph id="a" dataRef="d"/>'.repeat(12);
+ const x='<xliff version="2.0"><file id="f"><unit id="u"><originalData><data id="d">'+data+'</data></originalData><segment id="s"><source>Hi'+tags+'</source><target>سلام</target></segment></unit></file></xliff>';
+ assert.throws(()=>parseCatalog(x,'xlf'),/normalized text limit/);
+});

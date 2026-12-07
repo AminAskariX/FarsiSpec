@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import * as playwright from 'playwright';
@@ -22,6 +22,6 @@ try{
  assert.equal(r.errors,0);assert.equal(r.suite.completed,1);assert.equal(r.suite.runs[0].setup.executed,3);
  config.routes[0].setup.scenario.steps[0].value='wrong-test-code';
  const bad=await runBrowserSuite(playwright,config,{output:join(dir,'bad'),sameOriginOnly:true});
- assert.equal(bad.suite.completed,0);assert.equal(bad.errors,1);assert.ok(!JSON.stringify(bad).includes('wrong-test-code'));
+ assert.equal(bad.suite.completed,0);assert.equal(bad.errors,1);assert.ok(!JSON.stringify(bad).includes('wrong-test-code'));assert.deepEqual(await readdir(join(dir,'bad')),[]);
  console.log('PASS: test-only login setup, same-context cookie, protected route and redacted setup failure');
 }finally{await new Promise(r=>app.close(r));await rm(dir,{recursive:true,force:true});}
