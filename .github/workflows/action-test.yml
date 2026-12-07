@@ -1,0 +1,40 @@
+name: Action integration
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Passing audit
+        uses: ./
+        id: pass
+        with:
+          source: fixtures/en.yml
+          target: fixtures/fa.yml
+          report-dir: passing-report
+      - name: Verify outputs
+        shell: bash
+        run: |
+          test "${{ steps.pass.outputs.errors }}" = 0
+          test -s passing-report/report.json
+          test -s passing-report/report.html
+          test -s passing-report/report.fa.html
+          test -s passing-report/report.sarif
+      - name: Intentional failure
+        uses: ./
+        id: fail
+        continue-on-error: true
+        with:
+          source: fixtures/en.json
+          target: fixtures/fa.json
+          report-dir: failing-report
+      - name: Verify gate and retained reports
+        shell: bash
+        run: |
+          test "${{ steps.fail.outcome }}" = failure
+          test -s failing-report/report.json
+          test -s failing-report/report.html

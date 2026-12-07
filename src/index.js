@@ -1,5 +1,6 @@
 // FarsiSpec: deterministic localization checks.
 import { auditIcu, isIcu } from './icu.js';
+import { catalogCoverage } from './coverage.js';
 import { validateGlossary, inspectGlossary, inspectConsistency } from './glossary.js';
 const own = (obj, key) => Object.hasOwn(obj, key);
 const issue = (rule, severity, path, message, detail = {}) =>
@@ -66,6 +67,9 @@ export function inspectText(value, path = '', options = {}) {
 
 export function auditCatalog(source, target, options = {}) {
   const out = [];
+  if(!options||typeof options!=='object'||Array.isArray(options))throw Error('Invalid config');
+  if(options.ignorePaths!==undefined&&(!Array.isArray(options.ignorePaths)||options.ignorePaths.some(p=>typeof p!=='string')))throw Error('Invalid ignorePaths');
+  if(!['auto','simple','icu'].includes(options.messageFormat??'auto')||!['any','persian'].includes(options.digits??'any'))throw Error('Invalid catalog policy');
   const glossary=validateGlossary(options.glossary??[]), pairs=[];
   if(options.consistency!==undefined&&typeof options.consistency!=='boolean')throw Error('consistency must be boolean');
   compareShape(source, target, '', out);
@@ -94,7 +98,7 @@ export function auditCatalog(source, target, options = {}) {
   }
   if(options.consistency)out.push(...inspectConsistency(pairs));
   for (const [path, value] of b) if (!ignored.has(path)) out.push(...inspectText(value, path, options));
-  return report(out);
+  return {...report(out),coverage:catalogCoverage(a,b,ignored,out)};
 }
 
 export function report(issues) {
@@ -131,3 +135,6 @@ export { compareReports, toSarif } from './regression.js';
 export { pseudoText,pseudoCatalog } from './pseudo.js';
 export { parseCatalog,detectFormat } from './formats.js';
 export { validateGlossary } from './glossary.js';
+
+export { toHtml } from './html.js';
+export { runtimeCoverage } from './coverage.js';

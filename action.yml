@@ -1,0 +1,56 @@
+name: FarsiSpec Persian Localization Audit
+description: Detect Persian localization regressions in JSON and YAML catalogs
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  source:
+    description: Source catalog path relative to the workspace
+    required: true
+  target:
+    description: Persian catalog path relative to the workspace
+    required: true
+  config:
+    description: Optional JSON policy file relative to the workspace
+    required: false
+    default: ''
+  strict:
+    description: Fail on warnings as well as errors
+    required: false
+    default: 'false'
+  report-dir:
+    description: New report directory relative to workspace
+    required: false
+    default: 'farsispec-report'
+outputs:
+  report:
+    description: JSON report path
+    value: ${{ steps.audit.outputs.report }}
+  html:
+    description: HTML report path
+    value: ${{ steps.audit.outputs.html }}
+  errors:
+    description: Error count
+    value: ${{ steps.audit.outputs.errors }}
+  warnings:
+    description: Warning count
+    value: ${{ steps.audit.outputs.warnings }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Install FarsiSpec dependencies
+      shell: bash
+      run: npm install --prefix "$GITHUB_ACTION_PATH" --ignore-scripts --no-audit --no-fund
+    - name: Audit catalogs
+      id: audit
+      shell: bash
+      env:
+        FS_SOURCE: ${{ inputs.source }}
+        FS_TARGET: ${{ inputs.target }}
+        FS_CONFIG: ${{ inputs.config }}
+        FS_STRICT: ${{ inputs.strict }}
+        FS_REPORT_DIR: ${{ inputs.report-dir }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"

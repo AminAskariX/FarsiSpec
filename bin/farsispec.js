@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog } from '../src/index.js';
-const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]';
+import { auditCatalog, auditJalali, inspectContracts, report, explainIssues, listRules, compareReports, toSarif, parseCatalog, detectFormat, pseudoCatalog, toHtml, runtimeCoverage } from '../src/index.js';
+const usage = 'Usage: farsispec check --source en.json --target fa.json [--config config.json] [--json] [--strict]\n       farsispec calendar [--json]\n       farsispec contracts --adapter ./app.mjs [--operations normalizeDigits,jalaliDate] [--json]\n       farsispec rules [--json]\n       farsispec diff --baseline before.json --current after.json [--strict]\n       farsispec sarif --current report.json --artifact locales/fa.json\n       farsispec pseudo --source en.json [--config config.json]\n       farsispec html --current report.json [--language en|fa]';
 try {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
-    baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
+    language: { type: 'string' }, baseline: { type: 'string' }, current: { type: 'string' }, artifact: { type: 'string' }, adapter: { type: 'string' }, operations: { type: 'string' }, source: { type: 'string' }, target: { type: 'string' }, config: { type: 'string' },
     json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }
   }});
   if (values.help || !positionals.length) console.log(usage);
@@ -17,7 +17,10 @@ try {
     const catalog=async path=>parseCatalog(await readFile(path,'utf8'),detectFormat(path));
     let result;
     if (positionals[0] === 'rules') { console.log(JSON.stringify(listRules(), null, 2)); }
-    else if (positionals[0] === 'pseudo') {
+    else if (positionals[0] === 'html') {
+      if(!values.current)throw Error('html requires --current');
+      console.log(toHtml(await load(values.current),{language:values.language??'en'}));
+    } else if (positionals[0] === 'pseudo') {
       if(!values.source)throw Error('pseudo requires --source');
       const opts=values.config?await load(values.config):{};
       if(!opts||!['auto','simple','icu'].includes(opts.messageFormat??'auto'))throw Error('Invalid messageFormat');
@@ -34,7 +37,7 @@ try {
       if (!values.adapter) throw new Error('A trusted local --adapter module is required');
       const module = await import(pathToFileURL(resolve(values.adapter)).href);
       const resultRaw = await inspectContracts(module.default, values.operations ? values.operations.split(',') : []);
-      result = {...report(resultRaw.issues), executed:resultRaw.executed, planned:resultRaw.planned};
+      result = {...report(resultRaw.issues), executed:resultRaw.executed, planned:resultRaw.planned,coverage:runtimeCoverage(resultRaw.planned,resultRaw.executed,resultRaw.issues)};
     } else if (positionals[0] === 'check') {
       if (!values.source || !values.target) throw new Error(usage);
       const opts = values.config ? await load(values.config) : {};

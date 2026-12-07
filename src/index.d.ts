@@ -1,5 +1,5 @@
 export interface Issue { rule: string; severity: 'error' | 'warning'; path: string; message: string; expected?: unknown; actual?: unknown; branch?:string }
-export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[] }
+export interface Report { schemaVersion: 1; passed: boolean; errors: number; warnings: number; issues: Issue[]; coverage?:CatalogCoverage|RuntimeCoverage }
 export interface Options { digits?: 'persian' | 'any'; ignorePaths?: string[]; messageFormat?: 'auto'|'simple'|'icu'; glossary?:GlossaryEntry[]; consistency?:boolean }
 export function inspectText(value: unknown, path?: string, options?: Options): Issue[];
 export function auditCatalog(source: unknown, target: unknown, options?: Options): Report;
@@ -28,3 +28,8 @@ export function pseudoText<T>(text:T,options?:Pick<Options,'messageFormat'>):T;
 export function pseudoCatalog<T>(value:T,options?:Pick<Options,'messageFormat'>):T;
 export function parseCatalog(text:string,format?:'json'|'yaml'|'yml'):unknown;
 export function detectFormat(path:string):'json'|'yaml'|'yml';
+
+export interface CatalogCoverage {kind:'catalog';total:number;excluded:number;missing:number;wrongType:number;empty:number;checked:number;withErrors:number;withWarnings:number;clean:number;eligible:number;coveragePercent:number|null;cleanPercent:number|null}
+export interface RuntimeCoverage {kind:'runtime';planned:number;executed:number;unexecuted:number;failedExecuted:number;passedExecuted:number;coveragePercent:number|null}
+export function runtimeCoverage(planned:number,executed:string[],issues:Issue[]):RuntimeCoverage;
+export function toHtml(report:Report,options?:{language?:'en'|'fa'}):string;
